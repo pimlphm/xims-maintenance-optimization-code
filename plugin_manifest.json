@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "id": "org.xims.gmo.maintenance-decision",
+  "name": "GMO-CODE Governed Maintenance Decision Plug-in",
+  "version": "0.2.0",
+  "api_version": "1.0",
+  "entry_point": "gmo_plugin:create_plugin",
+  "registration_entry_point": "gmo_plugin:register_plugin",
+  "runtime": {
+    "language": "Python",
+    "minimum_version": "3.10",
+    "dependencies": []
+  },
+  "capabilities": [
+    "maintenance-decision",
+    "risk-proxy",
+    "transparent-cost-ledger"
+  ],
+  "input_contract": "docs/PLUGIN_INTERFACE.md#input-contract",
+  "output_contract": "docs/PLUGIN_INTERFACE.md#output-contract",
+  "architecture": "docs/SOFTWARE_ARCHITECTURE.md",
+  "safety": "Research decision support only; no autonomous equipment control."
+}
