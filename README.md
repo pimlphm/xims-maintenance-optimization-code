@@ -32,3 +32,11 @@ This repository is a public, sanitized research-software pre-release. No explici
 Current tagged pre-release: `v0.1.0` (2026-07-22).
 
 The DMP OPIDoR field-by-field software questionnaire is available at `docs/DMP_OPIDoR_questionnaire.md`.
+
+## Web GUI
+
+Open the public, browser-based maintenance-decision sandbox:
+
+**https://pimlphm.github.io/xims-maintenance-optimization-code/**
+
+The GUI exposes a transparent illustrative decision model. Users can vary health, degradation, anomaly evidence, and cost assumptions; compare defer, inspection, preventive-maintenance, and replacement actions; and inspect the calculation behind the recommendation. It is a lightweight companion to the full optimization workflows and is not a certified operational or safety-critical decision system.

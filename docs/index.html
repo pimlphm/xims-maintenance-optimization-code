@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Interactive, explainable maintenance-decision sandbox for GMO-CODE." />
+    <meta name="theme-color" content="#161912" />
+    <title>GMO-CODE · Governed Maintenance Sandbox</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#sandbox">Skip to decision sandbox</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="GMO-CODE home">
+        <span class="brand-mark">G</span>
+        <span><strong>GMO-CODE</strong><small>Governed Maintenance Sandbox</small></span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#sandbox">Sandbox</a>
+        <a href="#governance">Governance</a>
+        <a href="https://github.com/pimlphm/xims-maintenance-optimization-code">Source ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Governed · interpretable · scenario-aware</p>
+          <h1>Turn health evidence into a <em>defensible action.</em></h1>
+          <p class="lede">Stress-test maintenance choices before committing resources. Adjust asset condition and economic assumptions, then compare every action through one transparent cost ledger.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#sandbox">Open decision sandbox</a>
+            <button class="button ghost" id="criticalHero" type="button">Preview critical case</button>
+          </div>
+          <div class="hero-proof"><span><b>4</b> candidate actions</span><span><b>1</b> auditable ledger</span><span><b>0</b> server uploads</span></div>
+        </div>
+        <div class="decision-card" aria-hidden="true">
+          <div class="decision-card-head"><span>Current recommendation</span><span class="status-chip">explainable</span></div>
+          <p>PREVENTIVE MAINTENANCE</p>
+          <div class="decision-score"><strong>33.7</strong><span>expected cost units</span></div>
+          <div class="decision-bars"><i style="--w:86%"><b>Defer</b></i><i style="--w:53%"><b>Inspect</b></i><i class="selected" style="--w:47%"><b>Prevent</b></i><i style="--w:89%"><b>Replace</b></i></div>
+          <small>Lower is preferred · assumptions remain visible</small>
+        </div>
+      </section>
+
+      <section class="sandbox" id="sandbox" aria-labelledby="sandbox-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Interactive decision workspace</p><h2 id="sandbox-title">Compare actions under your assumptions.</h2></div>
+          <div class="scenario-tabs" role="group" aria-label="Scenario presets">
+            <button type="button" data-scenario="stable">Stable</button>
+            <button type="button" data-scenario="degrading" class="active">Degrading</button>
+            <button type="button" data-scenario="critical">Critical</button>
+          </div>
+        </div>
+
+        <div class="app-grid">
+          <aside class="controls" aria-label="Decision parameters">
+            <div class="control-section">
+              <div class="control-heading"><span>01</span><div><h3>Condition evidence</h3><p>Normalized from 0 to 1</p></div></div>
+              <label class="range-field" for="health"><span>Health indicator <output id="healthValue">0.58</output></span><input id="health" type="range" min="0" max="1" step="0.01" value="0.58" /></label>
+              <label class="range-field" for="degradation"><span>Degradation intensity <output id="degradationValue">0.48</output></span><input id="degradation" type="range" min="0" max="1" step="0.01" value="0.48" /></label>
+              <label class="range-field" for="anomaly"><span>Anomaly evidence <output id="anomalyValue">0.35</output></span><input id="anomaly" type="range" min="0" max="1" step="0.01" value="0.35" /></label>
+            </div>
+
+            <div class="control-section cost-section">
+              <div class="control-heading"><span>02</span><div><h3>Cost assumptions</h3><p>Comparable normalized units</p></div></div>
+              <div class="cost-grid">
+                <label for="failureCost"><span>Failure</span><input id="failureCost" type="number" min="0" step="1" value="100" /></label>
+                <label for="downtimeCost"><span>Downtime</span><input id="downtimeCost" type="number" min="0" step="1" value="30" /></label>
+                <label for="inspectionCost"><span>Inspection</span><input id="inspectionCost" type="number" min="0" step="1" value="8" /></label>
+                <label for="preventiveCost"><span>Preventive</span><input id="preventiveCost" type="number" min="0" step="1" value="25" /></label>
+                <label for="replacementCost"><span>Replacement</span><input id="replacementCost" type="number" min="0" step="1" value="55" /></label>
+              </div>
+            </div>
+            <button class="button ghost wide" id="resetButton" type="button">Reset degrading scenario</button>
+          </aside>
+
+          <section class="results" aria-label="Decision results">
+            <div class="recommendation">
+              <div class="recommendation-main"><p>Recommended action</p><h3 id="recommendationTitle">Preventive maintenance</h3><span id="recommendationReason">Lowest expected cost under the current condition and cost assumptions.</span></div>
+              <div class="risk-gauge"><span>Derived risk</span><strong id="riskValue">0.42</strong><small id="riskBand">elevated</small></div>
+            </div>
+
+            <div class="result-grid">
+              <div class="chart-shell">
+                <div class="chart-heading"><div><h3>Expected action cost</h3><p>Lower values are preferred</p></div><span id="savingsBadge">Save 0.6 vs next best</span></div>
+                <canvas id="costChart" height="330" aria-label="Horizontal bar chart comparing maintenance action costs"></canvas>
+              </div>
+
+              <div class="ledger-shell">
+                <div class="chart-heading"><div><h3>Decision ledger</h3><p>Every candidate remains visible</p></div></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Action</th><th>Expected cost</th><th>Status</th></tr></thead>
+                    <tbody id="ledgerBody"></tbody>
+                  </table>
+                </div>
+                <div class="formula-note"><strong>Risk proxy</strong><code>0.55 × (1 − health) + 0.25 × degradation + 0.20 × anomaly</code></div>
+              </div>
+            </div>
+
+            <div class="explanation"><span>Why this action?</span><p id="explanationText">Preventive maintenance absorbs a planned intervention cost while reducing residual failure exposure enough to outperform inspection and deferral.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="governance" id="governance" aria-labelledby="governance-title">
+        <div class="governance-copy"><p class="eyebrow">Governance layer</p><h2 id="governance-title">A recommendation should be inspectable before it is actionable.</h2><p>The live page is intentionally a bounded illustration of the cost-ledger idea. The research repository contains the richer optimization, Nash-stability, predictive-loop and sensitivity workflows.</p></div>
+        <div class="principles">
+          <article><span>01</span><h3>Assumptions exposed</h3><p>No hidden price table: condition and cost inputs stay visible next to the recommendation.</p></article>
+          <article><span>02</span><h3>Alternatives retained</h3><p>The interface shows all candidate actions and their expected costs, not only the winner.</p></article>
+          <article><span>03</span><h3>Human decision boundary</h3><p>This exploratory GUI supports research discussion; it does not autonomously control maintenance.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>GMO-CODE · public research-software pre-release</span><span>Illustrative normalized costs · not operational certification</span></footer>
+    <script type="module" src="./assets/app.mjs"></script>
+  </body>
+</html>
