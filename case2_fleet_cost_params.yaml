@@ -1,0 +1,61 @@
+metadata:
+  unit_system: normalized_proxy_index
+  calibration_status: open_source_supported_not_airline_accounting
+  note: >
+    All values in this file are normalized proxy coefficients used for
+    transparent post-hoc fleet decision support. They are not airline-specific
+    accounting figures.
+
+base_values:
+  availability_value_per_aircraft: 1.0
+  scheduled_service_value_per_aircraft: 0.85
+  failure_cost_index: 2.40
+
+facility:
+  occupation_cost_per_hour: 0.22
+  queue_cost_per_minute: 0.010
+  scarcity_multiplier: 1.40
+
+delay:
+  flight_delay_cost_per_minute: 0.018
+  cancellation_cost_index: 2.10
+
+stockout:
+  stockout_cost_index: 0.65
+
+risk:
+  warning_hi_threshold: 0.55
+  critical_hi_threshold: 0.25
+  deferred_risk_scale: 1.10
+  hi_penalty_scale: 0.90
+  critical_hi_multiplier: 2.20
+  no_action_multiplier: 1.50
+  spare_unavailable_multiplier: 1.20
+  failure_event_multiplier: 1.35
+
+action_levels:
+  none:
+    preventive_maintenance_cost: 0.0
+    corrective_maintenance_cost: 0.0
+    added_duration_hours: 0.0
+    service_retention_factor: 1.0
+  minor:
+    preventive_maintenance_cost: 0.28
+    corrective_maintenance_cost: 0.45
+    added_duration_hours: 0.40
+    service_retention_factor: 0.98
+  general:
+    preventive_maintenance_cost: 0.68
+    corrective_maintenance_cost: 0.95
+    added_duration_hours: 1.10
+    service_retention_factor: 0.95
+  perfect:
+    preventive_maintenance_cost: 1.15
+    corrective_maintenance_cost: 1.35
+    added_duration_hours: 2.10
+    service_retention_factor: 0.90
+  emergency:
+    preventive_maintenance_cost: 0.0
+    corrective_maintenance_cost: 1.85
+    added_duration_hours: 3.20
+    service_retention_factor: 0.72

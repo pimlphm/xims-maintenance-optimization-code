@@ -1,0 +1,482 @@
+[
+  {
+    "key": "downs_vogel_1993",
+    "source_name": "A Plant-Wide Industrial Process Control Problem",
+    "url": "https://www.abo.fi/~khaggblo/RS/Downs.pdf",
+    "citation": "Downs, J. J., & Vogel, E. F. (1993). A plant-wide industrial process control problem. Computers & Chemical Engineering, 17(3), 245-255.",
+    "source_type": "peer-reviewed paper",
+    "year": "1993",
+    "coverage_period": "Benchmark process description",
+    "variables_available": "TEP process flowsheet, manipulated variables, disturbances, control benchmark setup",
+    "case_support": [
+      "Case 1"
+    ],
+    "ledger_support": [
+      "gross_operating_value",
+      "production_loss_cost",
+      "failure_shutdown_cost",
+      "hi_risk_penalty"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "benchmark_realism"
+    ],
+    "strength": "benchmark_realism",
+    "limitations": "Not a maintenance accounting source; it supports process structure and failure context rather than plant cost books.",
+    "safe_to_cite": true,
+    "notes": "Primary benchmark source for the Tennessee Eastman process used in Case 1."
+  },
+  {
+    "key": "reinartz_enevoldsen_2022_pytep",
+    "source_name": "pyTEP: A Python package for interactive simulations of the Tennessee Eastman process",
+    "url": "https://orbit.dtu.dk/en/publications/pytep-a-python-package-for-interactive-simulations-of-the-tenness/",
+    "citation": "Reinartz, C., & Enevoldsen, T. T. (2022). pyTEP: A Python package for interactive simulations of the Tennessee Eastman process. SoftwareX, 18, 101053. https://doi.org/10.1016/j.softx.2022.101053",
+    "source_type": "peer-reviewed paper",
+    "year": "2022",
+    "coverage_period": "Open-source simulator paper",
+    "variables_available": "Open-source TEP simulator, configurable operating conditions, stored simulation data",
+    "case_support": [
+      "Case 1"
+    ],
+    "ledger_support": [
+      "gross_operating_value",
+      "production_loss_cost",
+      "hi_risk_penalty"
+    ],
+    "support_modes": [
+      "benchmark_realism",
+      "conceptual_justification"
+    ],
+    "strength": "benchmark_realism",
+    "limitations": "Supports reproducible simulation and state evolution, not plant-specific maintenance or accounting costs.",
+    "safe_to_cite": true,
+    "notes": "Useful for explaining why Case 1 can be audited with open process simulation infrastructure."
+  },
+  {
+    "key": "reinartz_kulahci_ravn_2021_extended_tep",
+    "source_name": "An extended Tennessee Eastman simulation dataset for fault-detection and decision support systems",
+    "url": "https://orbit.dtu.dk/en/publications/an-extended-tennessee-eastman-simulation-dataset-for-fault-detect/",
+    "citation": "Reinartz, C. C., Kulahci, M., & Ravn, O. (2021). An extended Tennessee Eastman simulation dataset for fault-detection and decision support systems. Computers & Chemical Engineering, 149, 107281. https://doi.org/10.1016/j.compchemeng.2021.107281",
+    "source_type": "peer-reviewed paper",
+    "year": "2021",
+    "coverage_period": "Extended TEP simulation dataset",
+    "variables_available": "Fault-detection and decision-support simulation data; supplementary reference dataset",
+    "case_support": [
+      "Case 1"
+    ],
+    "ledger_support": [
+      "gross_operating_value",
+      "production_loss_cost",
+      "deferred_maintenance_risk_cost",
+      "hi_risk_penalty"
+    ],
+    "support_modes": [
+      "benchmark_realism",
+      "conceptual_justification"
+    ],
+    "strength": "benchmark_realism",
+    "limitations": "Provides benchmark data realism, but no direct plant maintenance cost ledger.",
+    "safe_to_cite": true,
+    "notes": "Strengthens the claim that Case 1 uses richer open benchmark evidence than the original TEP alone."
+  },
+  {
+    "key": "tatulea_codrean_2020_tep_economic_nmpc",
+    "source_name": "A Multi-Stage Economic NMPC for the Tennessee Eastman Challenge Process",
+    "url": "https://ifatwww.et.uni-magdeburg.de/ifac2020/media/pdfs/4187.pdf",
+    "citation": "Tatulea-Codrean, A., Fischer, J., & Engell, S. (2020). A Multi-Stage Economic NMPC for the Tennessee Eastman Challenge Process. IFAC-PapersOnLine, 53(2), 6069-6075. https://doi.org/10.1016/j.ifacol.2020.12.1678",
+    "source_type": "peer-reviewed paper",
+    "year": "2020",
+    "coverage_period": "Economically motivated TEP control study",
+    "variables_available": "Profitability-oriented objective framing, plant-wide constraints, economically motivated control setup",
+    "case_support": [
+      "Case 1"
+    ],
+    "ledger_support": [
+      "gross_operating_value",
+      "production_loss_cost",
+      "failure_shutdown_cost",
+      "net_system_value"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "range_calibration"
+    ],
+    "strength": "conceptual_support",
+    "limitations": "Economic objective is controller-specific and still not a public plant accounting ledger.",
+    "safe_to_cite": true,
+    "notes": "Supports the idea that Case 1 can be evaluated with explicit profitability-oriented proxy terms."
+  },
+  {
+    "key": "lemes_hvam_2019_process_maintenance_costs",
+    "source_name": "Maintenance Costs in the Process Industry: A Literature Review",
+    "url": "https://orbit.dtu.dk/en/publications/maintenance-costs-in-the-process-industry-a-literature-review/",
+    "citation": "Lemes, L. C., & Hvam, L. (2019). Maintenance Costs in the Process Industry: A Literature Review. Proceedings of the IEEE International Conference on Industrial Engineering and Engineering Management (IEEM), 1481-1485. https://doi.org/10.1109/IEEM44572.2019.8978559",
+    "source_type": "peer-reviewed paper",
+    "year": "2019",
+    "coverage_period": "Process-industry maintenance cost review",
+    "variables_available": "Maintenance cost clusters, qualitative magnitude discussion, process-industry maintenance factors",
+    "case_support": [
+      "Case 1"
+    ],
+    "ledger_support": [
+      "preventive_maintenance_cost",
+      "corrective_maintenance_cost",
+      "shared_crew_cost",
+      "spare_stockout_cost",
+      "deferred_maintenance_risk_cost"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "parameter_range"
+    ],
+    "strength": "range_calibration",
+    "limitations": "Review-level synthesis rather than a single benchmark with downloadable cost tables.",
+    "safe_to_cite": true,
+    "notes": "Useful umbrella source for maintenance cost term taxonomy in Case 1."
+  },
+  {
+    "key": "siemens_2024_true_cost_of_downtime",
+    "source_name": "The True Cost of Downtime 2024",
+    "url": "https://assets.new.siemens.com/siemens/assets/api/uuid%3A1b43afb5-2d07-47f7-9eb7-893fe7d0bc59/TCOD-2024_original.pdf",
+    "citation": "Siemens. (2024). The True Cost of Downtime 2024.",
+    "source_type": "public industry report",
+    "year": "2024",
+    "coverage_period": "Five-year survey-based manufacturing and industrial downtime report",
+    "variables_available": "Unplanned downtime impact, savings potential of PdM, spare and shutdown burden narratives",
+    "case_support": [
+      "Case 1"
+    ],
+    "ledger_support": [
+      "production_loss_cost",
+      "failure_shutdown_cost",
+      "spare_stockout_cost",
+      "deferred_maintenance_risk_cost"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "parameter_range",
+      "sensitivity_analysis_only"
+    ],
+    "strength": "range_calibration",
+    "limitations": "Survey-based and cross-industry; not TEP-specific and not plant-accounting-grade.",
+    "safe_to_cite": true,
+    "notes": "Good for motivating downtime and spare-related proxy terms but should be framed conservatively."
+  },
+  {
+    "key": "pwc_predictive_maintenance_4_0",
+    "source_name": "Predictive Maintenance 4.0",
+    "url": "https://www.pwc.nl/nl/assets/documents/pwc-predictive-maintenance-4-0.pdf",
+    "citation": "PwC. (2022). Predictive Maintenance 4.0.",
+    "source_type": "public industry report",
+    "year": "2022",
+    "coverage_period": "Industry survey and implementation framework",
+    "variables_available": "Uptime, cost reduction, lifetime extension, risk reduction, implementation constraints",
+    "case_support": [
+      "Case 1",
+      "Case 2"
+    ],
+    "ledger_support": [
+      "deferred_maintenance_risk_cost",
+      "availability_value",
+      "implementation_gap",
+      "hi_risk_penalty"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "sensitivity_analysis_only"
+    ],
+    "strength": "conceptual_support",
+    "limitations": "Organizational value-driver source; not suitable for exact cost coefficients.",
+    "safe_to_cite": true,
+    "notes": "Useful for linking predictive maintenance strategy to implementation and governance constraints."
+  },
+  {
+    "key": "shokri_2025_spares_pdm",
+    "source_name": "Integrating spare part inventory management and predictive maintenance as a digital supply chain solution",
+    "url": "https://researchportal.northumbria.ac.uk/en/publications/integrating-spare-part-inventory-management-and-predictive-mainte/",
+    "citation": "Shokri, A., Toliyat, S. M. H., Hu, S., & Skoumpopoulou, D. (2025). Integrating spare part inventory management and predictive maintenance as a digital supply chain solution. Journal of Modelling in Management, 20(3), 1003-1029. https://doi.org/10.1108/JM2-05-2024-0131",
+    "source_type": "peer-reviewed paper",
+    "year": "2025",
+    "coverage_period": "Digital supply-chain integration study",
+    "variables_available": "Spare-part inventory logic, predictive maintenance coupling, digital supply-chain implications",
+    "case_support": [
+      "Case 1",
+      "Case 2"
+    ],
+    "ledger_support": [
+      "spare_stockout_cost",
+      "logistics_coordination_cost",
+      "shared_crew_cost",
+      "deferred_maintenance_risk_cost"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "parameter_range"
+    ],
+    "strength": "conceptual_support",
+    "limitations": "Cross-domain integration paper; not specific to either TEP or airline accounting.",
+    "safe_to_cite": true,
+    "notes": "Useful bridge source for stockout and coordination cost logic."
+  },
+  {
+    "key": "bts_form41_overview",
+    "source_name": "BTS Form 41 Financial Data",
+    "url": "https://www.transtats.bts.gov/databases.asp?Z1qr_Qr5p=N8vn6v10&Z1qr_VQ=E&f7owrp6_VQF=D",
+    "citation": "U.S. Bureau of Transportation Statistics. Air Carrier Financial Reports (Form 41 Financial Data).",
+    "source_type": "government dataset",
+    "year": "2026",
+    "coverage_period": "Ongoing quarterly reporting",
+    "variables_available": "Balance sheet, cash flow, aircraft operating expenses, operating expenses, fuel cost and consumption",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "preventive_maintenance_cost",
+      "corrective_maintenance_cost",
+      "scheduled_service_value",
+      "net_system_value"
+    ],
+    "support_modes": [
+      "numerical_calibration",
+      "parameter_range"
+    ],
+    "strength": "strong_numeric",
+    "limitations": "Carrier-level financial reporting; maintenance spending is aggregated and not component-specific.",
+    "safe_to_cite": true,
+    "notes": "Primary official source for airline maintenance burden and operating-cost context."
+  },
+  {
+    "key": "bts_schedule_p52_p6",
+    "source_name": "BTS Schedule P-5.2 and P-6 Operating Expense Tables",
+    "url": "https://www.transtats.bts.gov/Tables.asp?QO_VQ=EGI",
+    "citation": "U.S. Bureau of Transportation Statistics. Schedule P-5.2 and P-6 operating expense tables.",
+    "source_type": "government dataset",
+    "year": "2026",
+    "coverage_period": "Quarterly",
+    "variables_available": "Detailed aircraft operating expenses, direct maintenance of flight equipment, total operating expenses",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "preventive_maintenance_cost",
+      "corrective_maintenance_cost",
+      "facility_occupation_cost"
+    ],
+    "support_modes": [
+      "numerical_calibration",
+      "parameter_range"
+    ],
+    "strength": "strong_numeric",
+    "limitations": "Aggregated by aircraft type/carrier; no direct mapping to a single component maintenance intervention.",
+    "safe_to_cite": true,
+    "notes": "Best official open source for maintenance expense rate proxies in Case 2."
+  },
+  {
+    "key": "bts_ontime",
+    "source_name": "BTS Airline On-Time Performance Data",
+    "url": "https://transtats.bts.gov/DatabaseInfo.asp?DB_URL=&QO_VQ=EFD",
+    "citation": "U.S. Bureau of Transportation Statistics. Airline On-Time Performance Data.",
+    "source_type": "government dataset",
+    "year": "2026",
+    "coverage_period": "1987-2026 monthly",
+    "variables_available": "Scheduled and actual departure/arrival times, cancellations, diversions, taxi times, delay causes, air time, distance",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "flight_delay_cost",
+      "cancellation_or_mission_loss",
+      "scheduled_service_value"
+    ],
+    "support_modes": [
+      "numerical_calibration",
+      "benchmark_realism"
+    ],
+    "strength": "strong_numeric",
+    "limitations": "Delay minutes are observed outcomes; converting them to airline cost still needs an external cost-per-minute reference.",
+    "safe_to_cite": true,
+    "notes": "Primary official source for delay-minute and cancellation observables in Case 2."
+  },
+  {
+    "key": "faa_economic_values",
+    "source_name": "Economic Values for FAA Investment and Regulatory Decisions",
+    "url": "https://www.faa.gov/regulations_policies/policy_guidance/benefit_cost/econ-value-toc.pdf",
+    "citation": "Federal Aviation Administration. Economic Values for FAA Investment and Regulatory Decisions.",
+    "source_type": "government technical report",
+    "year": "2024",
+    "coverage_period": "Current FAA benefit-cost guidance",
+    "variables_available": "Economic analysis framework, aircraft utilization factors, delay propagation treatment, regulatory decision values",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "flight_delay_cost",
+      "facility_queue_delay_cost",
+      "cancellation_or_mission_loss",
+      "net_system_value"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "parameter_range"
+    ],
+    "strength": "range_calibration",
+    "limitations": "Framework-oriented guidance; not a direct airline maintenance price list.",
+    "safe_to_cite": true,
+    "notes": "Useful for justifying post-hoc cost-of-delay treatment and propagation sensitivity."
+  },
+  {
+    "key": "eurocontrol_delay_values",
+    "source_name": "European airline delay cost reference values",
+    "url": "https://www.eurocontrol.int/publication/european-airline-delay-cost-reference-values",
+    "citation": "Cook, A., & Tanner, G. (2015). European airline delay cost reference values. EUROCONTROL / University of Westminster.",
+    "source_type": "technical report",
+    "year": "2015",
+    "coverage_period": "Reference year 2014",
+    "variables_available": "Delay cost reference values by delay type and aircraft category",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "flight_delay_cost",
+      "facility_queue_delay_cost",
+      "cancellation_or_mission_loss"
+    ],
+    "support_modes": [
+      "numerical_calibration",
+      "parameter_range"
+    ],
+    "strength": "strong_numeric",
+    "limitations": "European reference values; regional and fleet-composition differences remain.",
+    "safe_to_cite": true,
+    "notes": "Best open reference for cost-per-minute delay sensitivity in Case 2."
+  },
+  {
+    "key": "iata_aircraft_operational_availability",
+    "source_name": "Aircraft Operational Availability (2nd Edition)",
+    "url": "https://www.iata.org/contentassets/bf8ca67c8bcd4358b3d004b0d6d0916f/aoa-2nded-2022.pdf",
+    "citation": "IATA. (2022). Aircraft Operational Availability (2nd Edition).",
+    "source_type": "technical report",
+    "year": "2022",
+    "coverage_period": "Industry operational availability definitions",
+    "variables_available": "Operational availability definitions, planned/unplanned grounding categories, KPI guidance",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "availability_value",
+      "scheduled_service_value",
+      "failure_cost"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "benchmark_realism"
+    ],
+    "strength": "conceptual_support",
+    "limitations": "Defines availability and grounding concepts, but not airline-specific revenue conversion.",
+    "safe_to_cite": true,
+    "notes": "Good source for keeping Case 2 availability accounting operational rather than ad hoc."
+  },
+  {
+    "key": "ngafid_dataset_paper",
+    "source_name": "A Large-Scale Annotated Multivariate Time Series Aviation Maintenance Dataset from the NGAFID",
+    "url": "https://arxiv.org/abs/2210.07317",
+    "citation": "Yang, H., & Desell, T. (2022). A Large-Scale Annotated Multivariate Time Series Aviation Maintenance Dataset from the NGAFID. arXiv:2210.07317. https://doi.org/10.48550/arXiv.2210.07317",
+    "source_type": "open benchmark paper",
+    "year": "2022",
+    "coverage_period": "31,177 flight hours across 28,935 flights and 2,111 maintenance events",
+    "variables_available": "Flight records, maintenance events, before/after maintenance labels, RUL framing",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "hi_risk_penalty",
+      "deferred_maintenance_risk_cost"
+    ],
+    "support_modes": [
+      "benchmark_realism",
+      "conceptual_justification"
+    ],
+    "strength": "benchmark_realism",
+    "limitations": "Real maintenance benchmark for health modeling, but not an airline cost ledger.",
+    "safe_to_cite": true,
+    "notes": "Supports the health and maintenance realism of Case 2 while remaining clearly separate from economic calibration."
+  },
+  {
+    "key": "nasa_cmapss",
+    "source_name": "NASA C-MAPSS Turbofan Engine Degradation Data",
+    "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+    "citation": "Saxena, A., & Goebel, K. (2008). Turbofan Engine Degradation Simulation Data Set. NASA Prognostics Data Repository.",
+    "source_type": "government dataset",
+    "year": "2008",
+    "coverage_period": "Four simulated degradation subsets",
+    "variables_available": "Run-to-failure sensor trajectories, train/test splits, RUL challenge setup",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "hi_risk_penalty"
+    ],
+    "support_modes": [
+      "benchmark_realism"
+    ],
+    "strength": "benchmark_realism",
+    "limitations": "Simulated degradation data only; should not be used as airline operating-cost evidence.",
+    "safe_to_cite": true,
+    "notes": "Health-degradation support only. Keep separated from airline economics in the paper."
+  },
+  {
+    "key": "tseremoglou_santos_2024",
+    "source_name": "Condition-Based Maintenance scheduling of an aircraft fleet under partial observability: A Deep Reinforcement Learning approach",
+    "url": "https://research.tudelft.nl/en/publications/condition-based-maintenance-scheduling-of-an-aircraft-fleet-under-2/",
+    "citation": "Tseremoglou, I., & Santos, B. F. (2024). Condition-Based Maintenance scheduling of an aircraft fleet under partial observability: A Deep Reinforcement Learning approach. Reliability Engineering and System Safety, 241, 109582. https://doi.org/10.1016/j.ress.2023.109582",
+    "source_type": "peer-reviewed paper",
+    "year": "2024",
+    "coverage_period": "Large-airline case study",
+    "variables_available": "Maintenance resource constraints, rolling-horizon scheduling, cost reduction against corrective baseline",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "preventive_maintenance_cost",
+      "corrective_maintenance_cost",
+      "facility_occupation_cost",
+      "facility_queue_delay_cost",
+      "deferred_maintenance_risk_cost"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "parameter_range"
+    ],
+    "strength": "conceptual_support",
+    "limitations": "Case-study-specific and not an open airline accounting table, although stronger than a generic white paper.",
+    "safe_to_cite": true,
+    "notes": "Useful for justifying resource-constrained fleet maintenance cost logic."
+  },
+  {
+    "key": "lagos_delgado_klapp_2020",
+    "source_name": "Dynamic Optimization for Airline Maintenance Operations",
+    "url": "https://www.ing.uc.cl/publicaciones/dynamic-optimization-for-airline-maintenance-operations/",
+    "citation": "Lagos, C., Delgado, F., & Klapp, M. A. (2020). Dynamic Optimization for Airline Maintenance Operations. Transportation Science, 54(4), 998-1015. https://doi.org/10.1287/trsc.2020.0984",
+    "source_type": "peer-reviewed paper",
+    "year": "2020",
+    "coverage_period": "Airline maintenance scheduling optimization study",
+    "variables_available": "Expired maintenance task costs, maintenance base capacity constraints, resource sharing, cancellation and delay interaction",
+    "case_support": [
+      "Case 2"
+    ],
+    "ledger_support": [
+      "failure_cost",
+      "facility_queue_delay_cost",
+      "cancellation_or_mission_loss",
+      "facility_occupation_cost"
+    ],
+    "support_modes": [
+      "conceptual_justification",
+      "parameter_range"
+    ],
+    "strength": "conceptual_support",
+    "limitations": "Optimization case study rather than public carrier cost data.",
+    "safe_to_cite": true,
+    "notes": "Strong source for the implementation-gap and resource-congestion logic in Case 2."
+  }
+]

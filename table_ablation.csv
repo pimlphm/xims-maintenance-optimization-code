@@ -1,0 +1,11 @@
+variant,source_algo,return_value,return_index,mean_hi,fail_cost,pm_cost,maint_count,safety_score,case,provenance
+GSL-DQN (full),GSL-DQN,656080.6,100.0,0.749,0.0,2643.96,15.0,1.0,Case 1,historical_notebook_output
+Static governance baseline,Dynamic-governance static run,-111898900.0,-17055.7,0.661,0.0,930.64,7.0,0.739,Case 1,historical_notebook_output
+Scalar value proxy (Dueling DQN),Dueling DQN,405503.9,61.8,0.546,500.0,2568.96,0.0,0.0,Case 1,historical_notebook_output
+Actor-critic proxy (PPO),PPO,604495.3,92.1,0.692,0.0,3118.96,0.0,0.831,Case 1,historical_notebook_output
+Independent execution proxy (DQN),DQN,640810.7,97.7,0.739,0.0,3318.96,0.0,0.972,Case 1,historical_notebook_output
+GSL-DQN (full),GSL-DQN (QMIX-based),1468443.0,100.0,0.747,0.0,8031.87,45.0,1.0,Case 2,historical_notebook_output
+Shared-value proxy (QMIX),QMIX,1375445.99,93.7,0.733,0.0,7656.87,45.0,0.932,Case 2,historical_notebook_output
+Value-decomposition proxy (VDN),VDN,1047972.99,71.4,0.62,0.0,7501.19,41.666667,0.4,Case 2,historical_notebook_output
+Independent learner proxy (IQL),IQL,1238090.64,84.3,0.641,600.0,7481.87,45.0,0.101,Case 2,historical_notebook_output
+Actor-critic proxy (MAPPO),MAPPO,1356544.33,92.4,0.72,0.0,8281.87,45.0,0.875,Case 2,historical_notebook_output

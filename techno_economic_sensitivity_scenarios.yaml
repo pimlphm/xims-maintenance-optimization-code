@@ -1,0 +1,174 @@
+scenarios:
+  baseline_normalized:
+    source_mode: illustrative_proxy_test_not_main_result
+    case1:
+      governance_weights:
+        w_profit: 1.0
+        w_maint: 1.0
+        w_logistics: 1.0
+        w_stockout: 1.0
+        w_fail: 1.0
+        w_hi: 1.0
+      param_overrides: {}
+      example_overrides: {}
+    case2:
+      governance_weights:
+        w_availability: 1.0
+        w_service: 1.0
+        w_maint: 1.0
+        w_fail: 1.0
+        w_facility: 1.0
+        w_queue: 1.0
+        w_delay: 1.0
+        w_cancel: 1.0
+        w_stockout: 1.0
+        w_risk: 1.0
+        w_hi: 1.0
+      param_overrides: {}
+      example_overrides: {}
+
+  cost_saving:
+    source_mode: illustrative_proxy_test_not_main_result
+    case1:
+      governance_weights:
+        w_profit: 1.0
+        w_maint: 1.25
+        w_logistics: 1.20
+        w_stockout: 1.05
+        w_fail: 0.95
+        w_hi: 0.85
+      param_overrides:
+        action_levels:
+          general:
+            preventive_maintenance_cost: 0.72
+          perfect:
+            preventive_maintenance_cost: 1.28
+      example_overrides:
+        num_concurrent_maintenance: 2
+    case2:
+      governance_weights:
+        w_availability: 0.90
+        w_service: 0.90
+        w_maint: 1.25
+        w_fail: 0.95
+        w_facility: 1.20
+        w_queue: 1.10
+        w_delay: 0.95
+        w_cancel: 0.95
+        w_stockout: 1.05
+        w_risk: 0.85
+        w_hi: 0.85
+      param_overrides:
+        facility:
+          occupation_cost_per_hour: 0.26
+      example_overrides:
+        facility_queue_minutes: 35.0
+
+  safety_first:
+    source_mode: illustrative_proxy_test_not_main_result
+    case1:
+      governance_weights:
+        w_profit: 0.95
+        w_maint: 1.0
+        w_logistics: 0.95
+        w_stockout: 1.05
+        w_fail: 1.40
+        w_hi: 1.50
+      param_overrides:
+        risk:
+          warning_hi_threshold: 0.68
+          critical_hi_threshold: 0.38
+          deferred_risk_scale: 1.45
+      example_overrides: {}
+    case2:
+      governance_weights:
+        w_availability: 1.0
+        w_service: 1.0
+        w_maint: 1.0
+        w_fail: 1.45
+        w_facility: 0.95
+        w_queue: 1.05
+        w_delay: 1.20
+        w_cancel: 1.35
+        w_stockout: 1.10
+        w_risk: 1.45
+        w_hi: 1.50
+      param_overrides:
+        risk:
+          warning_hi_threshold: 0.62
+          critical_hi_threshold: 0.32
+          deferred_risk_scale: 1.35
+      example_overrides: {}
+
+  availability_first:
+    source_mode: illustrative_proxy_test_not_main_result
+    case1:
+      governance_weights:
+        w_profit: 1.20
+        w_maint: 0.95
+        w_logistics: 1.10
+        w_stockout: 1.05
+        w_fail: 1.05
+        w_hi: 0.95
+      param_overrides:
+        base_values:
+          gross_operating_value_per_rate_unit: 1.15
+      example_overrides:
+        uptime_factor: 0.96
+    case2:
+      governance_weights:
+        w_availability: 1.40
+        w_service: 1.35
+        w_maint: 0.95
+        w_fail: 1.10
+        w_facility: 1.15
+        w_queue: 1.20
+        w_delay: 1.35
+        w_cancel: 1.45
+        w_stockout: 1.0
+        w_risk: 1.0
+        w_hi: 1.0
+      param_overrides:
+        base_values:
+          availability_value_per_aircraft: 1.15
+          scheduled_service_value_per_aircraft: 1.05
+      example_overrides:
+        flight_delay_minutes: 45.0
+
+  disruption_mode:
+    source_mode: illustrative_proxy_test_not_main_result
+    case1:
+      governance_weights:
+        w_profit: 0.95
+        w_maint: 1.05
+        w_logistics: 1.30
+        w_stockout: 1.40
+        w_fail: 1.20
+        w_hi: 1.25
+      param_overrides:
+        stockout:
+          stockout_cost_index: 1.10
+      example_overrides:
+        spare_unavailable: true
+        num_concurrent_maintenance: 4
+    case2:
+      governance_weights:
+        w_availability: 1.15
+        w_service: 1.15
+        w_maint: 1.10
+        w_fail: 1.20
+        w_facility: 1.35
+        w_queue: 1.45
+        w_delay: 1.40
+        w_cancel: 1.40
+        w_stockout: 1.45
+        w_risk: 1.35
+        w_hi: 1.25
+      param_overrides:
+        stockout:
+          stockout_cost_index: 0.95
+        facility:
+          queue_cost_per_minute: 0.015
+      example_overrides:
+        spare_unavailable: true
+        facility_queue_minutes: 95.0

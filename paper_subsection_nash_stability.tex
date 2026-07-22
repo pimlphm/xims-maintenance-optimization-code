@@ -1,0 +1,9 @@
+\subsection{Empirical Nash-Stability Audit}
+The proposed GSL-DQN framework is trained as a governed cooperative maintenance executor rather than as an exact equilibrium solver.
+To assess whether the learned joint policy is strategically robust to unilateral local incentives, we add an empirical $\epsilon$-Nash stability audit on top of the exported rollout evidence.
+For each plant-level or aircraft-level decision unit, we keep the actions of the other units fixed and evaluate a matched no-maintenance deviation under the same exported feasibility frame and governance-conditioned ledger.
+This yields a local one-step deviation proxy rather than a full best-response computation, so all claims are framed conservatively as approximate strategic-stability evidence.
+For Case 1, the strongest observed stability profile is \texttt{availability-first} with a stability rate of 0.95, whereas the largest local deviation incentive appears under \texttt{safety-first} with a maximum gap of 7165.78.
+For Case 2, the strongest observed stability profile is \texttt{baseline} with a stability rate of 0.68, whereas the largest local deviation incentive appears under \texttt{cost-saving} with a maximum gap of 716488.44.
+A small gap indicates that the exported deviation candidate does not materially improve the local ledger utility, whereas a large gap reveals residual strategic tension or maintenance deferral incentives.
+This audit therefore complements aggregate reward and failure-cost reporting with an explicit strategic-stability lens, while remaining clearly distinguished from exact Nash-equilibrium computation.

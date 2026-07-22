@@ -1,0 +1,12 @@
+\subsection*{Empirical $\epsilon$-Nash Stability Audit}
+We treat the governed predictive-maintenance control problem as a constrained Markov game in which each plant (Case~1) or aircraft (Case~2) is a player.
+The shared state includes health-index evidence, degradation context, operational conditions, shared-resource load, and the governance vector.
+Each player chooses a maintenance action from the shield-feasible action set.
+Let $U_i$ denote the exported individual ledger utility proxy for player $i$ under the current governance profile.
+We do not claim that the cooperative GSL-DQN or QMIX-based policy solves a Nash equilibrium exactly.
+Instead, we estimate an empirical unilateral-deviation gap under the same exported feasibility frame:
+\begin{equation}
+\epsilon_{\mathrm{Nash}} = \max_i \left[ U_i(a_i^{\mathrm{dev}}, a_{-i}^{\star}; g) - U_i(a_i^{\star}, a_{-i}^{\star}; g) \right]_+ .
+\end{equation}
+Here $a_i^{\star}$ is the exported policy action, $a_{-i}^{\star}$ are the fixed actions of the other players, $g$ is the governance vector, and $[\cdot]_+ = \max(\cdot, 0)$.
+In the present reproducibility package, $a_i^{\mathrm{dev}}$ is instantiated as the matched no-maintenance counterfactual, yielding a local one-step deviation proxy rather than a full best-response solver.

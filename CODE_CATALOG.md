@@ -1,0 +1,45 @@
+# X-IMS governed maintenance-optimization code — code catalog
+
+The descriptions below identify the role of every packaged code artifact.
+
+- `abstract_global_exact_nash.py` — Builds an abstract finite-state Markov-game representation and evaluates global exact Nash equilibria for the maintenance decision cases.
+- `build_blue_corrected_latex_package.py` — Assembles the corrected manuscript/reproducibility package from generated tables, figures, and source artifacts.
+- `build_correct_paper_figure_bundle.py` — Collects the canonical paper figures and records their provenance for a reproducible figure bundle.
+- `case1_tep_cost_proxy.py` — Defines the normalized techno-economic cost proxy used for the Tennessee Eastman Process maintenance case.
+- `case2_fleet_cost_proxy.py` — Defines the normalized techno-economic cost proxy used for the fleet/aviation maintenance case.
+- `cell_21_case_loader_extract.py` — Extracts and reconstructs the case-loading and preprocessing logic originally developed in the full maintenance-optimization notebook.
+- `evaluate_predictive_loop.py` — Evaluates predictive-loop outputs and summarizes decision, reward, feasibility, and governance metrics.
+- `exact_mixed_stage_nash.py` — Computes exact mixed-strategy stage-game Nash equilibria and deviation statistics.
+- `exact_stage_nash_audit.py` — Enumerates and audits exact stage-game Nash profiles for both maintenance cases.
+- `external_cost_support_data.py` — Builds literature-supported cost-proxy evidence, mappings, and sensitivity-analysis inputs.
+- `generate_advanced_result_figures.py` — Generates advanced result figures from predictive-loop and governance outputs.
+- `generate_compact_manuscript_figures.py` — Produces compact manuscript-ready figures from the verified result tables.
+- `generate_full_curve_maintenance_effect_figures.py` — Plots full maintenance-effect curves and policy consequences across the evaluated cases.
+- `generate_gap_closure_figure.py` — Creates the method-gap closure diagram used to position the contribution.
+- `generate_methodology_perspective_gap_figure.py` — Creates the methodology/perspective gap figure for the paper narrative.
+- `generate_reference_style_methodology_figure.py` — Creates the reference-style methodology schematic used in the manuscript.
+- `generate_single_step_decision_impact_figures.py` — Generates single-step decision-impact visualizations and source tables.
+- `implementation_gap_metrics.py` — Quantifies maintenance implementation gaps between intended and realized decision effects.
+- `nash_stability_metrics.py` — Computes Nash-stability, unilateral-deviation, governance, and robustness metrics.
+- `Optimized_maintenance_2002_fullrun_latest_notebook_export.py` — Supporting uploadable research-software artifact.
+- `predictive_loop_core.py` — Implements the governed predictive-maintenance loop, including case loading, action masks, constraints, reward ledgers, policies, and audit outputs.
+- `real_epsilon_nash_case1.py` — Runs the real-policy epsilon-Nash audit for the TEP maintenance case.
+- `real_epsilon_nash_case2.py` — Runs the real-policy epsilon-Nash audit for the fleet/aviation maintenance case.
+- `run_abstract_global_exact_nash.py` — Command-line entry point for the abstract global exact-Nash analysis.
+- `run_cost_proxy_sensitivity.py` — Command-line workflow for cost-proxy sensitivity analysis.
+- `run_exact_mixed_stage_nash.py` — Command-line entry point for exact mixed-strategy stage-Nash analysis.
+- `run_exact_stage_nash_audit.py` — Command-line entry point for the exact stage-Nash audit.
+- `run_llm_preference_game.py` — Runs the governed preference-game comparison, optionally using Kimi credentials supplied only through environment variables.
+- `run_nash_stability_case1.py` — Command-line entry point for the case-1 Nash-stability audit.
+- `run_nash_stability_case2.py` — Command-line entry point for the case-2 Nash-stability audit.
+- `run_predictive_loop_full.py` — Runs the full governed predictive-maintenance workflow.
+- `run_predictive_loop_smoke.py` — Runs a lightweight predictive-loop smoke workflow.
+- `run_real_epsilon_nash_case1.py` — Command-line entry point for the case-1 real epsilon-Nash audit.
+- `run_real_epsilon_nash_case2.py` — Command-line entry point for the case-2 real epsilon-Nash audit.
+- `run_reproduce_current.py` — Reproduces the current verified result set and writes audit-friendly run artifacts.
+- `tests/test_abstract_global_exact_nash.py` — Regression tests for the abstract global exact-Nash implementation.
+- `tests/test_exact_mixed_stage_nash.py` — Regression tests for mixed-strategy stage-Nash calculations.
+- `tests/test_external_cost_proxy.py` — Regression tests for the external cost-proxy and sensitivity inputs.
+- `tests/test_nash_stability_metrics.py` — Regression tests for Nash-stability metrics.
+- `tests/test_predictive_loop_contracts.py` — Contract tests for predictive-loop states, actions, constraints, ledgers, and outputs.
+- `Optimized_maintenance_2002_fullrun_latest.ipynb` — Full research notebook for governed maintenance optimization, policy comparison, and audit-log generation.

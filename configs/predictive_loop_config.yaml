@@ -1,0 +1,214 @@
+project:
+  code_dir: "<OPTIMIZATION_PROJECT_ROOT>"
+  data_root: "<DATA_ROOT>"
+  notebook: "Optimized_maintenance_2002_fullrun_latest.ipynb"
+  output_root: "outputs/predictive_loop"
+
+use_external_cost_proxy: false
+external_cost_proxy_mode: posthoc
+external_cost_support_dir: "external_economic_support"
+
+runtime_paths:
+  compat_desktop_root: "<LOCAL_PATH>"
+  case1_source: "<TEP_CASE_DIR>"
+  case2_source: "<NGAFID_DATA_DIR>"
+  figure_output_dir: "<OPTIMIZATION_PROJECT_ROOT>"
+  junctions:
+    - link_path: "<NGAFID_DATA_DIR>"
+      target_path: "<TEP_CASE_DIR>"
+    - link_path: "<NGAFID_DATA_DIR>"
+      target_path: "<NGAFID_DATA_DIR>"
+    - link_path: "<NGAFID_DATA_DIR>"
+      target_path: "<NGAFID_DATA_DIR>"
+    - link_path: "<NGAFID_DATA_DIR>"
+      target_path: "<NGAFID_DATA_DIR>"
+    - link_path: "<NGAFID_DATA_DIR>"
+      target_path: "<NGAFID_DATA_DIR>"
+  file_aliases:
+    - alias_path: "<NGAFID_DATA_DIR>/flight_data.pkl"
+      source_path: "<NGAFID_DATA_DIR>/flight_data_small.pkl"
+    - alias_path: "<NGAFID_DATA_DIR>/dqn_maint_best_group_sgc_v3_q_net.weights.h5"
+      source_path: "<NGAFID_DATA_DIR>/dqn_maint_best_group_q_net.weights.h5"
+    - alias_path: "<NGAFID_DATA_DIR>/dqn_maint_best_group_sgc_v3_target_net.weights.h5"
+      source_path: "<NGAFID_DATA_DIR>/dqn_maint_best_group_target_net.weights.h5"
+
+governance:
+  vector_dim: 16
+  clip_ranges:
+    w_profit: [0.0, 2.0]
+    w_fail: [0.0, 2.0]
+    w_maint: [0.0, 2.0]
+    w_hi: [0.0, 2.0]
+    w_logistics: [0.0, 2.0]
+    w_stockout: [0.0, 2.0]
+
+profiles:
+  conservative:
+    w_profit: 0.85
+    w_fail: 1.50
+    w_maint: 1.10
+    w_hi: 1.20
+    w_logistics: 1.00
+    w_stockout: 1.10
+  balanced:
+    w_profit: 1.00
+    w_fail: 1.00
+    w_maint: 1.00
+    w_hi: 1.00
+    w_logistics: 1.00
+    w_stockout: 1.00
+  aggressive:
+    w_profit: 1.20
+    w_fail: 0.80
+    w_maint: 0.80
+    w_hi: 0.70
+    w_logistics: 0.90
+    w_stockout: 0.90
+
+dependency_scan:
+  search_tokens:
+    - "teps"
+    - "flight_data"
+    - "flight_header"
+    - "hi_repo_env234_group"
+    - "modelconfig"
+    - "componentmodel"
+    - "tepsystemmodel"
+    - "vaebase"
+    - "preprocessingdatatep"
+    - "matpilotdraw"
+    - "logger"
+    - "paper_plotting_fixes"
+    - "process_ngfaid_data"
+    - "marl_enhancements"
+    - "encoderwts"
+    - "decoderwts"
+    - "maskwts"
+    - "hiandrulwts"
+    - "train_pairs_sample_split"
+    - "val_pairs_sample_split"
+    - "test_pairs_sample_split"
+  expected_items:
+    - case: "Case 1"
+      expected_name: "utility/logger.py"
+      historical_path: "<TEP_CASE_DIR>/logger.py"
+      category: "code"
+      required_for_smoke: true
+      search_tokens: ["logger"]
+      notes: "Restore the original Case 1 utility package or externalize imports into a portable module path."
+    - case: "Case 1"
+      expected_name: "utility/modelConfig.json"
+      historical_path: "<TEP_CASE_DIR>/modelConfig.json"
+      category: "config"
+      required_for_smoke: true
+      search_tokens: ["modelconfig"]
+      notes: "Recover the original TEP config JSON and store it under a configurable, versioned path."
+    - case: "Case 1"
+      expected_name: "model/componentModel.py"
+      historical_path: "<TEP_CASE_DIR>/componentModel.py"
+      category: "code"
+      required_for_smoke: true
+      search_tokens: ["componentmodel"]
+      notes: "Recover the missing Case 1 model package or export it from the historical source environment."
+    - case: "Case 1"
+      expected_name: "model/tepSystemModel.py"
+      historical_path: "<TEP_CASE_DIR>/tepSystemModel.py"
+      category: "code"
+      required_for_smoke: true
+      search_tokens: ["tepsystemmodel"]
+      notes: "Recover the missing system model implementation for the TEP backbone."
+    - case: "Case 1"
+      expected_name: "model/vaeBase.py"
+      historical_path: "<TEP_CASE_DIR>/vaeBase.py"
+      category: "code"
+      required_for_smoke: true
+      search_tokens: ["vaebase"]
+      notes: "Recover the VAE base module required by the HI backbone."
+    - case: "Case 1"
+      expected_name: "preProcessingDataTEP.py"
+      historical_path: "<TEP_CASE_DIR>/preProcessingDataTEP.py"
+      category: "code"
+      required_for_smoke: true
+      search_tokens: ["preprocessingdatatep"]
+      notes: "Recover the Case 1 preprocessing module and pin its interface."
+    - case: "Case 1"
+      expected_name: "teps.h5"
+      historical_path: "<TEP_CASE_DIR>/teps.h5"
+      category: "data"
+      required_for_smoke: true
+      search_tokens: ["teps"]
+      notes: "Restore the TEP HDF5 file or configure the notebook to locate a portable replacement."
+    - case: "Case 1"
+      expected_name: "bestModel_200epoch/.../encoderWts.h5"
+      historical_path: "<TEP_CASE_DIR>/encoderWts.h5"
+      category: "weights"
+      required_for_smoke: true
+      search_tokens: ["encoderwts", "decoderwts", "maskwts", "hiandrulwts"]
+      notes: "Recover pretrained HI checkpoint weights or export a versioned checkpoint bundle."
+    - case: "Case 2"
+      expected_name: "flight_data.pkl"
+      historical_path: "<NGAFID_DATA_DIR>/flight_data.pkl"
+      category: "data"
+      required_for_smoke: true
+      search_tokens: ["flight_data"]
+      notes: "Rename or relink the available flight data artifact to the exact expected name, or update the loader to accept versioned filenames."
+    - case: "Case 2"
+      expected_name: "flight_header.csv"
+      historical_path: "<NGAFID_DATA_DIR>/flight_header.csv"
+      category: "data"
+      required_for_smoke: true
+      search_tokens: ["flight_header"]
+      notes: "Restore the missing flight header CSV so the aviation environment can resolve metadata consistently."
+    - case: "Case 2"
+      expected_name: "hi_repo_env234_group.pkl"
+      historical_path: "<NGAFID_DATA_DIR>/hi_repo_env234_group.pkl"
+      category: "data"
+      required_for_smoke: true
+      search_tokens: ["hi_repo_env234_group"]
+      notes: "Rename or relink the available HI repository artifact to the exact expected filename used by the notebook."
+    - case: "Case 2"
+      expected_name: "process_model_best_group.weights.h5"
+      historical_path: "<NGAFID_DATA_DIR>/process_model_best_group.weights.h5"
+      category: "weights"
+      required_for_smoke: true
+      search_tokens: ["process_model_best_group"]
+      notes: "Case 2 rollout needs the saved process model bundle referenced by the notebook config."
+    - case: "Case 2"
+      expected_name: "process_ngfaid_data.py"
+      historical_path: "<NGAFID_DATA_DIR>/process_ngfaid_data.py"
+      category: "code"
+      required_for_smoke: false
+      search_tokens: ["process_ngfaid_data"]
+      notes: "Recover the aviation preprocessing script or export a standalone package with explicit CLI entrypoints."
+    - case: "Case 2"
+      expected_name: "marl_enhancements.py"
+      historical_path: "<NGAFID_DATA_DIR>/marl_enhancements.py"
+      category: "code"
+      required_for_smoke: false
+      search_tokens: ["marl_enhancements"]
+      notes: "Recover the MARL helper module required by the notebook's CTDE and policy wrappers."
+    - case: "Case 2"
+      expected_name: "paper_plotting_fixes.py"
+      historical_path: "<NGAFID_DATA_DIR>/paper_plotting_fixes.py"
+      category: "code"
+      required_for_smoke: false
+      search_tokens: ["paper_plotting_fixes"]
+      notes: "Recover or replace the local plotting helper module used by Block 4-10 rendering."
+    - case: "Case 2"
+      expected_name: "train_pairs_sample_split_window_250_step_100.pkl"
+      historical_path: "<NGAFID_DATA_DIR>/train_pairs_sample_split_window_250_step_100.pkl"
+      category: "data"
+      required_for_smoke: true
+      search_tokens: ["train_pairs_sample_split", "val_pairs_sample_split", "test_pairs_sample_split"]
+      notes: "These sample-level split artifacts are now available at step 100; they still indicate possible leakage and should be rebuilt at aircraft or sequence level before strong claims."
+
+paper_outputs:
+  required_figure_types:
+    - "case 1 benchmark comparison"
+    - "case 2 benchmark comparison"
+    - "hi/action timeline"
+    - "mask reason stacked plot"
+    - "ledger reconstruction plot"
+    - "governance sensitivity matrix"
+    - "cross-case invariant diagram"
+    - "audit vignette window"

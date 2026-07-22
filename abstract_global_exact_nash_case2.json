@@ -1,0 +1,61 @@
+{
+  "case_name": "case2",
+  "root_path": "<CASE2_ASCII_DIR>",
+  "shared_hi_root": "<CASE2_ASCII_DIR>",
+  "initial_state": "due",
+  "reachable_states": [
+    "due",
+    "critical"
+  ],
+  "shock_support": [
+    {
+      "name": "low",
+      "probability": "1/4",
+      "z_value": -1.0
+    },
+    {
+      "name": "mid",
+      "probability": "1/2",
+      "z_value": 0.0
+    },
+    {
+      "name": "high",
+      "probability": "1/4",
+      "z_value": 1.0
+    }
+  ],
+  "macro_actions": {
+    "0": "wait",
+    "1": "service"
+  },
+  "num_exact_pure_stationary_equilibria": 1,
+  "primary_equilibrium_profile": [
+    0,
+    3,
+    1
+  ],
+  "primary_equilibrium_strategies": [
+    {
+      "due": "wait",
+      "critical": "wait"
+    },
+    {
+      "due": "service",
+      "critical": "service"
+    },
+    {
+      "due": "wait",
+      "critical": "service"
+    }
+  ],
+  "primary_equilibrium_utilities_expr": [
+    "145615969/31250",
+    "42669813/8000",
+    "21196915511/4000000"
+  ],
+  "primary_equilibrium_utilities_value": [
+    4659.711008,
+    5333.726625,
+    5299.22887775
+  ]
+}

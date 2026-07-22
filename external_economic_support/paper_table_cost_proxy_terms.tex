@@ -1,0 +1,23 @@
+\begin{tabular}{p{3.0cm}p{3.5cm}p{3.5cm}p{3.5cm}p{3.2cm}p{2.8cm}}
+        \hline
+        Ledger term & Meaning & Case 1 usage & Case 2 usage & External support & Calibration status \\
+        \hline
+        gross\_operating\_value & Positive normalized value from sustained profitable production & Captures productive operating value while plant remains up & - & TEP economic NMPC / TEP benchmark & normalized\_proxy \\
+production\_loss\_cost & Lost value during downtime or reduced uptime & Converts downtime into lost productive value & - & Siemens downtime report & range\_informed\_normalized\_proxy \\
+preventive\_maintenance\_cost & Planned intervention burden & Minor/general/perfect maintenance cost ladder & Scheduled maintenance burden proxy & Process-industry review / BTS Form 41 & externally\_structured\_proxy \\
+corrective\_maintenance\_cost & Failure-driven or emergency repair burden & Emergency intervention / failure response & Reactive maintenance under fleet disruption & Process review / BTS Form 41 / fleet scheduling papers & externally\_structured\_proxy \\
+failure\_shutdown\_cost & High-severity stop or outage burden & Forced production stop under late intervention & - & Downtime report & range\_informed\_normalized\_proxy \\
+logistics\_coordination\_cost & Coordination overhead from concurrent maintenance & Multi-plant synchronization burden & - & Supply-chain / spare-management literature & conceptual\_proxy \\
+shared\_crew\_cost & Labor and shared maintenance crew burden & Additional burden under simultaneous plant work & - & Process-industry maintenance cost review & conceptual\_proxy \\
+spare\_stockout\_cost & Penalty when required spare is unavailable & Blocks or degrades plant intervention quality & Blocks aircraft maintenance execution & Spare-inventory / predictive-maintenance integration literature & conceptual\_proxy \\
+deferred\_maintenance\_risk\_cost & Economic burden of postponing needed maintenance & Escalates when risky deferral persists & Escalates under resource or spare constraints & PwC PdM report / fleet CBM scheduling papers & conceptual\_proxy \\
+hi\_risk\_penalty & Transparent health-severity proxy near failure & Safety-margin term near critical HI & Aircraft health-warning burden term & Benchmark realism only & weak\_support\_proxy \\
+availability\_value & Positive value of keeping aircraft mission-capable & - & Rewards available fleet capacity & IATA operational availability guidance & conceptual\_proxy \\
+scheduled\_service\_value & Positive service-delivery value when planned flying is protected & - & Rewards keeping schedule and preventing service loss & BTS on-time performance / IATA availability & benchmark\_realism\_proxy \\
+facility\_occupation\_cost & Burden from occupying scarce maintenance slots & - & Duration-based facility resource cost & Fleet CBM scheduling papers & conceptual\_proxy \\
+facility\_queue\_delay\_cost & Burden from waiting for maintenance capacity & - & Queue-time penalty under constrained capacity & Fleet scheduling / FAA delay propagation framework & conceptual\_proxy \\
+flight\_delay\_cost & Delay-minutes penalty & - & Public delay-cost reference applied post hoc & EUROCONTROL / FAA / BTS & range\_calibrated\_proxy \\
+cancellation\_or\_mission\_loss & High-severity loss when mission or flight is not delivered & - & Cancellation-sensitive service-loss term & BTS cancellations / fleet scheduling literature & benchmark\_realism\_proxy \\
+net\_system\_value & Weighted aggregate of open-source-supported proxy ledger terms & Policy-comparison score for plant maintenance decisions & Policy-comparison score for fleet maintenance decisions & Open-source multi-source aggregation & posthoc\_proxy\_only \\
+        \hline
+        \end{tabular}

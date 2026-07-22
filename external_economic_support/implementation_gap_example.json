@@ -1,0 +1,12 @@
+{
+  "blocked_intervention_count": 4,
+  "delayed_intervention_count": 3,
+  "capacity_block_count": 1,
+  "spare_block_count": 1,
+  "cooldown_block_count": 1,
+  "budget_block_count": 1,
+  "accumulated_hi_risk_due_to_gap": 2.34,
+  "economic_loss_due_to_gap": 2.2,
+  "gap_rate": 0.666667,
+  "gap_severity_score": 1.622667
+}

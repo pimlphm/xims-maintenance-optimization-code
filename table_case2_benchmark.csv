@@ -1,0 +1,7 @@
+variant,source_algo,return_value,return_index,mean_hi,fail_cost,pm_cost,maint_count,safety_score,case,provenance
+GSL-DQN (full),GSL-DQN (QMIX-based),1468443.0,100.0,0.747,0.0,8031.87,45.0,1.0,Case 2,historical_notebook_output
+Shared-value proxy (QMIX),QMIX,1375445.99,93.7,0.733,0.0,7656.87,45.0,0.932,Case 2,historical_notebook_output
+Value-decomposition proxy (VDN),VDN,1047972.99,71.4,0.62,0.0,7501.19,41.666667,0.4,Case 2,historical_notebook_output
+Independent learner proxy (IQL),IQL,1238090.64,84.3,0.641,600.0,7481.87,45.0,0.101,Case 2,historical_notebook_output
+Actor-critic proxy (MAPPO),MAPPO,1356544.33,92.4,0.72,0.0,8281.87,45.0,0.875,Case 2,historical_notebook_output
+No-maint baseline,Notebook cell 29,1331378.6280939998,,0.6456211027777777,1800.0,0.0,0.0,,Case 2,historical_notebook_output

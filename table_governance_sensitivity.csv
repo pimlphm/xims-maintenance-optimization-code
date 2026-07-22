@@ -1,0 +1,12 @@
+case,profile,phase,mean_reward,mean_fail_cost,maintenance_rate,w_profit,w_fail,w_maint,w_hi,status
+Case 1,dynamic_multi_round,Profit,36.451337,0.0,0.0,1.0,0.9,0.7,0.3,historical_notebook_output
+Case 1,dynamic_multi_round,Cost,-118.484673,0.0,0.0,1.1,0.98,0.6,0.42,historical_notebook_output
+Case 1,dynamic_multi_round,Safety,-4745.18284,0.0,0.25,0.82,1.72,0.9,1.24,historical_notebook_output
+Case 1,dynamic_multi_round,Recovery,-8651.546282,0.0,0.0,1.0,0.9,0.7,0.3,historical_notebook_output
+Case 2,dynamic_multi_round,Profit,37.502036,0.0,0.0,1.0,0.9,0.7,0.3,historical_notebook_output
+Case 2,dynamic_multi_round,Cost,-723.934893,0.0,0.0125,1.1,0.98,0.6,0.42,historical_notebook_output
+Case 2,dynamic_multi_round,Safety,-7126.44481,0.0,0.233333,0.74,1.88,1.06,1.5,historical_notebook_output
+Case 2,dynamic_multi_round,Recovery,-11243.556923,0.0,0.0,1.0,0.9,0.7,0.3,historical_notebook_output
+Case 1,conservative,not_reproduced,,,,0.85,1.5,1.1,1.2,planned_only
+Case 1,balanced,not_reproduced,,,,1.0,1.0,1.0,1.0,planned_only
+Case 1,aggressive,not_reproduced,,,,1.2,0.8,0.8,0.7,planned_only
