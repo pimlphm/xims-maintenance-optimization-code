@@ -44,9 +44,11 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 ### URL of the site describing the software (or project)
 
-**[暂留空]**
+**[直接填写；当前为私有仓库]**
 
-当前没有已确认的公开项目网页或代码仓库。公开仓库建立后填写稳定 URL，不要填写本地磁盘路径或临时分享链接。
+> https://github.com/pimlphm/xims-maintenance-optimization-code
+
+该 URL 指向受控访问的私有 GitHub 仓库。许可和权利人批准后如改为公开仓库，URL 可保持不变。
 
 ### Development start date
 
@@ -158,19 +160,19 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 **[当前选择或输入]**
 
-> No — not yet. A Git-based public software forge is planned after contributor, rights-holder and licence approval.
+> GitHub
 
 ### If so, provide the link to the code repository or the access URL
 
-**[暂留空]**
+**[直接填写]**
 
-公开仓库建立后填写其主页 URL。
+> https://github.com/pimlphm/xims-maintenance-optimization-code
 
 ### How to access the source code?
 
 **[当前选择最接近的值]**
 
-> Restricted or controlled access during pre-release; public access is planned after contributor and licence approval.
+> Restricted access through a private GitHub repository during pre-release; public access is planned after contributor, rights-holder and licence approval.
 
 若界面只有简化选项，当前选择 **Restricted access**；公开发布后改为 **Open access**。
 
@@ -178,9 +180,9 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 **[当前建议]**
 
-> No formal VCS was identified in the retained source snapshot; Git is planned for the public repository.
+> Git
 
-当前通过版本化 ZIP、来源清单和 SHA-256 校验记录包级来源与完整性。公开仓库创建前不要把 Git 登记为已经存在的事实。
+当前主分支为 `main`，GitHub 私有仓库保存版本历史；版本化 ZIP、来源清单和 SHA-256 校验值继续用于归档完整性验证。
 
 ### What tests were used to verify the code quality?
 
@@ -215,20 +217,17 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 ### Provide links to user and/or developer documentation, if possible
 
-**[当前暂留空]**
+**[逐项添加；当前链接需要 GitHub 私有仓库访问权限]**
 
-文档目前在 ZIP 内而非稳定公开 URL。公开仓库建立后逐项添加以下文件或目录的永久链接：
-
-- `README.md`
-- `CODE_CATALOG.md`
-- `SOURCE_MANIFEST.csv`
-- `requirements.txt`
-- `configs/`
-- `PREDICTIVE_LOOP_ENGINEERING_FOR_PDM.md`
-- `predictive_loop_project_map.md`
-- Nash and governance methodology/audit reports
-- `SECURITY_AND_LIMITATIONS.md`
-- 正式 `LICENSE`
+- `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/README.md`
+- `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/CODE_CATALOG.md`
+- `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/SOURCE_MANIFEST.csv`
+- `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/requirements.txt`
+- `https://github.com/pimlphm/xims-maintenance-optimization-code/tree/main/configs`
+- `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/PREDICTIVE_LOOP_ENGINEERING_FOR_PDM.md`
+- `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/predictive_loop_project_map.md`
+- `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/SECURITY_AND_LIMITATIONS.md`
+- `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/docs/DMP_OPIDoR_questionnaire.md`
 
 ### Additional information
 
