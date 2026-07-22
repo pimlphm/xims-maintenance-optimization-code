@@ -18,6 +18,7 @@
       <nav aria-label="Primary navigation">
         <a href="#sandbox">Sandbox</a>
         <a href="#governance">Governance</a>
+        <a href="#architecture">Architecture</a>
         <a href="https://github.com/pimlphm/xims-maintenance-optimization-code">Source ↗</a>
       </nav>
     </header>
@@ -110,6 +111,22 @@
           <article><span>01</span><h3>Assumptions exposed</h3><p>No hidden price table: condition and cost inputs stay visible next to the recommendation.</p></article>
           <article><span>02</span><h3>Alternatives retained</h3><p>The interface shows all candidate actions and their expected costs, not only the winner.</p></article>
           <article><span>03</span><h3>Human decision boundary</h3><p>This exploratory GUI supports research discussion; it does not autonomously control maintenance.</p></article>
+        </div>
+      </section>
+      <section class="architecture" id="architecture" aria-labelledby="architecture-title">
+        <div class="architecture-heading">
+          <p class="eyebrow">Dual delivery architecture</p>
+          <h2 id="architecture-title">One transparent contract, two usable interfaces.</h2>
+          <p>The browser application supports interactive review. The dependency-free Python plug-in exposes the same bounded decision model to a host system without starting a server or opening a window.</p>
+        </div>
+        <div class="architecture-grid" aria-label="GMO-CODE software architecture">
+          <article><span>Standalone interface</span><h3>Browser GUI</h3><p>Scenario inputs, action comparison, explanation and complete cost ledger.</p></article>
+          <div class="architecture-core"><small>Shared governed contract</small><strong>Risk proxy + transparent cost ledger</strong><code>evaluateDecision(input) / plugin.evaluate(payload)</code></div>
+          <article><span>Integration interface</span><h3>Python plug-in</h3><p>Manifest discovery, factory entry point, host registration and JSON-compatible results.</p></article>
+        </div>
+        <div class="architecture-links">
+          <a href="https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/docs/SOFTWARE_ARCHITECTURE.md">Read architecture specification</a>
+          <a href="https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/docs/PLUGIN_INTERFACE.md">Read plug-in API contract</a>
         </div>
       </section>
     </main>

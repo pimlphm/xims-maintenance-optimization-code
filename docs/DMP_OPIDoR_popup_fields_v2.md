@@ -1,10 +1,16 @@
 # GMO-CODE — DMP OPIDoR popup fields v2
 
-Updated: 2026-07-22  
+Updated: 2026-07-23
+
 Public repository: https://github.com/pimlphm/xims-maintenance-optimization-code  
-Versioned public release: https://github.com/pimlphm/xims-maintenance-optimization-code/releases/tag/v0.1.0
+Versioned public release: https://github.com/pimlphm/xims-maintenance-optimization-code/releases/tag/v0.2.0
 
 This supplement gives one value for every field shown in the DMP OPIDoR popups. Add each record separately.
+
+## Software typology
+
+- **Primary typologies:** `Standalone software`; `Plug-in`; `Software component`
+- **Additional typologies:** `Application software`; `Web application`; `Optimization software`; `Decision-support software`; `Machine-learning software`; `Computational notebook`
 
 ## 1. Documentation — Linked references
 
@@ -21,6 +27,20 @@ This supplement gives one value for every field shown in the DMP OPIDoR popups. 
 - **Resource identifier:** `https://pimlphm.github.io/xims-maintenance-optimization-code/`
 - **Resource identifier type:** `URL`
 - **Audience:** `Researchers, users and developers`
+
+### Record 1B — Software architecture
+
+- **Resource title:** `GMO-CODE dual-delivery software architecture specification`
+- **Resource identifier:** `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/docs/SOFTWARE_ARCHITECTURE.md`
+- **Resource identifier type:** `URL`
+- **Audience:** `Developers, maintainers, integrators, reviewers and data stewards`
+
+### Record 1C — Plug-in interface contract
+
+- **Resource title:** `GMO-CODE Python plug-in interface and integration contract`
+- **Resource identifier:** `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/docs/PLUGIN_INTERFACE.md`
+- **Resource identifier type:** `URL`
+- **Audience:** `Host-application developers, software integrators and maintainers`
 
 ### Record 2 — Code catalogue
 
@@ -96,42 +116,42 @@ YAML, JSON, CSV, Markdown and TeX are configuration, interchange or documentatio
 
 ## 4. Dependencies popups
 
-Add one record per dependency. Versions are deliberately reported as unpinned because `v0.1.0` does not contain a lock file.
+Add one record per dependency. Versions are deliberately reported as unpinned because `v0.2.0` does not contain a lock file.
 
 | Dependency Name | Dependency version | Dependency URI |
 | --- | --- | --- |
-| JupyterLab or Jupyter Notebook | Not pinned in v0.1.0 | https://jupyter.org/ |
-| joblib | Not pinned in v0.1.0 | https://pypi.org/project/joblib/ |
-| Keras | Not pinned in v0.1.0 | https://pypi.org/project/keras/ |
-| matplotlib | Not pinned in v0.1.0 | https://pypi.org/project/matplotlib/ |
-| NumPy | Not pinned in v0.1.0 | https://pypi.org/project/numpy/ |
-| pandas | Not pinned in v0.1.0 | https://pypi.org/project/pandas/ |
-| Pillow | Not pinned in v0.1.0 | https://pypi.org/project/pillow/ |
-| prettytable | Not pinned in v0.1.0 | https://pypi.org/project/prettytable/ |
-| PyYAML | Not pinned in v0.1.0 | https://pypi.org/project/PyYAML/ |
-| requests | Not pinned in v0.1.0 | https://pypi.org/project/requests/ |
-| scikit-learn | Not pinned in v0.1.0 | https://pypi.org/project/scikit-learn/ |
-| SciPy | Not pinned in v0.1.0 | https://pypi.org/project/scipy/ |
-| SymPy | Not pinned in v0.1.0 | https://pypi.org/project/sympy/ |
-| TensorFlow | Not pinned in v0.1.0 | https://pypi.org/project/tensorflow/ |
-| PyTorch | Not pinned in v0.1.0 | https://pypi.org/project/torch/ |
-| Project-specific upstream modules: model, utility, preProcessingDataTEP, process_ngfaid_data and marl_enhancements | Not publicly versioned in v0.1.0 | https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/predictive_loop_project_map.md |
+| JupyterLab or Jupyter Notebook | Not pinned in v0.2.0 | https://jupyter.org/ |
+| joblib | Not pinned in v0.2.0 | https://pypi.org/project/joblib/ |
+| Keras | Not pinned in v0.2.0 | https://pypi.org/project/keras/ |
+| matplotlib | Not pinned in v0.2.0 | https://pypi.org/project/matplotlib/ |
+| NumPy | Not pinned in v0.2.0 | https://pypi.org/project/numpy/ |
+| pandas | Not pinned in v0.2.0 | https://pypi.org/project/pandas/ |
+| Pillow | Not pinned in v0.2.0 | https://pypi.org/project/pillow/ |
+| prettytable | Not pinned in v0.2.0 | https://pypi.org/project/prettytable/ |
+| PyYAML | Not pinned in v0.2.0 | https://pypi.org/project/PyYAML/ |
+| requests | Not pinned in v0.2.0 | https://pypi.org/project/requests/ |
+| scikit-learn | Not pinned in v0.2.0 | https://pypi.org/project/scikit-learn/ |
+| SciPy | Not pinned in v0.2.0 | https://pypi.org/project/scipy/ |
+| SymPy | Not pinned in v0.2.0 | https://pypi.org/project/sympy/ |
+| TensorFlow | Not pinned in v0.2.0 | https://pypi.org/project/tensorflow/ |
+| PyTorch | Not pinned in v0.2.0 | https://pypi.org/project/torch/ |
+| Project-specific upstream modules: model, utility, preProcessingDataTEP, process_ngfaid_data and marl_enhancements | Not publicly versioned in v0.2.0 | https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/predictive_loop_project_map.md |
 
 Do not treat the five project-specific module names as ordinary PyPI packages. They are upstream or local workflow components, and some are absent from the sanitized public package.
 
 ### Runtime environment — Additional information
 
-> GMO-CODE is distributed as Python modules, one Jupyter notebook with a corresponding Python export, YAML and JSON configuration, CSV support and audit tables, Markdown documentation and small TeX methodology fragments. The notebook metadata records Python 3.11.14, while dependency versions remain unpinned in v0.1.0. The package was prepared and validated on Microsoft Windows. CPU execution is supported for many analyses; full deep-reinforcement-learning, multi-agent and sensitivity experiments may benefit from a CUDA-capable GPU. TEP and NGAFID data, checkpoints and large generated outputs are not distributed. Several complete-workflow imports refer to project-specific upstream modules documented in the project map and should not be installed from PyPI by name.
+> GMO-CODE is distributed as Python modules, a dependency-free Python plug-in façade, one Jupyter notebook with a corresponding Python export, a standalone browser GUI, YAML and JSON configuration, CSV support and audit tables, Markdown documentation and small TeX methodology fragments. The notebook metadata records Python 3.11.14, while research-workflow dependency versions remain unpinned in v0.2.0. The plug-in itself requires only Python 3.10 or later and the standard library. The package was prepared and validated on Microsoft Windows. CPU execution is supported for many analyses; full deep-reinforcement-learning, multi-agent and sensitivity experiments may benefit from a CUDA-capable GPU. TEP and NGAFID data, checkpoints and large generated outputs are not distributed. Several complete-workflow imports refer to project-specific upstream modules documented in the project map and should not be installed from PyPI by name.
 
 ## 5. Software preservation — catalogue/repository popup
 
 - **Select or add the catalogue (or repository) in which the software is referenced:** `GitHub`
-- **Indicate the persistent identifier:** `https://github.com/pimlphm/xims-maintenance-optimization-code/releases/tag/v0.1.0`
+- **Indicate the persistent identifier:** `https://github.com/pimlphm/xims-maintenance-optimization-code/releases/tag/v0.2.0`
 - **Then specify the ID type:** `URL`
 
 ### Referencing — Additional information
 
-> Version 0.1.0 is publicly referenced by a version-specific GitHub release URL. No software DOI or Software Heritage persistent identifier has yet been assigned. A later approved release should be deposited in a trusted research repository such as Zenodo or Recherche Data Gouv to obtain a DOI; the DMP record must then be updated without replacing the existing GitHub release reference.
+> Version 0.2.0 is publicly referenced by a version-specific GitHub release URL. No software DOI or Software Heritage persistent identifier has yet been assigned. A later approved release should be deposited in a trusted research repository such as Zenodo or Recherche Data Gouv to obtain a DOI; the DMP record must then be updated without replacing the existing GitHub release reference.
 
 ### Software Heritage field
 
@@ -141,8 +161,8 @@ Leave the SWHID field empty until an actual `swh:1:...` identifier has been veri
 
 ### Has information about this software already been published? — Record 1
 
-- **Resource title:** `GMO-CODE public source-code release v0.1.0`
-- **Resource identifier:** `https://github.com/pimlphm/xims-maintenance-optimization-code/releases/tag/v0.1.0`
+- **Resource title:** `GMO-CODE public source-code release v0.2.0`
+- **Resource identifier:** `https://github.com/pimlphm/xims-maintenance-optimization-code/releases/tag/v0.2.0`
 - **Resource identifier type:** `URL`
 - **Audience:** `Researchers, users and developers` — fill this only if the popup displays an Audience field.
 

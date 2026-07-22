@@ -108,17 +108,19 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 **[建议填写]**
 
-> 0.1.0
+> 0.2.0
 
-当前公开版本为预发布版本 `0.1.0`。软件许可、项目特定依赖和完整外部数据复现尚未最终确认；条件满足后可发布 `1.0.0`。
+当前公开版本为预发布版本 `0.2.0`。该版本新增可集成的 Python plug-in、机器可读 manifest、软件架构说明和公开 GUI。软件许可、项目特定依赖和完整外部数据复现尚未最终确认；条件满足后可发布 `1.0.0`。
 
 ### What is (or are) the software typology(ies)?
 
 **[选择或逐项输入]**
 
 - Standalone software
+- Plug-in
+- Software component
 - Application software
-- Simulation tool
+- Web application
 - Optimization software
 - Decision-support software
 - Machine-learning software
@@ -143,7 +145,7 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 - **Briefly describe the research output:** `Public research software that produces interpretable maintenance-impact and health information used as an upstream input to the maintenance-optimization workflow.`
 - **Research product persistent identifier:** `https://github.com/pimlphm/xims-maintenance-impact-code`
 - **Research product identifier type:** `URL`
-- **Version number:** `0.1.0`
+- **Version number:** `0.2.0`
 - **License:** `Not yet assigned; publicly visible source with no general reuse licence`
 
 #### Linked product 3 — NGAFID
@@ -389,7 +391,7 @@ YAML、JSON、CSV、Markdown 和 TeX 是配置、数据交换或文档格式，�
 
 **[当前建议选择]**
 
-> Yes — the sanitized `v0.1.0` source code and documentation are publicly available on GitHub. The associated optimization manuscript does not yet have a verified public DOI.
+> Yes — the sanitized `v0.2.0` source code, standalone browser interface, Python plug-in and architecture documentation are publicly available on GitHub. The associated optimization manuscript does not yet have a verified public DOI.
 
 如果该论文已经正式在线发表，应把本项改为 **Yes**，并填写正式出版记录。
 
