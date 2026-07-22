@@ -44,11 +44,11 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 ### URL of the site describing the software (or project)
 
-**[直接填写；当前为私有仓库]**
+**[直接填写；公开仓库]**
 
 > https://github.com/pimlphm/xims-maintenance-optimization-code
 
-该 URL 指向受控访问的私有 GitHub 仓库。许可和权利人批准后如改为公开仓库，URL 可保持不变。
+该 URL 指向公开 GitHub 仓库。
 
 ### Development start date
 
@@ -60,13 +60,11 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 ### First version release date
 
-**[当前建议暂留空]**
-
-`07/22/2026` 是净化上传包的制备日期，不等同于已经公开发布。只有项目组正式把该 ZIP 认定为第一版发布物时才填写：
+**[直接填写；mm/dd/yyyy]**
 
 > 07/22/2026
 
-否则等待首次公开存储库发布并填写实际日期。
+这是公开 GitHub `v0.1.0` 预发布版本的首次发布日期。
 
 ### Principal areas of application
 
@@ -112,29 +110,68 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 > 0.1.0
 
-当前软件仍处于公开发布之前，许可、公开仓库和完整外部数据复现尚未最终确认，因此建议使用预发布版本 `0.1.0`。首次正式公开发布后可改为 `1.0.0`。
+当前公开版本为预发布版本 `0.1.0`。软件许可、项目特定依赖和完整外部数据复现尚未最终确认；条件满足后可发布 `1.0.0`。
 
 ### What is (or are) the software typology(ies)?
 
 **[选择或逐项输入]**
 
-- Research software
-- Scientific software
+- Standalone software
+- Application software
+- Simulation tool
 - Optimization software
-- Machine-learning software
 - Decision-support software
-- Simulation software
-- Computational notebooks
+- Machine-learning software
+- Computational notebook
 
 ### Is your software linked to any other research products?
 
-**[逐项添加]**
+**[点击 Add an element；以下每一组建立一个独立关联产品]**
 
-1. **Simulation data Tennessee Eastman Process (TEP)** — Upstream process-simulation and health/prognostic data used by the industrial maintenance case. This is already represented by the existing TEP research output and must not be duplicated or modified.
-2. **MII-CODE: Code for interpretable maintenance-impact identification using C-MAPSS and NGAFID** — Upstream maintenance-impact information used to support maintenance decision modelling.
-3. **NGAFID public aviation maintenance dataset** — Upstream dataset for the fleet or aviation case; `https://doi.org/10.5281/zenodo.6624956`.
-4. **Cross scenarios interpretable quantification of maintenance action effects on system health via liquid Kolmogorov-Arnold operator based framework** — Upstream scientific publication; `https://doi.org/10.1016/j.ress.2026.112898`.
-5. **Governable and interpretable deep reinforcement learning for industrial maintenance optimization** — Associated manuscript; public publication identifier not yet verified.
+#### Linked product 1 — existing TEP research output
+
+- **Full name:** `Simulation data Tennessee Eastman Process`
+- **Briefly describe the research output:** `Simulation data and derived health or prognostic inputs from the Tennessee Eastman Process used by the industrial maintenance-optimization case. This product is already represented by the existing TEP entry and must not be duplicated or modified.`
+- **Research product persistent identifier:** `Not yet assigned`
+- **Research product identifier type:** leave blank until an identifier is assigned.
+- **Version number:** `Not specified`
+- **License:** `Not yet specified in the existing TEP record`
+
+#### Linked product 2 — MII-CODE
+
+- **Full name:** `Code for interpretable maintenance-impact identification using C-MAPSS and NGAFID`
+- **Briefly describe the research output:** `Public research software that produces interpretable maintenance-impact and health information used as an upstream input to the maintenance-optimization workflow.`
+- **Research product persistent identifier:** `https://github.com/pimlphm/xims-maintenance-impact-code`
+- **Research product identifier type:** `URL`
+- **Version number:** `0.1.0`
+- **License:** `Not yet assigned; publicly visible source with no general reuse licence`
+
+#### Linked product 3 — NGAFID
+
+- **Full name:** `A Large-Scale Annotated Multivariate Time Series Aviation Maintenance Dataset from the NGAFID`
+- **Briefly describe the research output:** `Public aviation flight and maintenance-label dataset used to construct and evaluate the fleet maintenance-optimization case.`
+- **Research product persistent identifier:** `10.5281/zenodo.6624956`
+- **Research product identifier type:** `DOI`
+- **Version number:** `v1`
+- **License:** `Creative Commons Attribution 4.0 International (CC BY 4.0)`
+
+#### Linked product 4 — upstream journal article
+
+- **Full name:** `Cross scenarios interpretable quantification of maintenance action effects on system health via liquid Kolmogorov-Arnold operator based framework`
+- **Briefly describe the research output:** `Peer-reviewed article describing the upstream interpretable maintenance-impact framework used by the optimization workflow.`
+- **Research product persistent identifier:** `10.1016/j.ress.2026.112898`
+- **Research product identifier type:** `DOI`
+- **Version number:** `Version of Record, 2026`
+- **License:** `No Creative Commons licence is specified in the accessible publisher record; Elsevier publisher terms apply.`
+
+#### Linked product 5 — associated optimization manuscript
+
+- **Full name:** `Governable and interpretable deep reinforcement learning for industrial maintenance optimization`
+- **Briefly describe the research output:** `Associated manuscript describing governable reinforcement-learning maintenance optimization, feasibility shielding, ledger-aligned rewards and the TEP and fleet case studies.`
+- **Research product persistent identifier:** `Not yet assigned`
+- **Research product identifier type:** leave blank until a DOI or repository identifier is assigned.
+- **Version number:** `Manuscript version, 2026`
+- **License:** `Not yet specified`
 
 ### Does the development of this software involve costs?
 
@@ -172,9 +209,9 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 **[当前选择最接近的值]**
 
-> Restricted access through a private GitHub repository during pre-release; public access is planned after contributor, rights-holder and licence approval.
+> Open access through the public GitHub repository. The source is publicly viewable, but reuse terms remain undefined until an explicit software licence is approved.
 
-若界面只有简化选项，当前选择 **Restricted access**；公开发布后改为 **Open access**。
+若界面只有简化选项，选择 **Open access**。
 
 ### Do you use a Version Control System (VCS)?
 
@@ -217,7 +254,7 @@ It describes the uploadable code from `Optimized maintenance for RESS`. It does 
 
 ### Provide links to user and/or developer documentation, if possible
 
-**[逐项添加；当前链接需要 GitHub 私有仓库访问权限]**
+**[逐项添加；公开链接]**
 
 - `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/README.md`
 - `https://github.com/pimlphm/xims-maintenance-optimization-code/blob/main/CODE_CATALOG.md`
@@ -342,7 +379,7 @@ YAML、JSON、CSV、Markdown 和 TeX 是配置、数据交换或文档格式，�
 
 **[直接粘贴]**
 
-> No explicit software licence was found in the retained source folders. Public distribution requires confirmation of software authors and rights holders, contributor and institutional approval, selection of an explicit software licence, and compatibility review for reused libraries, upstream software, datasets and third-party support material. The package does not redistribute raw TEP or NGAFID data, model checkpoints or publisher-controlled publication files. Third-party Python libraries remain subject to their own licences. The optional external language-model interface must be configured with user-supplied environment variables and does not include a credential. The software is research decision support and is not certified to autonomously control safety-critical maintenance. Until a licence is approved, the ZIP should be treated as a controlled pre-release package.
+> No explicit software licence was found in the retained source folders. The source is publicly visible on GitHub, but the absence of a software licence means that no general permission to copy, modify or redistribute it has yet been granted. Public reuse requires confirmation of software authors and rights holders, contributor and institutional approval, selection of an explicit software licence, and compatibility review for reused libraries, upstream software, datasets and third-party support material. The package does not redistribute raw TEP or NGAFID data, model checkpoints or publisher-controlled publication files. Third-party Python libraries remain subject to their own licences. The optional external language-model interface must be configured with user-supplied environment variables and does not include a credential. The software is research decision support and is not certified to autonomously control safety-critical maintenance.
 
 # 5. Scientific dissemination
 
@@ -352,7 +389,7 @@ YAML、JSON、CSV、Markdown 和 TeX 是配置、数据交换或文档格式，�
 
 **[当前建议选择]**
 
-> No — not for this exact software release. The methods and results are described in an associated manuscript, but no verified public publication record or DOI for the exact manuscript was identified in the retained project materials.
+> Yes — the sanitized `v0.1.0` source code and documentation are publicly available on GitHub. The associated optimization manuscript does not yet have a verified public DOI.
 
 如果该论文已经正式在线发表，应把本项改为 **Yes**，并填写正式出版记录。
 
