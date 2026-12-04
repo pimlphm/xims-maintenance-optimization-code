@@ -1,0 +1,665 @@
+\section{Complete formula reference and derivations}
+\label{supp:complete-formulas}
+
+This section gives the governing definitions for management preferences, maintenance requests, component-wise learning, economic accounting, and maintenance resilience. The simulator's health, admissibility, and loss transition equations appear in Section~\ref{sec:r13_transitions}. The weight-error measure is given in Equation~\eqref{eq:r13_weight_mae} and the service-deficit measure in Equation~\eqref{eq:additional_service_deficit}. Equation numbers use the supplement prefix. The same symbols denote the same quantities throughout the paper and supplement.
+\subsection{The governed shielded-ledger deep Q-Network framework}
+\label{sec:framework}
+\begin{changedtext}
+The framework links management instructions, locally proposed maintenance, shared-resource admission and the resulting records. Figure~\ref{fig:main-loop} shows where the instruction routes converge and where two separate evaluations begin. Instruction fidelity uses the accepted weight history. Maintenance outcomes use the active weights and the recorded actions and consequences. An optional, jointly evaluated adjustment can alter an operative copy of the authorized weights.
+\end{changedtext}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=.68\textheight,keepaspectratio]{revision_figures/governance_gsl_dqn_architecture.png}
+\caption{\revisioncaption{Governance, maintenance decisions, simulation-based learning, and operating records.}}
+\label{fig:r13_supplementary_decision_chain}
+\label{fig:main-loop}
+\label{fig:methodology_difference}
+\end{figure}
+\begin{changedtext}
+Following instruction interpretation and managerial authorization, all instruction processing methods considered here can use the same adjustment procedure with the same trained GSL-DQN. Each method starts from its own accepted weights. The procedure uses a separate copy to compare a finite set of candidate combinations, changing only the weights authorized for adjustment and retaining the original settings as a candidate. Existing hard constraints and any weights that must be followed exactly remain unchanged. The original instruction history and reference weights also remain unchanged, with the latter retained for intent scoring and target utility evaluation. Among candidates in this finite set that satisfy the service, health, target utility, availability, risk, and resource criteria, the procedure selects the setting with the lowest estimated economic loss in the calibration scenarios. The researchers evaluate the selected setting using independent holdout scenarios. During operation, each asset's local network proposes maintenance requests, and the shared resource coordinator determines actual execution subject to constraints on crews, spares, and preventive maintenance allocations. During training, GSL-DQN records observations, requested actions, executed actions, and their consequences. It updates the value estimates of the requested actions using the outcomes after execution, so that the effects of coordination and waiting enter learning. The researchers keep the weights fixed within each training episode and evaluate the weight updates arising from successive management instructions after training.
+
+Sections~\ref{sec:r15_intent_search} and~\ref{sec:template_control} describe the adjustment and the accurate-entry template control.
+\end{changedtext}
+
+\begin{changedtext}
+Health thresholds, cooldown and shared resource rules remain fixed across the
+primary controller comparison, which supplies the same numerical preferences
+directly to every method. The local networks combine simulated observations,
+governance and masks to propose maintenance requests. The
+simulator advances health, service and resources and records eight
+raw accounts per asset. These accounts map to six normalized consequences,
+averaged across agents for learning. GSL-DQN uses temporal-difference (TD)
+learning. Case~1 shares local network parameters. Case~2 additionally
+uses the centralized component mixer
+in Figure~\ref{fig:r13_actual_component_mixing}. Case~2 uses public maintenance-event records as case context. The disclosed simulation model governs the transitions in this figure.
+The operating record links each request, the executed action, the reason for
+any deferral and the resulting service, health and cost. It makes a simulated
+decision traceable to the input weights and the shared constraints.
+\end{changedtext}
+
+\subsubsection{Management requirements and the governance compiler}
+\label{subsec:gov-compilation}
+A governance weight expresses the relative importance assigned to one of six
+consequence categories. The compiler reads the current management requirement,
+its effective time, the preceding weights actually used, and the permitted
+numeric range. It translates that requirement into a proposed weight update
+and a decision to apply it, request clarification or reject unsupported content.
+The shared checking and execution procedure determines the active numerical
+weights. The maintenance policy generates the subsequent maintenance requests.
+
+The general architecture accommodates declared operating rules and thresholds.
+The primary supplementary language experiment changes only logistics,
+preventive-maintenance and registered-failure weights; a separate breadth test
+updates all six weights. Health thresholds and resource rules are held common
+in the primary method comparison. The separately identified direct-GT control activates the reference weights by design.
+
+\begin{changedtext}
+The governance framework first converts managerial requirements into the six weights used in Eq.~\eqref{eq:r13_local_request}. Fixed templates read inputs in prescribed formats, and manually defined rules match known sentence patterns. The LLM uses the history of applied weight settings to interpret expressions beyond the coverage of templates and rules and identify the weights to be modified and the requested operations. A separate, prewritten numerical verification program compares the numbers, percentage units, or historical time references that can be explicitly extracted from the original instruction with the LLM's interpretation. If the program detects a clear conflict, it asks the LLM to reinterpret the instruction once. The execution program shared by all methods computes the weights, checks them against their bounds, and stores the history of the weight settings actually applied. Before simulation, the researchers specify the modification operations associated with each requirement and calculate the original reference weights in the predefined sequence. The researchers use these reference weights only for scoring and do not provide them to the language methods under evaluation.
+
+The expanded-rule baseline also covers aliases and forms introduced during development, including specified ways to withdraw a draft. Those rules remain fixed during the test. The event-wise LLM interprets the current instruction using the actual preceding weight history. A separate batch baseline interprets the complete plan at once. \ref{sec:r13_operation_design} gives representative instructions and their effects. The combined route uses the fixed grammar when it can interpret the request and the numerical-evidence-checked LLM for remaining expressions. A request for clarification or a rejected proposal leaves the most recent valid weights in effect.
+
+This division of work preserves a traceable mapping from prose to applied weights while keeping arithmetic and history retrieval identical across routes. A structured template supplied with the same valid operations produces the same effective weights. Under the same controller, states and disturbances, equal operative weight sequences give the same decisions. The experiments therefore report instruction fidelity, processing time and downstream economic performance separately.
+\end{changedtext}
+
+\subsubsection{Local requests and shared-resource coordination}
+\label{subsubsec:mask-logic}
+Each agent has ten request choices. Request $0$ means no preventive intervention.
+Request $1+3j+l$ selects target $j\in\{0,1,2\}$ and grade
+$l\in\{0,1,2\}$, denoting minor, intermediate or perfect preventive maintenance.
+The three grades differ in recovery, subsequent deterioration multiplier and
+cost. The supplementary duration of preventive work is one decision step for
+every grade.
+
+\begin{changedtext}
+Before each agent submits a maintenance request, we screen locally admissible requests using information observable to that agent. The screening conditions include observed component health, maintenance cooldown, current maintenance status, and the current availability of shared spares, facility capacity, remaining preventive maintenance counts, and preventive maintenance budget allocations. Local screening excludes requests that violate these conditions, so each agent selects only from requests currently admissible to it. The agent then scores the six long-term consequence values of each candidate using the six current management weights and selects the request with the highest weighted score. Because different assets may simultaneously request the same crews, spares, or facilities, requests that are individually admissible can still compete for shared resources during joint execution. Shared-resource coordination is therefore required to translate the agents' separately submitted requests into executed maintenance arrangements that satisfy the common resource constraints.
+\end{changedtext}
+Let $\mathcal U_i(o_i)$ contain locally admissible requests. The proposed request is
+\begin{equation}
+u_i=\arg\max_{a\in\mathcal U_i(o_i)}
+\sum_{k=1}^{6}w_k q_{i,k}(o_i,a;g).
+\label{eq:r13_local_request}
+\end{equation}
+The shared dueling network represents each component value as
+\begin{equation}
+q_{i,k}(o_i,a;g)=V_k(o_i,g)+A_k(o_i,g,a)
+-\frac{1}{10}\sum_{a'=0}^{9}A_k(o_i,g,a').
+\label{eq:r13_dueling_components}
+\end{equation}
+The mean advantage uses the nominal ten-action alphabet; the mask is applied
+when requests are selected.
+
+Individually admissible requests can still compete for the same resource.
+The common coordinator therefore maps the joint request to an executed vector:
+\begin{equation}
+e_t=\Pi_{x_t}(u_t).
+\label{eq:r13_request_execution}
+\end{equation}
+\begin{changedtext}
+Maintenance requests submitted by different agents may compete for the same crews, maintenance facilities, spare parts, and preventive-maintenance resources. The central coordinator therefore determines which tasks are executed under the shared resource constraints. It processes requests in ascending order of each asset's observed minimum component health indicator (HI), using the asset identifier to break ties. For each admitted preventive-maintenance request, the system deducts the corresponding crew or maintenance-facility slot, one spare part of the required target type, one preventive-maintenance intervention allowance, and the specified maintenance cost. When shared resources are insufficient, the coordinator defers the affected request, and the asset receives no preventive-maintenance intervention during the current decision step. The system retains the original request, executed action, reason for deferral, and associated coordination cost. Because the same request may be deferred due to competing resource demands from other assets, these records allow value learning to attribute the resulting waiting, costs, and subsequent service and health consequences to the original request. The model can therefore estimate the long-term consequences of submitting that request under the common coordination rule. All main comparison methods use the same central coordinator, ensuring that their maintenance decisions are compared under common execution constraints.
+\end{changedtext}
+
+No preventive intervention remains an admissible request in the controlled
+comparison. Deterioration, registered failures, corrective scheduling and
+their costs continue according to the model. The optional protective shutdown
+is disabled in the main comparison. A separate protection scenario
+examines stopping service below a critical HI threshold. The scope of that
+protection, the treatment of initial damage and the repair clock are stated in
+\ref{sec:supp_operational_assumptions}.
+
+At each decision step, the framework does not output only a maintenance action. It outputs a maintenance decision record that can be inspected in a work-order-like manner. This record contains four elements: the selected action, the actions blocked by health or resource rules, the active governance object, and the ledger terms used to explain the expected consequence of the decision. Therefore, each recommendation can be checked through three practical questions: which actions were allowed, which action was finally selected, and which health, cost, risk, availability, or logistics factor supported this selection.
+
+% Supplementary implementation clarification; empirical results are inserted separately.
+% Requires amsmath and amssymb. Existing keys: rashid2018qmix, Roijers2013MODM.
+% Add Barreto2017SuccessorFeatures from supplementary_value_references.bib.
+\subsubsection{The value being estimated}
+\label{sec:supp_value_estimand}
+
+In the supplementary implementation, a requested maintenance action is the
+proposal generated by an agent, and an executed action is the intervention
+admitted by the common resource coordinator. We denote the joint request by
+$u$, the executed action by $e=\Pi_x(u)$, and the simulator state, including
+decision time and relevant history, by $x$. The coordinator applies the same
+resource rules to every method. A deferred request can incur a coordination
+cost even when the resulting physical intervention is unchanged. We therefore
+learn values of requests, including their coordinated outcomes.
+
+Each agent records eight raw accounting terms, grouped into six normalized
+consequences as defined in Equation~\eqref{eq:r13_six_consequences}.
+The scales remain fixed across methods and preferences. The team consequence
+is $\bar c=N^{-1}\sum_i c_i$, and the scalar training reward is $w^\top\bar c$.
+Monetary expenditure is evaluated separately from this learning objective.
+
+The local supplementary network receives 29 physical observation entries and
+the 16 governance entries. Two fully connected layers of width 128 with ReLU
+activation feed the dueling value and advantage outputs. Its six value outputs
+and ten-by-six advantages produce the local utility branches. Parameters are
+shared across the three plants and, separately, across the six aircraft.
+The centralized aircraft input stacks the six local physical observations,
+shared spares, facility availability, remaining preventive count and allocation,
+then appends governance. It contains 181 physical and 16 governance entries and
+uses the same noisy health estimates supplied to the local agents. Each
+coefficient/offset network has one width-128 ReLU layer. Thus the formal value
+conditions below refer to simulator state $x$, while the learned networks use
+the stated observable summaries of that state.
+
+For a fixed continuation policy $\pi_w$ and remaining horizon $H$, the requested
+action value for consequence $k$ is
+\begin{equation}
+Q_k^{\pi_w}(x,u)=
+\mathbb{E}\!\left[
+\sum_{j=0}^{H-1}\gamma^j\bar c_{k,t+j}
+\;\middle|\;x_t=x,\ u_t=u,\ e_t=\Pi_x(u),\ \pi_w
+\right].
+\label{eq:supp_request_value}
+\end{equation}
+The subsequent policy generates requests, and the coordinator acts at every
+transition. In Case~1, GSL-DQN shares local parameters and trains each local
+prediction against the same team-mean consequences.
+In Case~2, GSL-DQN uses a centralized mixer during training. Local
+observations summarize the joint process, so their predictions are assessed
+against actual continuations from saved simulator states.
+In Case~1, a local head predicts a team consequence conditional on its local
+information and the learned policy of the other agents. In Case~2, the six mixed
+team outputs are directly supervised by team component targets. The individual
+local branches are factorization utilities, whose allocation can be non-unique.
+They are distinct from the eight realized accounts recorded for each agent.
+
+\begin{changedtext}
+With a fixed continuation policy, the weighted value is the weighted sum of the consequence-specific values. An updated preference can change the future requests and hence the values being weighted. \ref{app:value_derivations} states the assumptions, bounds the change in value, and details the training targets. The request and execution records used in the following mixer are the same records used in the replay update.
+\end{changedtext}
+
+\subsubsection{Six-component mixing and resource coordination}
+\label{sec:supp_component_mixing}
+
+\begin{changedtext}
+In Case 2, each aircraft's local network separately estimates the long-term values of six consequence components from its local observation, candidate maintenance request, and governance preferences. During centralized training, the mixing network uses a global observation summary and governance inputs to generate a strictly positive mixing coefficient for each aircraft and a separate offset for each consequence component that depends on the global state and governance preferences. Each aircraft's mixing coefficient is obtained by applying the softplus function to the network output to produce a positive value and then dividing it by the number of agents $N$. The same coefficient is shared across all six consequence components of an aircraft, while each component has its own offset. For each consequence component, the mixer computes a weighted sum of the aircraft-level local values and adds the corresponding offset to obtain one of the six team-level value estimates. This construction allows each aircraft to learn the long-term consequences of different maintenance requests from its local information, while global information and team-level learning signals during centralized training jointly update the local networks. Sharing mixing coefficients across the six components provides a consistent way to combine aircraft-level estimates into component-specific team values while preserving the distinction between consequences.
+\end{changedtext}
+
+The full state-, request- and governance-dependent notation is
+\begin{equation}
+\widehat Q_k^{\mathrm{team}}(x,u;g)
+=b_k(x,g)+\sum_{i=1}^{N}\alpha_i(x,g)q_{i,k}(o_i,u_i;g),
+\qquad
+\alpha_i=\frac{\operatorname{softplus}(z_i)}{N}>0.
+\label{eq:supp_shared_component_mixer}
+\end{equation}
+For nonnegative weights, scalarization then gives
+\begin{equation}
+\sum_k w_k\widehat Q_k^{\mathrm{team}}
+=\sum_k w_k b_k+
+\sum_i\alpha_i\left(\sum_k w_k q_{i,k}\right).
+\label{eq:supp_scalarization_consistency}
+\end{equation}
+\begin{changedtext}
+When all six management weights are nonnegative, each agent shares one positive mixing coefficient across its consequence branches, and the joint candidate set is the Cartesian product of locally admissible requests before resource coordination, namely all joint request combinations formed by selecting one locally feasible request for each agent, weighting local component values before team mixing gives the same score as weighting the mixed team component values. Under these conditions, independently selecting the highest-scoring weighted local request for each agent also maximizes the weighted team score represented by the mixer, satisfying individual-global-max consistency (IGM). This result applies to request scoring before resource coordination.
+\end{changedtext} The standard QMIX
+baseline retains its nonlinear scalar monotonic mixer
+\cite{rashid2018qmix}.
+
+Shared facilities, spares and budgets couple the executed actions. If local
+maximizers jointly request excessive resources, the coordinator defers some
+requests. Maximizing local scores followed by projection and maximizing a joint
+value directly over resource-feasible executed actions are different
+optimization procedures. The request-value formulation learns the consequences
+of the specified coordinator. Its factorization still imposes representational
+restrictions on interactions between competing requests.
+
+Training uses joint records and centralized state for the aircraft mixer.
+\begin{changedtext}
+During execution, each agent generates maintenance requests using local information, and the central coordinator determines the executed actions subject to shared resource constraints. Experience replay stores both the original requests and the executed actions. Training constructs temporal-difference targets for the consequence components from the realized costs, service outcomes, and next state following coordination, and uses these targets to update the mixer's team value estimates for the original requests. Each agent's local utilities receive learning signals through the mixer. This update associates waiting charges and other consequences of coordination with the corresponding original requests, so that the learned values represent the team consequences of submitting requests under the specified coordination rule, including possible differences in waiting charges when different requests lead to the same executed actions in the same state.
+\end{changedtext}
+The mixed team estimates are defined in Equation~\eqref{eq:supp_shared_component_mixer}.
+We therefore describe execution as decentralized request generation with
+centralized resource coordination. A component head predicts a category of
+future team consequences; a local utility and its mixing coefficient describe
+the learned factorization. Causal credit for an individual intervention
+requires an additional controlled comparison. A local utility need not equal
+an agent's own expected expenditure. The separate raw accounts retain the
+agent-specific realized costs and events.
+
+At the disclosed state with three equal-health plants and two crews,
+requests $(1,1,0)$ and $(1,1,1)$ both execute $(1,1,0)$, while the latter
+incurs an additional 80 ECU waiting charge. This example motivates the
+matched requested-action and executed-action TD diagnostic. The branch
+experiment further examines component accuracy, candidate rankings and
+resulting costs under fixed and updated preferences.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth,height=.69\textheight,keepaspectratio]{revision_figures/qmix_workflow_en.png}
+\ifdefined\ShowNewRevision\captionsetup{labelfont+=revisionblue}\fi
+\caption{\revisioncaption{Workflow for consequence-specific value learning and shared-resource coordination}}
+\label{fig:r13_actual_component_mixing}
+\end{figure}
+\begin{changedtext}
+Figure~\ref{fig:r13_actual_component_mixing} summarizes the request-to-update cycle. The displayed value and target expressions indicate aggregation and bootstrapping schematically. The implementation maintains six consequence values and targets. It uses positive agent-indexed mixing coefficients shared across consequences (Equations~\eqref{eq:supp_shared_component_mixer} and~\eqref{eq:supp_scalarization_consistency}), selects the next locally admissible requests with the online network, and evaluates those requests with the target network as specified in Algorithm~\ref{alg:r13_request_learning}. Only the training mixer uses the global observed-state summary. During operation, the shared-resource coordinator maps the local requests to executable actions.
+\end{changedtext}
+
+
+\begin{changedtext}
+Algorithm~\ref{alg:r13_request_learning} specifies the sequence of maintenance request selection, resource coordination, and component-value updates. At the beginning of each decision step, the system updates the current governance information when a new management requirement is accepted. Each agent uses its local observations and governance information to estimate six long-term consequence values for feasible requests and selects the request with the highest weighted score under the current management weights, with the prescribed exploration applied during training. The common coordinator then determines which maintenance actions are admitted under shared-resource and execution constraints, and the environment executes these actions and advances the equipment states. The system records the original requests, executed actions, state transitions, and eight raw ledger entries so that the consequences of deferred or modified requests enter value learning. During a training update, the model samples joint transitions, uses the online network and next-step feasible-request sets to select subsequent requests, and evaluates those same requests with the target network for all six consequence components. In Case 1, the model constructs training targets from local values. In Case 2, a centralized mixing network combines the agents' component values into team-level values before the model calculates the training targets and updates the network parameters. Both implementations index current and next values by the originally submitted requests, allowing the model to learn the long-term team consequences of submitting requests under the common resource-coordination rules. During training, management preferences remain fixed within each episode, while repeated management instructions are evaluated separately after training.
+\end{changedtext}
+\begin{algorithm}[htbp]
+\small
+\DontPrintSemicolon
+\caption{Requested-action component learning}
+\label{alg:r13_request_learning}
+\KwIn{Local observations $o_i$, observed joint summary $s$, current governance $g$,
+common masks $M_i$, online and target networks, replay memory.}
+\KwOut{Executed maintenance actions and updated consequence-value estimates.}
+\For{each decision step}{
+  Update $g$ from an accepted management requirement when one arrives\;
+  \For{each agent $i$}{
+    Compute the six utility branches $q_{i,k}(o_i,a;g)$\;
+    Choose $u_i=\arg\max_{a:M_i(a)=1}\sum_k w_kq_{i,k}(o_i,a;g)$,
+    with the declared exploration during training\;
+  }
+  Execute the common admission rule $e=\Pi_x(u)$ and advance the simulator\;
+  Record $(o,s,g,u,e,\bar c,o',s',g',M',d)$ and the eight raw accounts\;
+  \If{a gradient update is due}{
+    Sample a batch of joint transitions\;
+    Select each $u'_i$ with the online weighted scores and next mask $M'_i$\;
+    Evaluate the same $u'_i$ with the target network for all six components\;
+    \eIf{Case~1}{
+      Form local targets and loss using Equation~\eqref{eq:supp_local_component_td}\;
+    }{
+      Mix the selected utilities using Equation~\eqref{eq:supp_shared_component_mixer}\;
+      Form team targets and loss using Equation~\eqref{eq:supp_component_td}\;
+    }
+    Update the online parameters; copy to the target network on the declared schedule\;
+  }
+}
+\end{algorithm}
+
+
+
+\subsubsection{\revisioncaption{Authorized weight calibration with a trained GSL-DQN}}
+\label{sec:authorized_weight_calibration}
+\begin{changedtext}
+The trained GSL-DQN uses new management weights to evaluate feasible maintenance requests with its network parameters held fixed. Changes in those weights may alter the continuation policy, subsequent asset states, and long-term operating consequences. \ref{sec:supp_reweighting} establishes the conditions for reweighting under a fixed continuation policy and analyzes the error that arises when that policy changes. Full-episode simulation evaluates the resulting maintenance outcomes at the new weights.
+
+Let $\mathbf b_t$ be the management weights after the current instruction is applied, $\mathcal F$ the coordinates authorized for adjustment, $\boldsymbol\delta$ a candidate offset, and $[\ell_k,u_k]$ the authorized bounds. The upper row of Equation~\eqref{eq:authorized_calibration_group} specifies the weights supplied to the controller. For $k\notin\mathcal F$, $w^{\mathrm{op}}_{t,k}=b_{t,k}$. After each new instruction, the system reapplies the same offset to that instruction's accepted weights, avoiding accumulation across successive updates. Subsequent instructions are interpreted using the accepted weights and their history, and GSL-DQN ranks maintenance requests using the operative weights.
+
+We prespecify a finite set of offsets within the authorization and include the zero offset as a reference. For each candidate, the trained GSL-DQN receives the operative weights and selects maintenance requests from the current asset state. The common coordinator determines the executed actions. In full-episode replay, the simulator records economic loss, service completion, asset health, failures, and resource use. Candidates face the same calibration tasks, trained models, and environmental draws.
+
+Let $\mathcal D_{\mathrm{feas}}$ be the candidate offsets that satisfy the prespecified service, health, risk, and execution criteria, and let $\overline L(\boldsymbol\delta;\theta)$ be mean economic loss on the calibration episodes at fixed network parameters $\theta$. The outer search selects
+\begin{subequations}\label{eq:authorized_calibration_group}
+\begin{align}
+w^{\mathrm{op}}_{t,k}&= \min\{u_k,\max\{\ell_k,b_{t,k}+\delta_k\}\},\quad k\in\mathcal F.
+ \label{eq:authorized_operative_weight} \\
+\boldsymbol\delta^*&\in \arg\min_{\boldsymbol\delta\in\mathcal D_{\mathrm{feas}}}
+ \overline L(\boldsymbol\delta;\theta).
+ \label{eq:authorized_offset_selection}
+\end{align}
+\end{subequations}
+The outer search evaluates the candidate settings. GSL-DQN selects requests at the given weights, and the simulator measures the full-episode consequences.
+
+We freeze the selected offset and network parameters for independent evaluation under management requirements and operating conditions excluded from calibration. The offset is retained if it meets the stated criteria in that evaluation. If it does not, the accepted weights continue to govern. The framework keeps the accepted management weights, the operative weights after authorized calibration, and the reference weights for scoring instruction fidelity separately. Instruction fidelity is assessed before calibration, and target utility is evaluated at the original requested weights. The same calibration procedure is available to all instruction-processing methods. Sections~\ref{sec:r15_intent_search} and~\ref{sec:r20_joint_language_controller} describe the corresponding experiments.
+\end{changedtext}
+
+\subsubsection{Consequence and economic accounting}
+\label{sec:r13_accounting}
+Let $G_t$ denote realized production contribution and let $C_t^{\rm log}$, $C_t^{\rm pm}$, $C_t^{\rm fail}$, and $C_t^{\rm stock}$ denote logistics, preventive-maintenance, registered-failure, and spare-shortage expenditure. The health, risk, and early-intervention/count penalties are denoted by $P_t^{\rm H}$, $P_t^{\rm risk}$, and $P_t^{\rm early}$. The six normalized consequence entries are
+\begin{equation}
+\begin{aligned}
+\mathbf r_t&=\left(G_t,-C_t^{\rm log},-(C_t^{\rm pm}+P_t^{\rm early}),-C_t^{\rm fail},-C_t^{\rm stock},-(P_t^{\rm H}+P_t^{\rm risk})\right)\oslash\mathbf b,\\
+\mathbf b&=(1200,200,300,1200,200,100).
+\end{aligned}
+\label{eq:r13_six_consequences}
+\end{equation}
+where $\oslash$ denotes entrywise division. The scales are fixed for all methods. The team reward uses the mean consequence vector across agents. Each value branch receives its own consequence target, and all branches use the same continuation request. Governance weights express preference; the fixed scales express numerical normalization.
+
+\begin{changedtext}
+We express economic loss and net operating contribution in the simulator's common economic accounting unit (ECU) and report these monetary outcomes separately from utility calculated using management weights. Economic loss equals the sum of the simulated logistics, preventive maintenance, failure, and stockout charges plus the operating contribution forgone from undelivered service, including contribution forgone during downtime. Net operating contribution equals the operating contribution generated by delivered service minus the same four charges. We sum the original, undiscounted monetary amounts across all assets and decision steps within each episode. In paired comparisons with the same total planned service and contribution per service unit, an increase in net operating contribution equals the corresponding decrease in economic loss, so the two measures give the same performance ranking.
+
+We denote the episode total of these four charges by $C$, total delivered and planned service by $Y$ and $D$, respectively, and the simulated operating contribution per service unit by $v$. With $v$ set to 12 ECU per service unit in the simulation, we calculate the two metrics as $N=vY-C,\quad L=C+v(D-Y)$, whose definitions yield $N+L=vD$ when added. Methods paired within the same demand scenario use the same planned service total and unit contribution $v$, so the sum of the two metrics is identical across methods. Higher net operating contribution therefore corresponds to lower economic loss, giving the same performance ranking.
+
+For the asset-step calculation, let
+$C_{i,t}=C_{i,t}^{\rm log}+C_{i,t}^{\rm pm}+C_{i,t}^{\rm fail}+C_{i,t}^{\rm stock}$
+sum the recorded logistics, preventive maintenance, failure and stockout
+charges for asset $i$ at step $t$. Let $D_{i,t}$ and $Y_{i,t}$ denote planned and
+delivered service, respectively. Delivered-service contribution is
+$G_{i,t}=vY_{i,t}$. The equivalent net operating contribution is
+\begin{subequations}\label{eq:economic_accounting_group}
+\begin{align}
+N&= \sum_{t,i}(G_{i,t}-C_{i,t}).
+\label{eq:r13_net_contribution} \\
+L&= \sum_{t,i}[C_{i,t}+v(D_{i,t}-Y_{i,t})]
+  =v\sum_{t,i}D_{i,t}-N.
+\label{eq:r13_economic_loss}
+\end{align}
+\end{subequations}
+Higher $N$ means more operating contribution remains after the four charges. Economic loss $L$ measures the gap from the contribution at full planned service. The first expression values unmet service once, including delivery foregone
+during downtime. The two terms distinguish charges recorded in the simulator
+and operating contribution forgone. The fixed outage surcharge in the failure
+account is a stipulated charge associated with a registered failure, treated
+as distinct from foregone contribution. If an operator's outage charge already
+includes that contribution, overlapping amounts would require reconciliation.
+
+The valuation reference is full delivery of the exogenously scheduled amount.
+Maintenance and resources determine feasible delivery. Because
+$0\le Y_{i,t}\le D_{i,t}$ and the cost accounts are nonnegative, $L\ge0$.
+If policies $A$ and $B$ face the same planned service, the reference cancels:
+$N^A-N^B=L^B-L^A$. Health and preference penalties,
+management weights and the learning discount enter the utility calculation.
+The monetary accounts use the same charge schedule and $v$ for every method.
+Amounts are reported in unscaled ECU. The separately reported discounted
+utility can be negative because it includes weighted penalties. Application
+to an operator requires measured contribution and cost records.
+\end{changedtext}
+
+
+The monetary limit in the action check is the preventive-maintenance budget. Corrective maintenance, emergency procurement, and logistics are recorded as operating expenditure outside that preventive budget. The intervention-count allowance is a separate resource. Corrective admission remains subject to crew availability; the stated emergency procurement rule supplies a missing corrective spare with its explicit shortage and procurement charges.
+
+\subsubsection{Risk, service, resilience and audit quantities}
+\label{sec:r13_outcome_definitions}
+\begin{changedtext}
+Let $F_e$ be the number of newly registered failure events in simulation episode $e$. A failure episode is counted once if $F_e>0$, regardless of how many events it contains. In the critical-start test, a new crossing is counted separately when a component starts the decision step above HI 0.20 and reaches the failure threshold during that step. Protective shutdown therefore separates remaining damage, new failure occurrence and service loss.
+
+We calculate service completion for each episode using $S_e=\frac{\sum_t y_{e,t}}{\sum_t d_{e,t}}$, where the numerator and denominator are the cumulative delivered and planned service over that episode, respectively, and both quantities at each decision step are totals across all assets. Mean service completion is given by $S=\frac{1}{n}\sum_e S_e$, where $n$ is the total number of episodes included in the average, and we report the result as a percentage. In our balanced design, each independently trained model is evaluated using the same number of episodes with exogenous disturbances in each scenario. We first average the episode completion rates within each scenario for each model, then average equally across scenarios and models, yielding the same result as the arithmetic mean of the episode completion rates. This metric describes the average fraction of planned service delivered per test episode.
+
+The episode-step totals satisfy $y_{e,t}=\sum_iY_{e,i,t}$ and $d_{e,t}=\sum_iD_{e,i,t}$, using the asset-level delivered and planned service defined above.
+
+Availability is the fraction of asset-decision steps eligible to provide service.
+
+We use the following formula table to distinguish operating risk, request eligibility, execution compliance, resource limits, and the completeness of the decision record. Table~\ref{tab:compliance_metrics} gives the interpretation and ideal values.
+\begin{subequations}\label{eq:operational_metrics_group}
+\begin{alignat}{2}
+&\text{Critical operating exposure}\qquad & E_{\rm crit} &= \frac{\sum_{e,i,t}a_{e,i,t}\,\mathbf 1\{h^{\rm end}_{e,i,t}<0.30\}}{\sum_{e,i,t}a_{e,i,t}}
+\label{eq:critical_operating_exposure} \\
+&\text{Request validity}\qquad & R_{\mathrm{req}} &= \frac{N_{\mathrm{valid}}^{\mathrm{req}}}{N_{\mathrm{total}}^{\mathrm{req}}}\times100\%.
+ \label{eq:request_validity} \\
+&\text{Execution compliance}\qquad & R_{\mathrm{exe}} &= \frac{N_{\mathrm{valid}}^{\mathrm{exe}}}{N_{\mathrm{total}}^{\mathrm{exe}}}\times100\%.
+ \label{eq:execution_compliance} \\
+&\text{Shared resource violation}\qquad & R_{\mathrm{vio}} &= \frac{N_{\mathrm{vio}}^{\mathrm{step}}}{N_{\mathrm{total}}^{\mathrm{step}}}\times100\%.
+ \label{eq:shared_resource_violation} \\
+&\text{Audit completeness}\qquad & R_{\mathrm{audit}} &= \frac{N_{\mathrm{complete}}^{\mathrm{step}}}{N_{\mathrm{total}}^{\mathrm{step}}}\times100\%.
+ \label{eq:audit_completeness}
+\end{alignat}
+\end{subequations}
+
+The indices $e$, $i$ and $t$ denote episodes, assets and decision steps. The eligibility indicator $a_{e,i,t}$ is one when the asset can deliver service. The end-of-step asset health $h^{\rm end}_{e,i,t}$ is the minimum recorded health of its components after deterioration. Critical operating exposure counts eligible asset steps below HI 0.30 as a share of all eligible asset steps pooled within the comparison. For example, 246 of 562,037 eligible asset steps in Case~1 give about 0.0438\% exposure for GSL-DQN. Mean HI accompanies availability because corrective admission can restore simulated health before the asset returns to service.
+
+For request validity, $N_{\mathrm{valid}}^{\mathrm{req}}$ counts submitted requests that pass the common local rule checks and $N_{\mathrm{total}}^{\mathrm{req}}$ counts all submitted requests, including no preventive maintenance. The corresponding execution counts $N_{\mathrm{valid}}^{\mathrm{exe}}$ and $N_{\mathrm{total}}^{\mathrm{exe}}$ concern only executed nonzero preventive maintenance actions. The joint-step denominator $N_{\mathrm{total}}^{\mathrm{step}}$ is shared by the resource and audit metrics. Its two numerators count steps exceeding a resource limit and steps with complete records, respectively. Complete records include management weights, observations, submitted requests, executed actions, reasons for request handling and the raw ledger entries. A ratio with a zero denominator is undefined.
+
+The audit trail also retains the source management event and the local action masks. Replay
+and independent accounting checks assess whether the recorded sequence and
+costs can be reproduced. These quantities show whether the simulation applies
+and records the stated decision rules. Failure events, critical operating
+exposure and delivered service measure the resulting operation.
+\end{changedtext}
+
+\begin{table}[!htbp]
+\centering
+\caption{Maintenance decision compliance and audit metrics}
+\label{tab:compliance_metrics}
+\revisionblue
+\small
+\begin{tabularx}{\linewidth}{@{}P{.23\linewidth}llYl@{}}
+\toprule
+Metric & Symbol & Equation & Purpose & Ideal \\
+\midrule
+Request validity & $R_{\mathrm{req}}$ & \eqref{eq:request_validity} & Checks whether requests meet the current local maintenance conditions & 100\% \\
+Execution compliance & $R_{\mathrm{exe}}$ & \eqref{eq:execution_compliance} & Checks whether executed maintenance meets local action rules & 100\% \\
+Shared resource violation & $R_{\mathrm{vio}}$ & \eqref{eq:shared_resource_violation} & Checks whether shared maintenance resource limits are exceeded & 0\% \\
+Audit completeness & $R_{\mathrm{audit}}$ & \eqref{eq:audit_completeness} & Checks for complete records of decisions and their consequences & 100\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\begin{changedtext}
+We define maintenance resilience as the ability to sustain service delivery, equipment health, availability and economic performance under degradation and resource constraints. For episode $e$, Equation~\eqref{eq:r13_resilience_four_parts} gives four component measures and their geometric mean. The service completion rate $R_S^e$ is the fraction of planned service delivered. The health protection rate $R_H^e$ is the fraction of all asset decision steps, including time out of service, with minimum end-of-step component HI at or above 0.30. The availability rate $R_A^e$ is the fraction of asset decision steps eligible to deliver service. Economic retention $R_E^e$ compares the full-service reference contribution with itself plus economic loss.
+
+\begin{equation}
+\begin{aligned}
+ R_S^e&=\frac{\sum_t y_{e,t}}{\sum_t d_{e,t}},
+ &R_H^e&=\frac{\sum_{i,t}\mathbf{1}\{h^{\mathrm{end}}_{e,i,t}\geq 0.30\}}{N_eT_e},\\
+ R_A^e&=\frac{\sum_{i,t}a_{e,i,t}}{N_eT_e},
+ &R_E^e&=\frac{vD_e}{vD_e+L_e},\\
+ R^e&=\left(R_S^eR_H^eR_A^eR_E^e\right)^{1/4},
+ &\overline R&=\frac{1}{n}\sum_{e=1}^n R^e.
+\end{aligned}
+\label{eq:r13_resilience_four_parts}
+\end{equation}
+
+Here $y_{e,t}$ and $d_{e,t}$ are realized and planned service summed across assets at step $t$, $h^{\mathrm{end}}_{e,i,t}$ is the minimum end-of-step component HI of asset $i$, and $a_{e,i,t}$ equals one when the asset is eligible to provide service and zero otherwise. $N_e$ and $T_e$ denote the asset count and number of decision steps. The reference contribution $vD_e$ uses total planned service $D_e=\sum_t d_{e,t}$ and the same operating contribution $v=12$ ECU per service unit for every method. The economic loss $L_e$ follows Equation~\eqref{eq:r13_economic_loss}. We compute $R^e$ within each episode and average across the $n$ evaluation episodes to obtain $\overline R$.
+
+The geometric mean rewards balance across the four measures. For example, taking an unhealthy asset out of service can reduce the chance of further deterioration, while the existing health damage still lowers health protection and the missed operation reduces availability and service. We test the robustness of the mean ranking under four alternative weightings, giving one component a weight of 0.4 and the other three weights of 0.2 in turn. Evaluation weights leave the maintenance policy and its objective unchanged.
+\end{changedtext}
+
+For the capacity disturbance, paired nominal and disturbed trajectories use
+the same model and external draws. Capacity loses one slot at the first
+facility during the middle third of the episode. After capacity is restored,
+we compare delivered service in ten-step windows lying wholly after the
+restoration. Recovery confirmation requires at least 95\% of paired nominal
+service for five consecutive windows; the earliest confirmation is therefore
+the fourteenth step after restoration. Unconfirmed episodes are censored and
+their recovery time remains unavailable. We separately identify pairs with a
+service reduction greater than $10^{-6}$ at any disturbed-period step. This
+distinguishes recovery after an observed service effect from trajectories
+whose service remained unchanged throughout the disturbance.
+
+Intervals for learned methods use environment-averaged outcomes within each
+independent training seed. Deterministic heuristics have unique environment
+replicates. Conditional zero-event bounds refer to registered events under the
+stated initial-state distribution and policy. The accompanying state and
+service measures make the meaning of those event bounds explicit.
+
+\subsubsection{Controlled checks of the modeled dependencies}
+\label{sec:r13_dependency_probe}
+\begin{changedtext}
+The model represents interdependence within and across assets through two pathways. First, the health states of multiple components jointly constrain an asset's service capacity through a bottleneck, with the least healthy component determining its current service level. Second, different assets share maintenance crews, spares, and facilities, and the central coordinator determines which maintenance requests are executed according to resource constraints and request priorities. Whether a maintenance request is admitted affects component health recovery and subsequently changes service capacity. When executed maintenance actions, deterioration conditions, demand, and external disturbances are held fixed, the direct health update of an individual component is unaffected by the health states of other components. Thus, the two modeled pathways enter the state transitions through service bottlenecks and maintenance scheduling under shared resource constraints.
+\end{changedtext}
+
+We separately examine the simulator mechanisms at prescribed states. These
+checks retain the same demand and deterioration tape and vary the stated health
+or resource entry. They isolate the response encoded in the model, complementing
+the closed-loop policy comparisons.
+
+For an eligible target, Equation~\eqref{eq:r13_health_deterioration} has the form
+\begin{equation}
+h^{\rm end}_{ij}=F_j(h_{ij},m_{ij},e_i,d_i,D_{ij},\eta_{ij}).
+\label{eq:r13_direct_dependency}
+\end{equation}
+The request policy and coordinator are represented by
+\begin{equation}
+u=\pi(o,g),\qquad e=\Pi_x(u)
+\label{eq:r13_mediated_dependency}
+\end{equation}
+Even the same joint requests can lead to different executed interventions when the health ordering changes under scarce resources.
+\begin{changedtext}
+Studying direct physical interactions caused by crack propagation, load transfer, or common failures would require additional cross-component coupling in the state-transition model, calibrated using relevant health observations and failure records.
+\end{changedtext}
+
+\begin{changedtext}
+We vary the health values of two components while holding demand, external disturbances, and other asset states fixed, and calculate delivered service through single-step simulations. Each case uses a $39\times39$ grid of health combinations, yielding 3,042 single-step transitions across the two cases. The two component health values range from 0.24 to 1.00, while the third component remains at 0.80 and all agents submit no preventive maintenance requests. Figure~\ref{fig:r13_production_health_dependence} shows that both cases follow the same minimum-component-health bottleneck relationship in their service responses. When both varied component health values equal 0.50, delivered service is 37.5\% of planned service. If the less healthy component remains unchanged, improving the other component alone does not increase delivered service because the minimum component health continues to limit the asset's service capacity. We further conduct 78 single-step checks, changing only one component's health in each check while holding other states, external disturbances, maintenance requests, and executed actions fixed, with both requests and executed interventions set to zero. The results show that the maximum change in the next-step health of any other component is zero, consistent with the model's state-transition rule that calculates direct deterioration separately for each component. These findings verify the service-bottleneck relationship specified in the simulation model and clarify the scope of the represented dependence. Component health jointly affects asset service through the minimum-health function, while direct deterioration propagation between components is not included in the current state-transition model. Indirect dependence arising from shared resources and maintenance scheduling is examined further in the subsequent request-admission experiment.
+
+The service response follows Equation~\eqref{eq:r13_bottleneck_service}. These probes use the nominal protection setting. The separate critical-health stop can change a whole asset's eligibility through its lowest health, and is evaluated as an additional operating rule.
+\end{changedtext}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth]{revision_figures/production_health_dependence.pdf}
+\caption{\revisioncaption{Health dependence of delivered service.}}
+\label{fig:r13_production_health_dependence}
+\end{figure}
+
+\begin{changedtext}
+Figure~\ref{fig:r17_resource_response} isolates the effect of the shared-resource coordinator. In its upper rows we submit the same concurrent preventive maintenance requests under the same resource limits and change only their admission order: arrival order, drawn independently of health, or the coordinator's priority based on the minimum observed HI. For each case and resource setting we use 120 matched starting states and disturbances. We track the dispatch step and the following 23 steps, with corrective maintenance active and no new optional preventive requests. We report the share of critical requests admitted, where critical means $\mathrm{HI}<0.30$ at dispatch. The percentage of critical operation is the share of all asset decision steps where the asset can provide service and its end-of-step minimum HI is below 0.30. Service completion is delivered service divided by planned service over the 24 steps.
+
+With three crew slots per facility and three shared spares in Case~2, both admission rules execute three repairs. Prioritizing by HI raises the mean admission of critical requests from 48.2\% to 100\%, lowers critical operation from 16.0\% to zero, and raises service completion from 42.6\% to 46.1\%. The mean paired service gain is 3.54 percentage points, with a 95\% interval of [3.02, 4.07] across the eight disturbance means. When only one spare is available, providing three crew slots still permits just one repair. At twelve spares and three crew slots per facility, both rules admit all requests and produce the same outcomes. Under scarcity, HI priority redirects available repairs to the assets that need them most, increasing subsequent service with the same repair count.
+
+The lower rows keep three crew slots per facility, the local requests and the disturbance identical, and switch on two higher-priority requests at the other facility. We use 120 matched states at each stock level. With three shared spares, the focal request is admitted in 100\% of states without the two remote requests and 33.3\% with them. Its mean next-step HI gain relative to a matched replay without the focal request falls from 0.227 to 0.076. At five spares both groups admit every focal request and have the same mean HI gain. This response arises because each facility has its own crew slots and authorized repairs draw from a common inventory.
+\end{changedtext}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{revision_figures/r17_resource_response.pdf}
+\caption{\revisioncaption{Health-based maintenance priority and competition for shared spares.}}
+\label{fig:r17_resource_response}
+\label{fig:r13_resource_health_dependence_case1}
+\label{fig:r13_resource_health_dependence_case2}
+\end{figure}
+
+\subsection{Value derivations and learning updates}
+\label{app:value_derivations}
+\subsubsection{Reweighting with a fixed and a changed continuation policy}
+\label{sec:supp_reweighting}
+
+\begin{changedtext}
+We compare requests at the same system state within a common feasible candidate set, while holding the continuation policy $\pi$, transition dynamics, and ledger definitions fixed. The exact weighted value satisfies $Q_v^\pi=\sum_k v_k Q_k^\pi$, so we can evaluate candidate requests under new preferences by linearly combining the ledger-specific long-term expected values using the new weights. If the absolute estimation error of each ledger value is bounded by its corresponding $\epsilon_k$ throughout this candidate set, a valid upper bound on the absolute error of the weighted value estimate is given by $E(v)=\sum_k |v_k|\epsilon_k$. When the gap between the exact weighted values of two candidate requests exceeds $2E(v)$, their estimated scores preserve the exact ranking. We denote by $M$ the estimated advantage of the candidate with the highest estimated score under the new weights over the request selected under the previous weights from the same candidate set, with both scores calculated using the same new weights. Under those new weights and the same continuation policy, the exact expected value of the newly selected request minus that of the original request is at least $M-2E(v)$. When $M$ exceeds twice the weighted error bound, the newly selected request has a strictly higher expected value than the original request. If the new preferences also change the continuation policy, we must account for the resulting difference in future consequences when comparing request values.
+\end{changedtext}
+
+Linearity of the finite sum and expectation gives
+\begin{equation}
+Q_v^\pi(x,u)=
+\mathbb{E}_{\pi}\!\left[\sum_{j=0}^{H-1}\gamma^j
+v^\top\bar c_{t+j}\right]
+=\sum_{k=1}^{6}v_k Q_k^\pi(x,u).
+\label{eq:supp_fixed_policy_linearity}
+\end{equation}
+This is the policy-specific consequence decomposition used in multi-objective
+decision-making and successor-feature transfer
+\cite{Roijers2013MODM,Barreto2017SuccessorFeatures}.
+The finite-horizon identity requires finite
+expected consequences, which hold for the stated Gaussian demand model.
+
+Suppose that, on a common candidate set $\mathcal C(x)$,
+$|\widehat Q_k^\pi-Q_k^\pi|\leq\epsilon_k$. The weighted error satisfies
+\begin{equation}
+|\widehat Q_v^\pi-Q_v^\pi|
+\leq E(v),\qquad E(v)=\sum_{k=1}^{6}|v_k|\epsilon_k.
+\label{eq:supp_weight_error}
+\end{equation}
+Let $u^\star$ maximize the exact weighted value over $\mathcal C(x)$ and
+$\widehat u$ maximize its approximation. Adding and subtracting the two
+predictions yields
+\begin{align}
+Q_v^\pi(x,u^\star)-Q_v^\pi(x,\widehat u)
+&\leq
+|Q_v^\pi(x,u^\star)-\widehat Q_v^\pi(x,u^\star)|
++|\widehat Q_v^\pi(x,\widehat u)-Q_v^\pi(x,\widehat u)| \nonumber\\
+&\leq 2E(v).
+\label{eq:supp_greedy_bound}
+\end{align}
+Let $u_0\in\mathcal C(x)$ be selected using the previous
+weights, and let $\widehat u$ maximize the estimated score under the new weights
+$v$. Its estimated improvement is
+$M=\widehat Q_v^\pi(x,\widehat u)-\widehat Q_v^\pi(x,u_0)\geq0$. Adding and
+subtracting these two predictions gives
+\begin{equation}
+Q_v^\pi(x,\widehat u)-Q_v^\pi(x,u_0)
+\geq M-2E(v).
+\label{eq:supp_reweight_gain}
+\end{equation}
+Exact component values give $E(v)=0$, so the reweighted
+choice is at least as good as the unchanged request for that preference.
+
+A new preference can also change the continuation policy from $\pi_w$ to
+$\pi_v$. In that case, the relevant vector is $Q^{\pi_v}$.
+For an explicit sensitivity bound, assume
+$|\bar c_k|\leq R_k$ and
+$\sup_x\operatorname{TV}(\pi_w(\cdot\mid x),\pi_v(\cdot\mid x))\leq\delta$.
+Couple the two request sequences after their common initial request.
+By step $j$, the probability of a differing request history is at most
+$j\delta$. Consequently,
+\begin{equation}
+|Q_k^{\pi_v}(x,u)-Q_k^{\pi_w}(x,u)|
+\leq 2R_k\delta\sum_{j=1}^{H-1}j\gamma^j
+\leq \frac{2\gamma R_k\delta}{(1-\gamma)^2}.
+\label{eq:supp_policy_shift}
+\end{equation}
+The first inequality uses the finite remaining horizon. Larger policy changes
+can therefore increase the error of values learned for the previous
+continuation. Governance-conditioned inputs allow the network to represent this
+dependence, while branch rollouts measure its actual prediction error.
+Equation~\eqref{eq:supp_policy_shift} is a conditional proposition for
+uniformly bounded per-step consequences. The implemented demand distribution
+has a lower truncation and unbounded upper support, so its production
+consequence has no uniform hard bound. A maximum obtained from recorded tapes
+bounds only that finite evaluated support. We use the proposition to explain the
+role of policy variation and the separate Monte Carlo study to assess the
+implemented stochastic scenario.
+If the continuation policy also changes, the improvement condition uses errors
+relative to $Q^{\pi_v}$, or includes the policy-shift term in the error allowance.
+The Monte Carlo errors reported for saved states and candidate requests describe
+that finite evaluated set. A uniform certificate over all reachable states
+would require a separately established uniform error bound.
+\begin{changedtext}
+Subsequent simulation experiments further examine value estimation errors and candidate-request rankings under stochastic operating conditions.
+\end{changedtext}
+
+\subsubsection{Training targets and changing preferences}
+\label{sec:supp_component_targets}
+
+All methods receive the same sampled preference for a complete training
+episode. Preferences vary across episodes. With $\gamma=0.99$, terminal indicator
+$d$, and one common next request $u'$ for all six heads, the component targets are
+\begin{equation}
+y_k=\bar c_k+\gamma(1-d)\widehat Q_k^{-}(x',u';g'),
+\qquad
+\mathcal L_{\mathrm{comp}}=\frac{1}{6}\sum_{k=1}^{6}
+(\widehat Q_k(x,u;g)-y_k)^2 .
+\label{eq:supp_component_td}
+\end{equation}
+Equation~\eqref{eq:supp_component_td} applies directly to the six mixed team
+outputs in Case~2. In Case~1, each local utility branch instead uses its own
+next-observation prediction with the common immediate team consequence:
+\begin{equation}
+\begin{aligned}
+y_{i,k}^{\rm local}
+ &=\bar c_k+\gamma(1-d)q^-_{i,k}(o'_i,u'_i;g'),\\
+\mathcal L_{\rm local}
+ &=\frac{1}{6N}\sum_{i=1}^N\sum_{k=1}^6
+ \bigl(q_{i,k}(o_i,u_i;g)-y_{i,k}^{\rm local}\bigr)^2.
+\end{aligned}
+\label{eq:supp_local_component_td}
+\end{equation}
+These local predictions share parameters but condition on different local
+observations. The Case~1 calibration averages their six prediction vectors
+over agents and compares that team-level surrogate with the simulated joint
+continuation. The Case~2 calibration uses the mixed six-vector directly.
+For GSL-DQN, the online network selects $u'$ using its weighted action scores and the common
+local masks; the target network evaluates that same request. Both current and
+next critic indices refer to requested actions. Projection enters the observed
+transition through the environment. This keeps its waiting cost and physical
+effect within the value target.
+
+Within a fixed-preference episode, weighting the component target gives
+$w^\top y=r_w+\gamma(1-d)w^\top\widehat Q^{-}$, matching the scalar objective.
+Component supervision identifies the six recorded consequences separately.
+A loss applied only to the weighted sum leaves errors $z$ with $w^\top z=0$
+unconstrained by that scalar target; the separate losses directly penalize such
+component errors on the sampled transitions.
+
+During evaluation, new management requirements arrive without advance notice.
+Their arrival updates the current preference, and the policy selects subsequent
+requests using that preference. Two distinct quantities are reported:
+\begin{equation}
+J_{\mathrm{fixed},t}=
+\mathbb E\!\left[\sum_{j\geq0}\gamma^j w_t^\top\bar c_{t+j}\right],
+\qquad
+J_{\mathrm{changing},t}=
+\mathbb E\!\left[\sum_{j\geq0}\gamma^j w_{t+j}^\top\bar c_{t+j}\right].
+\label{eq:supp_fixed_dynamic_utility}
+\end{equation}
+The component value model estimates consequences under a specified
+preference-conditioned continuation. The changing-preference quantity records
+the realized management objective across successive instructions. The evaluation
+therefore treats each new instruction as a fresh preference decision and
+measures its downstream outcomes.
+
+\subsection{Archived health indicator construction}
+\label{supp:archived_hi}
+The archived implementation maps the latent feature vector $z_{j,t}$ of component $j$ at time $t$ and the raw system score $s(t)$ to separate bounded health indicators. The default component and system fusion weights are 0.7 and 0.3. Specifically,
+\begin{subequations}\label{eq:supp_archived_hi}
+\begin{align}
+h^c_{j,t} &= \exp(-0.1\lVert z_{j,t}\rVert_2),\label{eq:supp_archived_component_hi}\\
+h_{\mathrm{sys}}(t) &= [1+\tanh(s(t))]/2,\label{eq:supp_archived_system_hi}\\
+h_{j,t} &= 0.7h^c_{j,t}+0.3h_{\mathrm{sys}}(t).\label{eq:supp_archived_fused_hi}
+\end{align}
+\end{subequations}
+The code arranges the fused values by trajectory and can apply calibration to make a trajectory monotonic. These transformations illustrate the bounded representation used as methodological context. The controlled maintenance experiments generate health directly through the action, degradation, and service equations in Section~\ref{sec:r13_transitions}.

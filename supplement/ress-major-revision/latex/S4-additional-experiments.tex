@@ -1,0 +1,1109 @@
+\section{Additional experimental results}
+\label{supp:ancillary-results}
+
+The sections below give the complete comparison records from the controlled experiments. The archived experiments in Section~\ref{app:submitted_evidence} retain their original score and protocol. Results in this section use the common accounting and experimental conditions described in Section~\ref{app:experimental_settings}.
+
+\FloatBarrier
+\subsection{Matched benchmarks and operating risk}
+\label{supp:additional-1}
+\subsubsection{Maintenance performance under common information and restrictions}
+\label{sec:r13_main_results}
+\begin{changedtext}
+Case 1 uses parameter-sharing multi-agent maintenance decision-making. The three plant-level agents submit maintenance requests based on their local equipment states, share the same local network parameters, and train on team-averaged consequences. A common coordinator determines which requests are admitted under shared crew, spare-part, budget, and other resource constraints. DQN and its variants in Case 1 follow the same multi-agent request and resource-coordination procedure, with shared local network parameters, and directly learn a single request value formed from the management-weighted consequences. GSL-DQN instead learns six long-term consequence values separately and combines them using the current management weights to score candidate requests. The main difference between the methods in Case 1 therefore lies in how they learn and combine the long-term values of maintenance requests. Case 2 additionally uses the centralized team-value mixing architecture shown in Figure~\ref{fig:r13_actual_component_mixing}, combining local agent values with joint-state information during training to estimate team consequences. During execution, each agent still submits requests based on local observations, and the common coordinator allocates shared resources. In both cases, benchmark methods receive the same local observations, numerical management weights, full request-filtering conditions, and resource-coordination rules, allowing their value-learning and request-selection methods to be compared under common execution constraints.
+
+All methods receive the same numerical management weights directly in this experiment. Section~\ref{sec:r13_language_results} addresses the separate task of obtaining preferences from text.
+\end{changedtext}
+
+The completed main comparison contains 150 trained models and five deterministic
+reference policies, evaluated in 155 jobs and 18,600 labelled episodes. Every
+learned method has ten independent training initializations, each evaluated on
+twenty common environment tapes in six operating scenarios. Each deterministic
+policy has 120 unique scenario--environment records. The methods receive the
+same local observations, management weights, full request mask and physical
+coordination rules described in \ref{sec:r13_training}. Each policy
+advances its own health, inventory and maintenance state on the common external
+tape. These conditions hold action admissibility constant while comparing the
+complete learning procedures.
+
+\begin{changedtext}
+Figure~\ref{fig:r17_main_overall} compares the maintenance methods in both cases using a common economic-loss scale, where lower values indicate better economic performance. Table~\ref{tab:r18_main_outcomes} summarizes net operating contribution, mean service completion rate, and mean health indicator across six equally weighted operating scenarios. Net operating contribution follows Equation~\eqref{eq:r13_net_contribution}, which deducts logistics, preventive maintenance, failure, and spare-shortage costs from the contribution of delivered service, with higher values indicating better performance. We calculate the delivered-to-planned service ratio within each episode, average it within each independent evaluation unit, and then average across units to obtain mean service completion. Economic loss in Figure~\ref{fig:r17_main_overall} follows Equation~\eqref{eq:r13_economic_loss}, which adds monetary costs and the opportunity loss of unmet service, with lower values indicating better performance. Table~\ref{tab:r18_main_paired} further compares GSL-DQN with the comparator methods under matched scenarios, initial states, and external disturbances, reporting mean paired savings and their 95\% confidence intervals. Under identical planned demand and a common accounting rule, an increase in net operating contribution equals the corresponding reduction in economic loss. Figure~\ref{fig:r17_main_overall} and Table~\ref{tab:r18_main_outcomes} therefore present different views of the same economic outcome, while Table~\ref{tab:r18_main_paired} further quantifies the economic differences between methods and their statistical uncertainty. This arrangement allows readers to examine economic performance, service completion, equipment health, and paired comparisons separately and assess GSL-DQN's maintenance decisions under common constraints.
+The full-service reference values all planned service under full health and availability.
+\end{changedtext}
+
+
+\begingroup
+\revisionblue
+\small
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{\linewidth}
+\setcounter{LTchunksize}{100}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt plus 1fill}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.065\linewidth-1\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.305\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.26\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.20\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.17\linewidth-1\tabcolsep\relax}@{}}
+\caption{\revisioncaption{Comparison of maintenance outcomes under common information and constraints}}\label{tab:r18_main_outcomes}\label{tab:r13_main_case1}\label{tab:r13_main_case2}\\
+\toprule
+Case & Method & Net operating\newline contribution (ECU) & Service completion\newline rate (\%) & Mean HI \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ continued}\\
+\toprule
+Case & Method & Net operating\newline contribution (ECU) & Service completion\newline rate (\%) & Mean HI \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & \textbf{GSL-DQN (ours)} & \textbf{352,806} & \textbf{73.16} & \textbf{0.843} \\
+1 & DQN & 276,905 & 57.49 & 0.763 \\
+1 & Double DQN & 320,015 & 66.42 & 0.810 \\
+1 & Dueling DQN & 285,914 & 59.32 & 0.776 \\
+1 & Distributional DQN (C51) & 294,212 & 61.08 & 0.785 \\
+1 & PPO & 334,251 & 69.34 & 0.821 \\
+1 & Risk-weighted DQN & 307,389 & 63.79 & 0.798 \\
+1 & Condition-based rule & 254,501 & 52.84 & 0.672 \\
+1 & Resource-window rule & 260,035 & 54.04 & 0.686 \\
+1 & No preventive maintenance & 110,336 & 23.25 & 0.496 \\
+\midrule
+2 & \textbf{GSL-DQN (ours)} & \textbf{575,516} & \textbf{79.83} & \textbf{0.887} \\
+2 & QMIX & 565,580 & 78.49 & 0.883 \\
+2 & VDN & 541,274 & 75.18 & 0.869 \\
+2 & IQL & 411,309 & 57.21 & 0.761 \\
+2 & MAPPO & 411,790 & 57.20 & 0.785 \\
+2 & IPPO & 443,126 & 61.61 & 0.795 \\
+2 & COMA & 214,599 & 29.61 & 0.546 \\
+2 & Discrete MADDPG & 258,082 & 35.81 & 0.630 \\
+2 & Facility-window rule & 404,717 & 56.29 & 0.707 \\
+2 & No preventive maintenance & 210,114 & 28.93 & 0.525 \\
+\end{longtable}
+\noindent\textit{Notes.} Each row equally weights six operating scenarios within its case. Learned methods use ten independent training models, each evaluated with twenty common environment seeds per scenario; deterministic methods use 120 unique scenario--environment records. Service is the delivered-to-planned ratio within an episode, averaged first within the independent unit and then across units. Net operating contribution deducts monetary costs from delivered-service contribution. Economic loss is shown in Figure~\ref{fig:r17_main_overall}, with paired contrasts in Table~\ref{tab:r18_main_paired}. Bold method labels identify the proposed method. Bold numerical entries identify the best reported point estimate for the stated metric within each case; ties are retained.
+\par\endgroup
+
+
+% Consolidated into tab:r18_main_outcomes.
+
+Figure~\ref{fig:r17_main_overall} shows each method's mean economic loss and
+pointwise 95\% intervals. Open circles are the independent-unit means: ten
+training-model means for learned methods and twenty environmental means for
+deterministic rules. Each unit averages all six scenarios first. The separate
+paired contrasts in Table~\ref{tab:r18_main_paired} measure the economic difference under matching
+conditions. Positive savings indicate lower economic loss for GSL-DQN. Negative savings
+indicate higher economic loss. The pair fraction is descriptive and uses the 1,200
+labelled matched episodes for each comparator. Inference uses ten training-model
+means, with the rule trajectory retained as the common reference where relevant.
+The intervals are pointwise for the stated contrast and fixed evaluation tapes.
+
+
+
+\begingroup
+\revisionblue
+\small
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.065\linewidth-1\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.265\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.190\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.310\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.170\linewidth-1\tabcolsep\relax}@{}}
+\caption{\revisioncaption{Paired economic contrasts for GSL-DQN relative to baseline methods}}\label{tab:r18_main_paired}\label{tab:r13_main_paired_case1}\label{tab:r13_main_paired_case2}\\
+\toprule
+Case & Comparator & Mean paired savings\newline with GSL-DQN (ECU) & Pointwise 95\% confidence\newline interval for mean\newline savings (ECU) & Paired episodes\newline with positive\newline savings (\%) \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ continued}\\
+\toprule
+Case & Comparator & Mean paired savings\newline with GSL-DQN (ECU) & Pointwise 95\% confidence\newline interval for mean\newline savings (ECU) & Paired episodes\newline with positive\newline savings (\%) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & DQN & 75,901 & [7,602, 144,201] & 81.92 \\
+1 & Double DQN & 32,791 & [-4,287, 69,870] & 81.17 \\
+1 & Dueling DQN & 66,892 & [16,965, 116,820] & 84.75 \\
+1 & Distributional DQN & 58,594 & [1,441, 115,746] & 79.83 \\
+1 & PPO & 18,555 & [-30,929, 68,038] & 54.42 \\
+1 & Risk-weighted DQN & 45,417 & [7,324, 83,510] & 73.92 \\
+1 & Condition-based rule & 98,305 & [65,730, 130,881] & 94.50 \\
+1 & Resource-window rule & 92,771 & [60,195, 125,346] & 94.08 \\
+1 & No preventive maintenance & 242,470 & [209,895, 275,046] & 100.00 \\
+\midrule
+2 & QMIX & 9,936 & [410, 19,462] & 72.08 \\
+2 & VDN & 34,242 & [5,820, 62,664] & 79.42 \\
+2 & IQL & 164,207 & [152,040, 176,373] & 100.00 \\
+2 & MAPPO & 163,726 & [79,972, 247,481] & 93.58 \\
+2 & IPPO & 132,390 & [104,470, 160,309] & 100.00 \\
+2 & COMA & 360,917 & [350,768, 371,067] & 100.00 \\
+2 & Discrete MADDPG & 317,434 & [296,302, 338,566] & 100.00 \\
+2 & Facility-window rule & 170,798 & [165,910, 175,687] & 100.00 \\
+2 & No preventive maintenance & 365,402 & [360,513, 370,290] & 100.00 \\
+\end{longtable}
+\endgroup
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{revision_figures/r17_main_overall.pdf}
+\caption{\revisioncaption{Economic outcomes under common information and restrictions}}
+\label{fig:r17_main_overall}
+\label{fig:r13_main_economic_case1}
+\label{fig:r13_main_economic_case2}
+\end{figure}
+
+\begin{changedtext}
+We provide all methods with the same physical observation variables and numerical management weights and apply the same full local request filtering and resource-coordination rules. All learned methods use the same training budget, and paired evaluations share initial states and exogenous disturbances. Figure~\ref{fig:r17_main_overall} shows that GSL-DQN achieves mean economic losses of 133,348 and 152,633 ECU in Cases 1 and 2, respectively, the lowest reported means among the methods listed for each case. Table~\ref{tab:r18_main_outcomes} shows corresponding mean service completion rates of 73.16\% and 79.83\%, also the highest reported means within each case, indicating that lower mean losses accompany a higher mean proportion of planned demand delivered. We compute the pointwise 95\% paired intervals in Table~\ref{tab:r18_main_paired} from the mean paired savings for each independent training seed. GSL-DQN achieves mean savings of 75,901 ECU relative to DQN in Case 1 and 9,936 ECU relative to QMIX in Case 2, with respective intervals of [7,602, 144,201] ECU and [410, 19,462] ECU. Both lower bounds exceed zero, supporting mean savings over these two baselines. In Case 1, GSL-DQN also has positive mean savings relative to PPO and Double DQN, although both intervals cross zero and leave uncertainty about the direction of the economic differences. These results reflect GSL-DQN's overall performance in selecting maintenance requests under common filtering and resource coordination, with observed benefits in mean economic loss and mean service completion.
+\end{changedtext}
+The following experiments examine interpretation of
+textual requests, component contributions, and the effects of additional
+scoring mechanisms.
+
+\paragraph{Risk, service and decision records}
+\label{sec:r13_risk_audit_results}
+\begin{changedtext}
+Table~\ref{tab:compliance_pooled} reports the pooled compliance and audit metrics defined in Section~\ref{sec:r13_outcome_definitions}. The totals cover asset requests, executed nonzero preventive maintenance actions, and joint decision steps across both cases. All submitted requests and executed preventive maintenance actions satisfy the common local checks, no shared-resource limit is exceeded, and every joint decision step has a complete record. These results show that the common checking, coordination, and recording procedures were applied consistently in both simulations.
+\end{changedtext}
+
+\begin{table}[!htbp]
+\centering
+\caption{Pooled compliance and audit results under common execution constraints}
+\label{tab:compliance_pooled}
+\revisionblue
+\small
+\begin{tabularx}{\linewidth}{@{}Ylr@{}}
+\toprule
+Metric & Count / denominator & Rate \\
+\midrule
+Request validity & 11,289,600 / 11,289,600 & 100\% \\
+Execution compliance & 282,867 / 282,867 & 100\% \\
+Shared resource violation & 0 / 2,582,400 & 0\% \\
+Audit completeness & 2,582,400 / 2,582,400 & 100\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{changedtext}
+Equipment risk and service delivery nevertheless differ across maintenance policies. In Case 1, GSL-DQN, DQN, and PPO record at least one registered failure in 3/1,200, 122/1,200, and 0/1,200 episodes, respectively, with mean service completion rates of 73.16\%, 57.49\%, and 69.34\%. GSL-DQN records critical operating exposure in 246/562,037 service-eligible asset-decision steps, compared with 63/562,762 for PPO. Relative to DQN, GSL-DQN has fewer failure episodes and higher service completion, as well as lower critical operating exposure. PPO, in turn, has fewer failure episodes and lower critical operating exposure than GSL-DQN, illustrating a trade-off between service delivery and observed risk across maintenance policies. In Case 2, neither GSL-DQN nor QMIX records a failure episode or critical operating exposure, while their mean service completion rates are 79.83\% and 78.49\%, respectively. These results show that the common checking and coordination mechanisms maintain request and execution compliance in the simulations, while controller selection affects equipment risk and service completion.
+\end{changedtext}
+
+Table~\ref{tab:risk_service_records} reports the risk, service and decision-record outcomes for all compared methods.
+
+\begingroup
+\small\revisionblue
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.050\linewidth-1\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.240\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.170\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.150\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.150\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.240\linewidth-1\tabcolsep\relax}@{}}
+\caption{\revisioncaption{Risk, service completion, and decision-record completeness across methods under common information and constraints}}\label{tab:risk_service_records}\\
+\toprule
+Case & Method & Episodes with a registered failure / total episodes & Pooled critical operating exposure (\%) & Mean service completion rate (\%) & Joint decision steps with complete records / total joint decision steps \\
+\midrule
+\endfirsthead
+\caption[]{Risk, service completion, and decision-record completeness (continued)}\\
+\toprule
+Case & Method & Episodes with a registered failure / total episodes & Pooled critical operating exposure (\%) & Mean service completion rate (\%) & Joint decision steps with complete records / total joint decision steps \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & \textbf{GSL-DQN (proposed)} & 3/1200 & 0.0438 & 73.16 & 192,000/192,000 \\
+1 & DQN & 122/1200 & 2.0756 & 57.49 & 192,000/192,000 \\
+1 & Dueling DQN & 24/1200 & 0.4313 & 59.32 & 192,000/192,000 \\
+1 & Double DQN & 43/1200 & 0.7083 & 66.42 & 192,000/192,000 \\
+1 & Distributional DQN (C51) & 43/1200 & 0.6686 & 61.08 & 192,000/192,000 \\
+1 & Risk-weighted DQN & 1/1200 & 0.1465 & 63.79 & 192,000/192,000 \\
+1 & PPO & 0/1200 & 0.0112 & 69.34 & 192,000/192,000 \\
+1 & Condition-based maintenance rule & 0/120 & 0.0000 & 52.84 & 19,200/19,200 \\
+1 & Resource-window rule & 0/120 & 0.0000 & 54.04 & 19,200/19,200 \\
+1 & No preventive maintenance & 108/120 & 25.6951 & 23.25 & 19,200/19,200 \\
+\midrule
+2 & \textbf{GSL-DQN (proposed)} & 0/1200 & 0.0000 & 79.83 & 144,000/144,000 \\
+2 & QMIX & 0/1200 & 0.0000 & 78.49 & 144,000/144,000 \\
+2 & VDN & 0/1200 & 0.0000 & 75.18 & 144,000/144,000 \\
+2 & IQL & 3/1200 & 0.3626 & 57.21 & 144,000/144,000 \\
+2 & IPPO & 0/1200 & 0.4977 & 61.61 & 144,000/144,000 \\
+2 & MAPPO & 33/1200 & 2.2190 & 57.20 & 144,000/144,000 \\
+2 & COMA & 180/1200 & 11.8907 & 29.61 & 144,000/144,000 \\
+2 & Discrete-action MADDPG & 102/1200 & 7.7371 & 35.81 & 144,000/144,000 \\
+2 & Facility-window rule & 0/120 & 0.0060 & 56.29 & 14,400/14,400 \\
+2 & No preventive maintenance & 20/120 & 12.5463 & 28.93 & 14,400/14,400 \\
+\end{longtable}
+\endgroup
+
+
+\FloatBarrier
+\subsection{Management instruction interpretation and authorized calibration}
+\label{supp:additional-2}
+\subsubsection{Management intent, authorization and economic calibration}
+\label{sec:r13_language_results}
+
+\paragraph{Instruction accuracy and realized outcomes}
+\label{sec:r20_operation_results}
+\begin{changedtext}
+The direct-value comparison covers 24 eight-event numerical plans, each
+expressed in four forms. Out of 768 stages, the batch LLM correctly implements
+300, event-wise direct numerical generation 255, and the expanded rules 480.
+The separate operation-based test follows \ref{sec:r13_operation_design}.
+
+In the 384-stage operation-based language experiment, the schema-constrained LLM correctly implements 319 stages, achieves 272/336 correct adjacent transitions, and completes 34/48 full instruction plans correctly. Fixed and expanded manually written rules correctly implement 192 and 240 stages, respectively, showing that the schema-constrained LLM achieves higher implementation accuracy on the tested sequential instructions. All 384 outputs from this model satisfy the required structure, and 366 modification operations are correct. When each operation is evaluated against the weights actually applied in the method's history, 367 stages are correct. When all six resulting weights are evaluated against the predefined intended history, 319 stages are correct. The difference between these evaluations reflects error propagation across sequential instructions, because a subsequent relative adjustment may be performed correctly while carrying forward an incorrect weight from an earlier stage. These results indicate that the LLM extends the ability to handle the tested sequential expressions, while a complete assessment of instruction implementation must examine both individual modification operations and the accuracy of the resulting applied weights.
+The ordinary JSON operation LLM implements 296 stages and the direct-value
+control implements 74. Mean absolute errors for schema-constrained, ordinary
+JSON and direct-value generation are 0.0101, 0.0232 and 0.1328.
+\end{changedtext}
+
+For example, when logistics is 1.227 and maintenance is 1.172, a request to
+reduce maintenance by 0.06 sets it to 1.112 and preserves logistics. A method
+that leaves maintenance at 1.172 adds an error of $0.06/3=0.02$ across the
+three adjustable weights at that stage. A later operation can be interpreted
+correctly while preserving a numerical error from an earlier stage.
+The shared executor retains the history needed to test this distinction.
+
+\begin{changedtext}
+The economic evaluation selects 96 stages from the operation-based test,
+applies accepted weights to an identical controller
+and scores every trajectory against the independent requested preferences.
+In the operation-based subset, relative to fixed rules the schema method's
+paired saving is $-10{,}376$ ECU in Case~1 (95\% interval
+$[-26{,}921,6{,}170]$) and $-348$ ECU in Case~2
+($[-2{,}400,1{,}704]$). The ordinary-JSON and schema-constrained operation
+methods each implement 88/96 correct stages on this subset and generate
+the same accepted weights. This yields
+the same trajectory for all 600 paired evaluations. Correctly translating
+a preference and reducing maintenance expenditure are different outcomes
+of the same decision process. This subset precedes the separate instruction
+test of numerical checking in Section~\ref{sec:r15_intent_search}.
+\end{changedtext}
+
+\paragraph{Numerical evidence and permission to adjust}
+\label{sec:r15_intent_search}
+\begin{changedtext}
+The numerical evidence checker extracts explicitly recognizable modification operations, directions of change, numerical magnitudes, and units from management instructions. It also identifies explicitly referenced historical steps and recognizable withdrawal scopes. The LLM interprets the management requirement and identifies the weights to be modified, while the checker compares the proposed operation with the numerical information in the original instruction before any update is applied. When an explicit conflict is detected, the checker provides the original instruction, current weights, recorded history, initial interpretation, and reason for the conflict to the model for one further interpretation. The revised operation replaces the initial proposal only if it passes the same numerical check. If the numerical evidence cannot be recognized or the conflict remains unresolved after review, the system retains the initial proposal and applies the common executor's checks of output format, permissible weights, numerical bounds, and valid history. For example, when the current failure weight is 0.774 and the instruction requests an increase of 0.13, the model initially misinterprets the request as a 13\% increase, yielding $0.774\times1.13=0.87462$. The checker identifies the conflict between an absolute increment and a percentage increase, and the revised interpretation produces the correct result $0.774+0.13=0.904$. In a separate 384-stage numerical-evidence experiment, 362/384 stages are correct without checking, compared with 384/384 after checking is introduced. Eight reviews correct eight operation errors, seven of which directly change the numerical result at the current stage. The corrected weight history also provides the appropriate basis for subsequent relative adjustments and restoration operations. These results show that numerical evidence checking can correct LLM misinterpretations of explicit numerical requirements and reduce the propagation of incorrect historical weights through sequential instruction execution.
+\end{changedtext}
+
+\begin{algorithm}[!htbp]
+\small\revisionblue
+\caption{\revisioncaption{Interpretation, numerical checking, and execution of management instructions}}
+\label{alg:management_numerical_check}
+\KwIn{Instruction $I_t$, current weights $\mathbf w$, applied history $\mathcal H$, permitted coordinates $\mathcal F$, bounds $[\boldsymbol\ell,\mathbf u]$}
+\KwOut{Updated weights $\mathbf w'$, updated history $\mathcal H'$, execution status $s$}
+$o\gets\mathrm{MatchRule}(I_t)$\;
+\If{$o=\varnothing$ or the rule result fails the execution checks}{
+  $o_0\gets\mathrm{LLM}(I_t,\mathbf w,\mathcal H)$\;
+  $e\gets\mathrm{ExtractEvidence}(I_t)$, $c\gets\mathrm{Compare}(e,o_0)$, and $o\gets o_0$\;
+  \If{$c\ne\varnothing$}{
+    $o_1\gets\mathrm{LLM}(I_t,\mathbf w,\mathcal H,o_0,c)$\;
+    \eIf{$\mathrm{Compare}(e,o_1)=\varnothing$}{$o\gets o_1$\;}{Record unresolved review\;}
+  }
+  \If{$e$ is unrecognized}{Record unavailable numerical evidence\;}
+}
+$(\mathbf v,s)\gets\mathrm{ExecuteAndCheck}(o,\mathbf w,\mathcal H,\mathcal F,[\boldsymbol\ell,\mathbf u])$\;
+\eIf{$s=\mathrm{applied}$}{$\mathbf w'\gets\mathbf v$\;}{$\mathbf w'\gets\mathbf w$\;}
+$\mathcal H'\gets\mathrm{Record}(\mathcal H,\mathbf w,\mathbf w',s)$\;
+Return $(\mathbf w',\mathcal H',s)$\;
+\end{algorithm}
+
+\begin{changedtext}
+The authorized calibration procedure follows Section~\ref{sec:authorized_weight_calibration}. We compute operative weights by Equation~\eqref{eq:authorized_operative_weight} and select an offset by Equation~\eqref{eq:authorized_offset_selection}, using the mean economic loss across the matched calibration scenarios.
+\end{changedtext}
+
+In the 125-candidate search, 56 settings are eligible in Case~1 and 11 in
+Case~2. The selected Case~1 offset is $(-0.875,-0.875,0.875)$ and passes the
+criteria on scenarios held out from calibration. The Case~2 selection
+$(0,0,1.75)$ falls short of those criteria, so the zero-offset setting is used. In the
+Case~1 comparison with the frozen single-pass process, evidence checking
+and search save 35,845 ECU on average (95\% interval $[-13{,}417,85{,}106]$).
+Service completion rises by 7.22 percentage points, with 36,061 ECU in
+reduced foregone contribution and a 216 ECU increase in direct costs.
+In 22.7\% of paired records the complete process has higher loss.
+The Case~2 calibration below uses a specified controller with 64-step scoring
+and a different 21-candidate protocol.
+
+The authorization tests separate interpretation from application. Binding
+weights, limited scope, ambiguous permission and revocation are represented by
+different inputs. The simulation checks whether permission applies to the
+recorded proposal, then applies the adjustment when permission is confirmed.
+For the 24-case evidence-constrained test, the LLM returns 15/24 correct
+interpretations directly and 17/24 after shared checks. All eight eligible
+approved changes activate; 96/96 pending, rejected, expired and forged
+approval checks retain active weights. In the separate 24-case test without
+evidence constraints, the LLM activates 0/6 eligible changes. These counts
+evaluate a simulated authorization workflow.
+
+\paragraph{Paired compiler and controller comparison in Case~2}
+\label{sec:r20_joint_language_controller}
+\begin{changedtext}
+The Case~2 comparison uses the numerical-evidence test instructions alongside the fixed template and rule controls. We compare five language-processing methods over the same 384 stages. A correct stage requires a structurally valid output, the specified execution status, and an absolute error below $10^{-6}$ for every one of the six active weights, including the three kept fixed. The weight mean absolute error in Equation~\eqref{eq:r13_operation_mae} averages only the logistics, preventive-maintenance and failure-loss weights across those stages, including values retained after clarification.
+\end{changedtext}
+The fixed grammar handled 192 instructions directly, and
+the numerical-evidence-checking model handled the remainder. We replayed
+an existing inference result only when the instruction context and the
+entire accepted history were identical to those of the logged call. The
+router preserved every accepted weight and reproduced all 384 correct
+events. It used 200 logged model calls instead of 392, including reviews.
+The replay-based time estimate adds measured rule-processing time to the
+recorded elapsed time of retained model calls.
+
+\begin{changedtext}
+The ground-truth vector $\mathbf w_t^{\rm GT}$ is a reference for what the scripted instruction requests at time $t$. Before inference, we execute the saved numerical plan in order using the common arithmetic and initial values. The four language versions of a plan refer to the same $\mathbf w_t^{\rm GT}$. The reference is held by the scorer and by the direct-reference control. It encodes managerial priorities, which can trade service against repair expenditure or risk. An exactly implemented weight vector can therefore have a higher economic loss $L$ than another permitted choice.
+
+Calibration searches for a lower loss only for coordinates the manager has authorized as flexible. The accepted instruction remains the management record. We evaluate target utility under the scripted reference to keep the criterion common across methods. The controller receives a separate operative vector bounded by the authorization. A common grid search evaluates permitted offsets and retains the qualifying candidate with the lowest calibration loss. The offset stays fixed when tested with independent inputs. Binding weights retain the values specified by the managerial instruction.
+\end{changedtext}
+
+\begin{changedtext}
+We provide the same authorized calibration opportunity to all instruction-processing methods and adjust only the weights that the manager explicitly permits to vary. The accepted instructions and their reference weights remain unchanged for checking management intent and evaluating target utility, while the maintenance controller uses a separate operative weight vector adjusted within the authorized bounds. In Case 2, we compare 21 candidate settings using the same trained GSL-DQN controller and resource constraints. These include one unchanged setting, 12 single-coordinate adjustments, and eight joint adjustments across the three adjustable weights. Single-coordinate adjustments use offsets of $\pm0.40$ or $\pm0.875$, while each adjustable weight in a joint adjustment receives an offset of $-0.875$ or 0.875. For each candidate setting, we first add the corresponding offset to each of the three adjustable weights and then clip the resulting values to the authorized lower and upper bounds. We calibrate these settings using three numerical instruction plans, five trained models, and two environmental seeds in each of two scenarios. For each scenario, a candidate must maintain zero constraint violations and introduce no additional failures or critical health exposure. The maximum permitted decreases in service completion, average health, target utility, and availability relative to the unadjusted setting are 0.15 percentage points, 0.001, 0.10, and 0.10 percentage points, respectively. These thresholds do not restrict improvements in those metrics. Among the qualifying candidates, the setting with the lowest mean calibration economic loss applies offsets of $-0.875$, $-0.875$, and 0.875 to the logistics, preventive maintenance, and failure loss weights, respectively. We then hold these offsets fixed and evaluate them using different instruction plans, trained models, and environmental seeds, with 360 paired episodes per method. All methods share this calibration procedure, allowing us to assess instruction implementation separately from the effect of authorized operative-weight adjustments on economic loss under the specified operating constraints.
+
+The 360 paired episodes per method comprise three numerical plans, four phrasings, five model seeds, two scenarios, and three environmental seeds. The adjusted conditions share the same fixed offset.
+\end{changedtext}
+
+\begin{changedtext}
+
+Figure~\ref{fig:r20_case2_compiler} presents instruction-implementation accuracy separately from the maintenance outcomes produced by the applied management weights. The first outcome column counts correctly implemented instruction stages before authorized calibration, while the subsequent columns report mean economic loss, service completion, health indicator, target utility, and availability in the held-out evaluation. We calculate the delivered-to-planned service ratio within each episode, average these ratios within each independently trained model, and then average across models. In the Case 2 comparison using the same maintenance controller and authorized calibration conditions, the combined rule-based and LLM method with numerical checking correctly implements 384/384 stages. Its mean economic loss decreases from 155,448 ECU before calibration to 152,521 ECU after calibration, yielding mean savings of 2,927 ECU with a 95\% paired interval of [-1,408, 7,263] ECU. Relative to the uncalibrated fixed template, the calibrated combined method achieves mean savings of 1,378 ECU, with a 95\% paired interval of [-404, 3,160] ECU. Increased service delivery accounts for most of the mean economic difference relative to the uncalibrated template. When the fixed template undergoes the same authorized calibration procedure, its mean economic loss is 152,325 ECU, which is 196 ECU lower than that of the combined method. The 95\% paired interval for fixed-template loss minus combined-method loss is [-826, 434] ECU. All three paired intervals cross zero, leaving statistical uncertainty about the direction of the economic differences. These results show that numerical checking improves the accuracy of implementing management instructions, while authorized calibration adjusts the operative weights and yields an observed reduction in mean economic loss in this experiment. The two equally calibrated methods have similar observed economic outcomes, indicating that the main contribution of language processing lies in interpreting and implementing diverse management requirements, whereas subsequent economic performance depends on the applied weights and the common maintenance controller.
+\end{changedtext}
+
+Section~\ref{sec:template_control} describes the native template, the weight
+settings, and a comparison with templates receiving structured input.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{revision_figures/case2_compiler.pdf}
+\caption{\revisioncaption{Instruction accuracy and maintenance outcomes before and after authorized weight calibration.}}
+\label{fig:r20_case2_compiler}
+\end{figure}
+
+
+\subsubsection{Weight settings and fixed-template controls}
+\label{sec:template_control}
+
+The controller weights are dimensionless coefficients on the scaled ledger
+terms. In the order operating contribution, logistics, preventive maintenance,
+failure loss, shortage and health risk, the simulator starts at
+$(1,0.8,0.7,0.9,0.6,0.3)$. The experiment uses this existing simulation
+setting for every method. Logistics, preventive maintenance and failure
+loss can vary within $[0.25,2.00]$. The other coefficients stay at
+$1$, $0.6$ and $0.3$. These preferences affect decisions. The reported
+economic loss charges the same unit costs and forgone service contribution
+across methods.
+
+We generated 12 eight-event weight plans from a fixed random seed. The
+first event draws logistics, preventive-maintenance and failure-loss
+weights from $[0.42,1.25]$, $[0.45,1.25]$ and $[0.62,1.35]$, respectively,
+and rounds to three decimals. Subsequent events include partial assignments,
+absolute and percentage changes, an undo and a restoration to a specified
+step. Four versions of each plan express the same target actions in a
+structured template, supported prose, alternate prose, or prose that also
+withdraws a draft request. The target weights are computed by applying
+the saved actions in chronological order. They are used for scoring.
+
+\begin{changedtext}
+In the fixed-template control the operator supplies the weight to change, a valid operation and its value, or the historical step to restore. To add $0.06$ to the preventive-maintenance weight, the template records that weight, the instruction to add and the amount $0.06$. The executor applies the same update as it would for the corresponding recognized prose. The controller uses common feasibility information, action restrictions and simulation conditions.
+\end{changedtext}
+
+\begin{changedtext}
+Figure~\ref{fig:r20_case2_compiler} compares the fixed template under native structured input and mixed-expression input. The template correctly implements all 96 stages supplied in its required format, achieving 96/96. When the remaining 288 natural-language instructions are submitted directly without transcription, the template correctly implements 96/384 stages across the full set. We further convert all four expression types accurately into the structured format required by the template and replay the same instruction sequences. Under this condition, the template achieves 384/384 correct stages. The accurately transcribed template control excludes the time required for manual transcription and any errors that transcription might introduce. With accurately transcribed structured input, the fixed template and the checked language method apply identical weights, and their maintenance trajectories match episode by episode across 90 paired held-out episodes. Both methods have an average economic loss of 155,448 ECU before calibration and 152,521 ECU after calibration. These results show that the fixed template correctly implements management instructions supplied in the prescribed format. The main role of the language method is to handle the operator's different expressions directly and translate them into correctly applied weights. When both methods use identical weights, the common maintenance controller produces identical decision trajectories and economic outcomes.
+\end{changedtext}
+
+To check the mixed-input comparison, we also selected the template's
+offset independently with its own accepted weight histories. It faced
+the same 21 candidates, scenario criteria, seed split and cost measure.
+The template independently selected the same offsets as the checked language method. Its mean held-out loss was 152,325 ECU.
+These controls locate the contribution of language interpretation in the
+handling of prose and the contribution of calibration in downstream
+economic outcomes under the specified managerial constraints.
+
+
+
+\paragraph{Why faithful instruction execution can cost more}
+In the 360 paired episodes, the checked language model activates the
+specified weights. The fixed template accepts its native format and keeps
+its existing weights when presented with unsupported prose. Under these
+specific demand traces, the fixed template completes 80.21\% of planned
+service and the checked process with the exact requested weights completes
+80.00\%. The higher loss for the checked process before authorized adjustment
+is 1,549 ECU. The rounded breakdown is an extra 1,513 ECU of forgone
+contribution and 37 ECU of direct cost. This difference describes the
+economic consequences of the two operative weight sequences. The native-form
+control makes the distinction concrete: sending the same accepted weights
+to the same policy produces the same decisions and outcomes.
+
+Authorized adjustment of the checked process reduces its mean economic
+loss by 2,927 ECU. The equally adjusted template has a mean loss lower
+by 196 ECU, with a paired interval that includes zero. This comparison
+supports two specific findings. Numerical checking improves fulfillment
+of instructions in the tested language set. The common calibration
+procedure can improve economic outcomes even when the original preference
+has been implemented accurately. The evaluation uses the original targets
+for target utility, so an improvement in the monetary metric remains
+visible alongside any change in preference attainment.
+
+
+\FloatBarrier
+\subsection{Component ablations and request filtering}
+\label{supp:additional-3}
+% Keep the subsection heading with the following paragraph in both editions.
+\newpage
+\subsubsection{Component ablations}
+\label{sec:r13_ablation_results}
+
+\begin{changedtext}
+Switching off the LLM compiler substitutes fixed human-written rules for interpreting the same management instruction. Each interpreter receives the same current instruction, allowed weight names, numerical limits and the history of its executed updates. The fixed rules recognize predefined templates, numerical operations, undo and a specified historical step. A template match gives the shared executor an operation, and an unsupported request retains the current weights pending clarification. The common maintenance policy then receives the active weights. This comparison isolates the interpretation step from maintenance execution.
+\end{changedtext}
+The factorial design evaluates the interpreter ($C$), prospective health and cooldown filter ($S$), separate consequence learning within GSL-DQN ($L$), and governance input ($G$). Values of zero denote fixed human-written rules, absence of
+prospective filtering, a scalar value target, and zeroed governance
+features, respectively. The physical admission rules, requested actions,
+shared resources and execution constraints remain governed by the common
+environment. In the $L=1,G=0$ settings, active weights can still rescore
+the six values. With $L=0,G=0$, the scalar maintenance score has no
+preference input and different compiled weights can give the same decisions.
+
+\begin{table}[!htbp]
+\centering
+\caption{\revisioncaption{GSL-DQN component settings in the factorial comparison.}}
+\label{tab:ablation_selected_settings}
+\revisionblue
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{.21\linewidth}Y C{.13\linewidth} C{.13\linewidth} C{.13\linewidth}@{}}
+\toprule
+Component & Role & 0110 & 0111 & 1111\newline (GSL-DQN) \\
+\midrule
+$C$: Governance compiler & Interprets management requirements with the LLM & Disabled & Disabled & Enabled \\
+$S$: Request filtering & Screens out ineligible requests before scoring & Enabled & Enabled & Enabled \\
+$L$: Consequence-specific learning & Learns six maintenance consequences separately & Enabled & Enabled & Enabled \\
+$G$: Governance input & Supplies management preferences to the value network & Disabled & Enabled & Enabled \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Eight independently trained $S/L/G$ settings, five training seeds and two
+cases give 80 trained settings. They each evaluate both compiler choices,
+four prespecified plans and five common environment seeds in the combined
+scenario. Thus 3,200 labeled episodes cover all sixteen combinations, with
+50,000 joint transitions used per trained learner. Table~\ref{tab:r18_factorial_typed}
+reports target utility and pointwise 95\% intervals from five training-seed means.
+\begin{changedtext}
+The table reports the 3,200-episode comparison with the original scoring and weight settings. Figure~\ref{fig:evidence_factorial} reports a separate evaluation in which each combination has access to the same calibration options within its case.
+\end{changedtext}
+The earlier direct-value compiler is evaluated in a distinct 6,400-episode
+factorial design with ten environmental seeds. The operation compiler is
+the one evaluated in the table.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.060\linewidth-1\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.180\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.460\linewidth-1\tabcolsep\relax}@{}}
+\caption{\revisioncaption{Target utility across the 16 combinations before calibration.}}\label{tab:r18_factorial_typed}\label{tab:r13_factorial_typed_case1}\label{tab:r13_factorial_typed_case2}\\
+\toprule
+Case & C S L G & Target utility\newline Mean [95\% interval] \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ continued}\\
+\toprule
+Case & C S L G & Target utility\newline Mean [95\% interval] \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{Continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 0000 & 20.52 [13.37, 27.67] \\
+1 & 0001 & 21.45 [10.26, 32.64] \\
+1 & 0010 & 21.51 [17.48, 25.55] \\
+1 & 0011 & 23.06 [17.70, 28.42] \\
+1 & 0100 & 32.41 [27.03, 37.80] \\
+1 & 0101 & 36.15 [29.82, 42.47] \\
+1 & 0110 & 37.54 [32.25, 42.83] \\
+1 & 0111 & \textbf{42.84 [39.37, 46.31]} \\
+1 & 1000 & 20.52 [13.37, 27.67] \\
+1 & 1001 & 18.88 [5.38, 32.39] \\
+1 & 1010 & 21.60 [15.81, 27.40] \\
+1 & 1011 & 21.17 [15.39, 26.95] \\
+1 & 1100 & 32.41 [27.03, 37.80] \\
+1 & 1101 & 35.82 [29.73, 41.92] \\
+1 & 1110 & 38.91 [35.95, 41.87] \\
+1 & \textbf{1111 (ours)} & 41.04 [36.79, 45.29] \\
+\midrule
+2 & 0000 & 10.89 [-10.78, 32.56] \\
+2 & 0001 & 14.78 [-2.09, 31.66] \\
+2 & 0010 & 8.93 [-22.66, 40.53] \\
+2 & 0011 & 14.72 [-15.26, 44.70] \\
+2 & 0100 & 30.36 [27.32, 33.40] \\
+2 & 0101 & 28.22 [25.25, 31.19] \\
+2 & 0110 & 27.62 [24.52, 30.72] \\
+2 & 0111 & \textbf{33.57 [29.74, 37.41]} \\
+2 & 1000 & 10.89 [-10.78, 32.56] \\
+2 & 1001 & 18.42 [4.22, 32.61] \\
+2 & 1010 & 14.96 [-6.41, 36.34] \\
+2 & 1011 & 19.27 [-0.69, 39.23] \\
+2 & 1100 & 30.36 [27.32, 33.40] \\
+2 & 1101 & 28.03 [26.06, 29.99] \\
+2 & 1110 & 28.02 [25.45, 30.59] \\
+2 & \textbf{1111 (ours)} & 32.79 [29.85, 35.73] \\
+\end{longtable}
+\endgroup
+
+\begin{changedtext}
+Before calibration, the filtering--ledger interaction in Case~2 is $-52{,}943$ ECU, with a 95\% paired interval of [$-87{,}803$, $-18{,}082$] ECU.
+\end{changedtext}
+
+\begin{changedtext}
+For the held-out comparison, we freeze the trained networks and give all 16 configurations the same calibration options within each case. Options retain the original setting or use authorized weight adjustments, a service-recovery forecast based on current observations, or both. Case~1 tests additive weight offsets. The Case~2 follow-up tests moving the weights toward the common reference and uses smaller forecast coefficients. For each configuration, we select the lowest-loss calibration option within the limits defined relative to its own unadjusted setting. We then use common held-out plans and environmental streams, with 60 episodes per configuration in Case~1 and 30 in Case~2. Target utility is evaluated with the original instruction weights and may decline by at most 0.10. The same checks apply to service, health, availability, risk, and violations of action and resource rules. Figure~\ref{fig:evidence_factorial} reports five training-seed means per setting, summarized as a mean and pointwise 95\% Student $t$ interval. Filled symbols mark settings that meet the holdout criteria.
+
+The full GSL-DQN (1111) has the lowest mean economic loss in Case~1 (129,645 ECU). The fixed-rule setting with the other three components enabled (0111) costs 338 ECU more on average, with a 95\% paired interval of [$-1{,}268$, 1,943] ECU for 0111 minus 1111. In the Case~2 follow-up, the full method has the lowest mean loss among settings that meet all holdout criteria (169,648 ECU). Setting 0111 has the lowest raw mean (168,526 ECU), but its target utility drops by 1.34 relative to its own unadjusted setting, exceeding the permitted drop of 0.10. The 95\% paired interval for the corresponding economic difference is [$-7{,}669$, 5,424] ECU. The paired losses for these two settings are close in both cases. The Case~2 result illustrates why the calibration procedure checks the requested trade-offs alongside economic loss.
+
+Relative to disabling all four components, the complete method reduces mean loss by 43.1\% in Case~1 and 51.3\% in the Case~2 follow-up. Request filtering has the largest average economic benefit. Across the eight backgrounds formed by the other components, screening before selection reduces mean economic loss by 79,812 and 118,970 ECU in Cases~1 and 2, respectively. Local screening keeps requests that fail the health or cooldown checks out of the policy's candidate set. As a result, the learner estimates the long-term value of choices that meet those checks. The common execution rules and resource coordinator are applied in every configuration. Learning the consequences separately reduces mean loss by 21,318 and 28,989 ECU across those matched comparisons, with a positive paired interval in Case~2. The separate estimates allow the policy to re-evaluate service and cost consequences under the operative preferences. The paired intervals for removing the governance input alone include zero in both cases. These component contrasts describe the configurations after calibration, including any differences in the options they selected.
+
+Filtering lowers mean loss in all eight matched settings per case. With the other components enabled, removing consequence-specific learning increases mean loss by 48,049 and 35,460 ECU, and removing governance input increases it by 7,774 and 25,417 ECU in Cases~1 and 2, respectively. The filtering--ledger interaction in savings is 68,879 ECU in Case~1 and $-39{,}424$ ECU in Case~2. Both 95\% paired intervals include zero.
+\end{changedtext}
+
+\begin{figure}[!htbp]
+\centering
+\resultgraphic[width=.96\linewidth,height=.56\textheight,keepaspectratio]{component_ablation_en}
+\caption{\revisioncaption{Held-out economic loss across 16 GSL-DQN component combinations.}}
+\label{fig:evidence_factorial}
+\end{figure}
+
+
+\newpage
+\paragraph{Filtering during training and execution}
+\label{sec:r30_training_operation_filter}
+\begin{changedtext}
+We independently enable or disable request filtering during reinforcement learning training and subsequent maintenance decisions, forming a $2\times2$ design. We test each trained model with execution filtering both enabled and disabled. Filtering during training restricts candidate requests and influences the actions and consequences experienced during learning, whereas filtering during execution restricts the requests available to the trained model in its current state. All four combinations retain the same physical feasibility checks and shared resource coordination rules, allowing us to examine the roles of request filtering during learning and execution separately.
+\end{changedtext}
+
+Case~1 includes GSL-DQN, DQN and PPO; Case~2 includes GSL-DQN
+and QMIX. Five models for each training condition produce 50 trained-model
+tasks. Each is tested with and without the operating filter in nominal,
+preference-switch and combined scenarios, with ten common disturbances
+per scenario, for 3,000 episodes.
+
+When training uses the filter, applying it during operation saves
+190,388 ECU [128,388, 252,389] for Case~1 GSL-DQN, 166,710 ECU
+[63,020, 270,401] for DQN and 150,769 ECU [83,472, 218,067] for PPO.
+In Case~2, the corresponding savings are 15,462 ECU [$-6{,}966$, 37,890]
+for GSL-DQN and 22,909 ECU [5,880, 39,937] for QMIX.
+
+\begin{changedtext}
+Figure~\ref{fig:evidence_training_filter} groups the rows by method and the filtering settings used during training and operation, with mean economic loss on the horizontal axis. The digits before and after the slash correspond to training and operation, respectively, with 0 indicating that candidate-request screening is disabled and 1 indicating that it is enabled. All settings retain the same physical execution checks and resource coordination, and each method achieves its lowest mean loss among the four settings in its corresponding case when filtering is enabled in both stages. With filtering during operation held enabled, training with filtering reduces mean economic loss in all five comparisons, and all pointwise paired intervals for savings lie above zero. When filtering is added only during operation after unfiltered training, the economic effects remain statistically uncertain in all five comparisons. These results support applying the operating screening rules during training so that the model learns long-term values using the screened candidate requests. Adding filtering only during operation changes the current candidate requests, while value predictions continue to come from the model trained without filtering.
+\end{changedtext}
+\begin{figure}[!htbp]
+\centering
+\resultgraphic[width=.96\linewidth,height=.56\textheight,keepaspectratio]{training_operation_filter_en}
+\caption{\revisioncaption{Effect of filtering during training and operation on economic loss. The code before and after the slash denotes whether filtering is active in training and operation, respectively.}}
+\label{fig:evidence_training_filter}
+\end{figure}
+
+
+\paragraph{Approximate matching of network size}
+\label{sec:matched_network_size}
+The parameter counts of GSL-DQN and the enlarged scalar control are 30,914 and 30,854 in Case~1, and 83,150 and 83,418 in Case~2, respectively, including the applicable mixer.
+
+\begin{changedtext}
+We widen the control model that learns a single scalar value to approximately match the parameter count of GSL-DQN, and compare models from the same training stage using the same objective, management weights, governance inputs, training budget, and action rules. Each case uses five training seeds, three scenarios, and ten environments per scenario, yielding 300 pairs of episode results across the two cases. Relative to the widened control, GSL-DQN increases target utility by 4.30 in Case 1 and 2.79 in Case 2, with 95\% paired intervals of [0.59, 8.01] and [1.25, 4.33], respectively. Target utility aggregates normalized returns using management weights, so these gains indicate that the learned maintenance policies better fulfill the specified trade-offs. In Case 1, mean economic loss decreases by 26,965 ECU, with a paired interval of $[-38{,}717,92{,}647]$ ECU that crosses zero, leaving the economic improvement uncertain. In Case 2, mean economic loss decreases by 21,772 ECU, with a paired interval of [4,909, 38,635] ECU. Service completion in this case increases by 2.955 percentage points, and the opportunity loss from undelivered service decreases by approximately 21,422 ECU, indicating that the economic loss reduction mainly comes from increased service delivery. This comparison supports learning maintenance consequences separately to improve utility under the specified management preferences at approximately matched parameter counts. GSL-DQN retains separate estimates of future service and maintenance spending for each request, then applies management weights to compare these long-term consequences and select maintenance requests that better meet management objectives.
+\end{changedtext}
+
+The direct-value factorial experiment gives full-chain filtering savings
+of 159,352 and 132,255 ECU in Cases~1 and~2. The paired intervals exclude
+zero for both. Its ledger savings of 55,341 and 21,744 ECU, and compiler
+savings of 114 and $-233$ ECU, have intervals spanning zero. These
+comparisons use the same definitions of filtering and ledger decomposition.
+
+
+\FloatBarrier
+\subsection{Preference reweighting and request credit}
+\label{supp:additional-4}
+\subsubsection{Value estimation and request selection under changed preferences}
+\label{sec:r13_value_results}
+
+\begin{changedtext}
+We compare three rules on the same trained model that update both the scoring weights and the preference weights supplied to the network, update only the scoring weights, or retain both at their previous values. Model parameters remain fixed throughout the comparison, while time and event information remains current. Each comparison starts from the same physical state, and the same candidate request passes through the common resource coordinator before each rule follows its own continuation policy to the end of the episode. We evaluate discounted team utility using the same requested preference, use the mean of repeated simulations under each rule as the reference for its absolute prediction errors, and check whether its predicted first choice is among the candidates with the highest simulated mean utility under that rule. This comparison accounts for possible differences in the long-term consequences of the same initial request under different continuation policies.
+
+With the trained model parameters held fixed, the full update changes both the external weights used to score actions and the preference weights supplied to the value network. The rule that updates only scoring changes the external scoring weights while retaining the original values of the network's 12 weight inputs, which comprise 6 current weights and 6 preceding weights. The rule retaining the initial preferences preserves both the external scoring weights and these 12 inputs at their initial values. All three rules keep the remaining 4 time and event inputs current. We calculate target utility over complete episodes for all three rules using the same prespecified sequence of new preferences.
+\end{changedtext}
+
+\ref{sec:supp_reweighting} gives the conditions for reweighting under fixed and changed continuation policies.
+
+The conditional test uses five trained models and ten saved physical states
+per model in each case. States are sampled at steps 10, 35, 60, 85 and
+105 under two environments. The logistics, maintenance and failure triples
+are $(0.25,0.25,2)$, $(2,2,0.25)$, $(2,0.25,2)$, $(0.25,2,2)$,
+$(1.5,0.5,1.25)$ and $(0.5,1.5,0.75)$, with the other weights fixed
+at $1$, $0.6$ and $0.3$ for production, shortage and health. The candidate
+requests are the full-update request, no preventive maintenance, the
+threshold-rule request and two seeded locally feasible requests. The
+design gives 1,500 candidate predictions per rule and case. There are 72,000 continuations. The full rule uses 16 future
+disturbance tapes while controls use four; the first four are matched.
+\begin{changedtext}
+The matched-budget diagnostic uses the first four shared future disturbance tapes for all three update rules. Across all candidate predictions, the full, scoring-only and frozen mean absolute errors are 8.61, 8.98 and 9.32 in Case~1, and 8.84, 9.09 and 9.10 in Case~2, respectively, in normalized utility units.
+\end{changedtext}
+
+
+
+
+\begin{changedtext}
+Using the scoring-only update as the control, we conduct the paired comparison with the four shared sequences and find that additionally updating the network preference inputs reduces mean absolute error by 0.372 (interval [0.153,0.591]) in Case 1 and 0.252 (interval [-0.235,0.739]) in Case 2. The interval for Case 1 supports an error reduction, whereas the interval for Case 2 crosses zero, leaving statistical uncertainty about its mean error difference. Candidate selection depends on the relative estimated values, so a lower mean absolute error can coexist with an unchanged top-ranked request.
+\end{changedtext}
+
+Decision accuracy counts requests whose simulated mean is highest in the
+candidate set, allowing ties. In Case~1 the full, scoring-only and frozen
+rules choose a top candidate in 290, 289 and 288 of 300 comparisons.
+Only 86 comparisons have distinct actions; on that subset the counts are
+76, 75 and 74. The mean utility gaps from the respective best candidate
+are 0.087, 0.073 and 0.070. The full rule wins slightly more often and
+its remaining mistakes are costlier in normalized utility. All Case~2
+rules choose a top candidate in 300/300 comparisons including 133 with
+distinct actions. The candidate tests are finite, and their reference returns
+use the continuation for each rule.
+
+In the closed-loop evaluation, six four-event sequences activate at steps
+0, 20, 40 and 60. Five trained models and ten common environment seeds
+per sequence give 1,800 episodes over two cases and three modes.
+We score each trajectory using the same prescribed time-varying weights.
+Table~\ref{tab:r13_reweight_episode_effects} reports paired effects from
+the five training-seed means. Relative to scoring-only updates, the full
+rule's loss is lower in 22.0\% of matched pairs in Case~1 and 32.3\% in
+Case~2, and higher in 15.3\% and 18.0\%. The remaining pairs have equal
+loss. Synchronized updates have lower mean losses in both cases, with
+paired intervals spanning zero.
+
+\begin{table}[htbp]\centering
+\caption{Paired outcomes of updating both preferences and network input}
+\label{tab:r13_reweight_episode_effects}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{clrrrr}
+\toprule
+Case & Control & Saving (ECU) & 95\% interval & Utility gain & 95\% interval\\
+\midrule
+1 & Unchanged preferences & 2,432 & [-5,667, 10,530] & 1.781 & [-0.408, 3.970] \\
+2 & Unchanged preferences & 1,249 & [-1,161, 3,658] & 0.094 & [-0.052, 0.240] \\
+1 & Scoring weights only & 441 & [-295, 1,178] & 0.062 & [-0.050, 0.173] \\
+2 & Scoring weights only & 598 & [-386, 1,581] & 0.038 & [-0.020, 0.096] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{changedtext}
+To investigate the role of the network preference input, we used five independently trained held-out models in each case under common new environment conditions. We froze the network parameters and retained the original physical environment parameters and uniform initial health indicator (HI) distribution between 0.45 and 0.85. We generated trajectories under preference profiles A and B, with logistics, preventive maintenance, and failure loss weights of A = (1.5, 1.5, 0.5) and B = (0.5, 0.5, 1.8), respectively, while fixing the other three weights at 1, 0.6, and 0.3. We saved states at predefined steps 0, 3, and 10 and considered three conditions in both preference change directions: retaining the original preference, adjusting the preference to the midpoint between A and B, and switching completely to the other preference profile. Preferences remained constant within each training episode. Consequently, the equality between current and previous weights at step 0 is consistent with their relationship during training, while nonzero changes at steps 3 and 10 introduce preference history relationships absent during training.
+\end{changedtext}
+
+\begin{changedtext}
+We compared GSL-DQN, which simultaneously updates the action-scoring weights and network preference input, with a scoring-only method and a frozen method that retains both quantities unchanged. The three methods shared a candidate set comprising their own requests, a zero-maintenance request, a health-based rule request, and supplementary requests satisfying local action constraints. We removed duplicates based on complete joint request vectors, retained up to six candidates, and used the common coordinator to determine actual maintenance arrangements. For each candidate, we conducted rollouts using four common future disturbance realizations, maintained the new preference until the original episode endpoint, and applied each method's own continuation policy. The reference value was the mean discounted team utility across the four rollouts under the corresponding policy and could therefore differ between methods. To calculate prediction errors, we weighted both the predicted consequence components and the corresponding consequences obtained from rollouts using the same new target preference weights for all three methods. Each method continued to select actions according to its own update mechanism, with the frozen method retaining the original action-scoring weights and network preference input. We first calculated the candidate-averaged mean absolute error (MAE) for each state and then aggregated the predefined conditions with equal weights within each model. Figure~\ref{fig:combined_value_error} contains two prespecified overall primary analyses and 12 stratified comparisons, comprising 14 rows and 70 model-level points. Open circles represent individual model-level GSL-DQN-to-scoring-only MAE ratios multiplied by 100, squares represent the arithmetic means of the five ratios, and horizontal lines represent unadjusted, pointwise two-sided 95\% Student's t confidence intervals with four degrees of freedom. A ratio of 100\% indicates identical numerical errors.
+\end{changedtext}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{revision_figures/figure10_mechanism_en.pdf}
+\caption{\revisioncaption{Comparison of value prediction errors across preference change magnitudes and update times}}
+\label{fig:combined_value_error}
+\label{fig:r13_value_error_case1}
+\label{fig:r13_value_error_case2}
+\end{figure}
+
+\begin{changedtext}
+The overall primary analyses in Figure~\ref{fig:combined_value_error} aggregate all nonzero preference change conditions. Compared with the scoring-only method, all five models in Case 1 exhibited lower MAEs, with a mean absolute error reduction of 0.493 normalized utility units (95\% confidence interval: [0.202, 0.783]) and a mean error ratio of 96.97\% [95.40\%, 98.54\%]. In Case 2, two models exhibited lower MAEs, with a mean ratio of 105.29\% [86.16\%, 124.42\%]. Compared with the frozen method, the mean error ratios were 106.81\% [100.44\%, 113.17\%] and 101.09\% [90.31\%, 111.86\%] in Cases 1 and 2, respectively. The 12 stratified comparisons cover both cases, three predefined update times, and two nonzero change magnitudes. Case 1 exhibited its lowest mean error ratio under a complete preference switch at step 0, whereas partial adjustments yielded mean ratios slightly above 100\% at all three times. Case 2 exhibited mean ratios above 100\% at step 0 and below 100\% at step 10 for both magnitudes. All 12 stratified confidence intervals included 100\%. These differences characterize value prediction under initialized preferences and mid-episode preference changes, with Case 2 also exhibiting increased errors at initialization. When the original preference was retained, the three methods produced identical inputs, predictions, and complete request and execution trajectories.
+\end{changedtext}
+
+\begin{changedtext}
+The proportions of first joint requests differing between GSL-DQN and the scoring-only method reached 52.50\% and 77.50\% at step 0 in Cases 1 and 2, respectively, decreasing to 5.00\% and 10.00\% at step 10. Their subsequent execution arrangements also differed. Despite the lower average prediction error of GSL-DQN in Case 1, confidence intervals for differences in candidate selection quality included zero. Its selected requests yielded a mean rollout utility reduction of 0.840 normalized utility units (95\% confidence interval: [0.121, 1.559]) and an increase of 5,170.92 ECU in mean economic loss over the remaining horizon from the saved state to the original episode endpoint, with an interval of [1,551.93, 8,789.91]. In Case 2, GSL-DQN increased mean rollout utility by 0.409 normalized utility units and reduced mean economic loss by 3,957.10 ECU, although both confidence intervals included zero. Candidate-averaged MAE measures overall value estimation accuracy, whereas maintenance benefits depend on request selection, continuation policies, equipment states, and resource allocation. This comparison clarifies the role of preference conditioning: synchronous updating enables value estimates and maintenance requests for the same equipment state to change with managerial requirements and reduces the overall mean prediction error relative to the scoring-only method across all five models in Case 1.
+\end{changedtext}
+
+\subsubsection{Action attribution under shared resource coordination}
+\label{sec:r13_credit_results}
+\begin{changedtext}
+Under the same resource coordination rule, the model trained on requested actions uses the next recorded consequences to update the team value estimate associated with the original combination of agents' requests, whereas the control trained on executed actions updates the team value estimate associated with the executed maintenance plan. Different request combinations in the same state may lead to the same execution plan while incurring different waiting charges. The model trained on executed actions uses these different consequences to update the value of the same execution plan, whereas the model trained on requested actions preserves the association between each recorded consequence and its original request combination, allowing it to learn the team consequences of different requests following resource coordination. We compare the records of original requests and executed actions to examine when capacity constraints change the maintenance plan and to trace the associated costs.
+\end{changedtext}
+
+\begin{changedtext}
+In Case 1, when two crews are shared, the joint requests $(1,1,0)$ and $(1,1,1)$ can both lead to the executed actions $(1,1,0)$, with request $(1,1,1)$ incurring an additional 80 ECU in deferral charges. Learning on the original requests preserves this difference in team costs despite the identical executed actions. We evaluate learning on the original requests against learning on the executed actions under the same coordination rules and training budgets. Each learning approach uses five models per case, and each model is evaluated at three crew capacities using ten common disturbance sequences, yielding 600 episodes across the two approaches and the two cases. Averaged across the three crew capacities, learning on the original requests yields savings of 14,377 ECU in Case 1, but the paired interval $[-90,751,\ 119,505]$ crosses zero, leaving the economic benefit statistically uncertain. In Case 2, this approach yields mean savings of 13,444 ECU with a 95\% paired interval of $[1,805,\ 25,083]$, while service completion increases by 1.96 percentage points with a paired interval of $[0.288,\ 3.633]$. The Case 2 results support learning the coordination consequences of the original requests as a way to improve service completion and reduce mean economic loss. At crew capacities of 1 and 2, learning on the original requests also generates more requests that are modified by the coordinator, indicating an additional coordination burden accompanying the service gains.
+
+The additional 80 ECU changes the normalized team-mean logistics consequence by $-80/(3\cdot200)$. Request values remain predictions of team outcomes. In Case~2, request indexing reduces foregone contribution by 13,547 ECU [2,010, 25,085] and raises direct costs by 103 ECU [$-160$, 367].
+\end{changedtext}
+
+Table~\ref{tab:request_attribution_capacity} reports the paired economic and target-utility contrasts by facility capacity.
+
+\begin{table}[!htbp]
+\centering\small\revisionblue
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{\revisioncaption{Savings and changes in target utility when learning values for original requests versus executed actions}}
+\label{tab:request_attribution_capacity}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.055\linewidth-1\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.250\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.150\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.285\linewidth-1\tabcolsep\relax}@{}}
+\toprule
+Case & Crews per\newline facility & Mean savings\newline (ECU) & 95\% confidence\newline interval (ECU) & Mean change in\newline target utility & 95\% confidence\newline interval \\
+\midrule
+1 & 1 & 12,417 & $[-80{,}764,\ 105{,}599]$ & 0.747 & $[-10.698,\ 12.191]$ \\
+1 & 2 & 12,706 & $[-93{,}281,\ 118{,}694]$ & 0.759 & $[-12.479,\ 13.998]$ \\
+1 & 3 & 18,006 & $[-98{,}384,\ 134{,}396]$ & 1.572 & $[-13.169,\ 16.313]$ \\
+1 & Across capacities & 14,377 & $[-90{,}751,\ 119{,}505]$ & 1.026 & $[-12.100,\ 14.152]$ \\
+\midrule
+2 & 1 & 13,794 & $[671,\ 26{,}917]$ & 1.342 & $[-0.561,\ 3.244]$ \\
+2 & 2 & 13,006 & $[2{,}218,\ 23{,}793]$ & 1.355 & $[-0.107,\ 2.817]$ \\
+2 & 3 & 13,532 & $[2{,}137,\ 24{,}927]$ & 1.423 & $[0.061,\ 2.785]$ \\
+2 & Across capacities & 13,444 & $[1{,}805,\ 25{,}083]$ & 1.373 & $[-0.180,\ 2.926]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\FloatBarrier
+\subsection{Protective stopping, sensitivity, and maintenance resilience}
+\label{supp:additional-5}
+\subsubsection{Critical-state operation and protective stopping}
+\label{sec:r13_critical_results}
+
+\begin{changedtext}
+The main comparison leaves protective shutdown disabled.
+
+We use the same maintenance policy to compare continued operation with protective stopping under matched initial asset health states, maintenance resource conditions, and external disturbances. Both rules retain mandatory corrective maintenance. Under protective stopping, the system determines which preventive maintenance requests are admitted at each decision step and then checks assets that are neither undergoing maintenance nor awaiting corrective repair. If any component of such an asset still has a health indicator (HI) below 0.30, the system suspends that asset's service provision and the deterioration of all its components for the current step. The maintenance policy can still request maintenance for the stopped asset at the next decision.
+
+When an asset begins below the failure threshold, a protected asset can remain damaged and unavailable throughout a run without registering a new failure. The act of waiting and permission to operate have separate engineering implications.
+\end{changedtext}
+
+In the 280-episode comparison, five GSL-DQN models and two deterministic
+references in each case were tested under both rules on ten matched
+environments. Initial component HI is sampled from $U(0.15,0.35)$, deliberately
+including values below the 0.20 threshold. A registered failure event determines the failure charge.
+
+\begin{changedtext}
+We distinguish new crossings of the failure threshold from registered failures. We count a new crossing only when a component has a health indicator (HI) above 0.20 before the current maintenance request, a failure is registered during the step, and its end-of-step HI enters the condition $\mathrm{HI}\leq0.20$. Failure registrations involving components already at or below the threshold before the current request are counted separately. The reduction in new crossings shown in the table indicates that protective stopping reduces new entries into the failure state by suspending component deterioration. While protective stopping is active, the affected asset ceases service delivery, and existing damage still requires effective repair. Together, the two event counts and service completion rate distinguish the role of protective stopping in limiting further deterioration from the role of maintenance in restoring service.
+\end{changedtext}
+
+\begin{changedtext}
+We use the same GSL-DQN policy, initial health states, and exogenous disturbances within each paired comparison. The table below reports registered failures, new crossings of the failure threshold, service completion, and economic loss under continued operation and protective stopping. Both event counts are means per episode. Mean new crossings under protective stopping are 0.14 per episode in both cases, compared with 0.64 in Case 1 and 0.32 in Case 2 under continued operation. This difference is consistent with protective stopping limiting new crossings by pausing deterioration. In Case 1, mean service completion falls from 69.60\% to 61.85\%, and mean economic loss rises from 145,973 ECU to 180,756 ECU, showing that protective stopping carries service and economic costs in this case. In Case 2, mean service completion rises from 75.80\% to 75.89\%, and mean economic loss falls from 175,807 ECU to 174,804 ECU.
+\end{changedtext}
+
+\begin{table}[!p]
+\centering\small\revisionblue
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\caption{\revisioncaption{Comparison of continued operation and protective stopping under critical health conditions}}
+\label{tab:critical_protection_body}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.050\linewidth-1\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.160\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130\linewidth-1\tabcolsep\relax}@{}}
+\toprule
+Case & Policy & Operating rule & Initially damaged components & Registered failures & New failure-threshold crossings & Com\-ponents still damaged at episode end & Mean service completion (\%) & Mean economic loss (ECU) \\
+\midrule
+1 & \textbf{GSL-DQN (ours)} & Continued operation & 3.00 & 3.08 & 0.64 & 0.00 & 69.60 & 145,973 \\
+1 & \textbf{GSL-DQN (ours)} & Protective stopping & 3.00 & 2.10 & 0.14 & 0.00 & 61.85 & 180,756 \\
+1 & Threshold rule & Continued operation & 3.00 & 1.40 & 0.20 & 0.00 & 65.93 & 161,351 \\
+1 & Threshold rule & Protective stopping & 3.00 & 0.70 & 0.00 & 0.00 & 65.82 & 161,243 \\
+1 & No optional preventive maintenance & Continued operation & 3.00 & 9.00 & 6.00 & 0.00 & 53.03 & 225,806 \\
+1 & No optional preventive maintenance & Protective stopping & 3.00 & 0.00 & 0.00 & 3.00 & 0.00 & 462,182 \\
+\midrule
+2 & \textbf{GSL-DQN (ours)} & Continued operation & 3.70 & 2.68 & 0.32 & 0.00 & 75.80 & 175,807 \\
+2 & \textbf{GSL-DQN (ours)} & Protective stopping & 3.70 & 2.38 & 0.14 & 0.00 & 75.89 & 174,804 \\
+2 & Facility-window rule & Continued operation & 3.70 & 3.30 & 0.90 & 0.00 & 66.65 & 239,670 \\
+2 & Facility-window rule & Protective stopping & 3.70 & 0.90 & 0.10 & 0.00 & 63.52 & 259,507 \\
+2 & No optional preventive maintenance & Continued operation & 3.70 & 18.00 & 14.30 & 0.00 & 44.99 & 397,775 \\
+2 & No optional preventive maintenance & Protective stopping & 3.70 & 0.00 & 0.00 & 3.70 & 0.02 & 691,928 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright Component and event counts are means per episode. The policies use the same checkpoints and exogenous disturbances across paired operating rules.
+\end{table}
+
+\begin{changedtext}
+Table~\ref{tab:critical_protection_body} also includes the policy without optional preventive maintenance.
+
+In the critical-state test, we observe zero failure registrations in both cases for the policy that issues no optional preventive maintenance requests, with protective stopping enabled and mandatory corrective maintenance retained. The mean numbers of components with unresolved damage at episode end are 3.00 in Case 1 and 3.70 in Case 2, and the corresponding mean service completion rates are 0.00\% and 0.02\%. These results show that zero failure registrations coexist with persistent damage and almost no service delivery in this test. Protective stopping limits further damage accumulation by pausing deterioration, while restoring asset health and service requires effective repair and available maintenance capacity.
+\end{changedtext}
+
+\subsubsection{Sensitivity to intervention and operating assumptions}
+\label{sec:r13_sensitivity_results}
+\begin{changedtext}
+We evaluate 13 parameter conditions over 4,160 simulation episodes, varying one setting at a time and comparing the outcomes with those under the reference parameters. Each learning method uses five independently trained models and ten common environmental disturbance realizations. When the recovery ratio decreases by 25\%, GSL-DQN's mean economic loss increases by 41,782 ECU in Case 1 and 62,980 ECU in Case 2, with corresponding 95\% paired intervals of [26,830, 56,734] and [61,174, 64,787]. These results show that weaker maintenance recovery increases economic costs in both cases. Meanwhile, in Case 1, the total number of maintenance interventions changes relatively little, but the highest intervention grade is used more frequently. In Case 2, the mean number of interventions increases from approximately 18 to 23 per episode. These observations show that GSL-DQN responds to weaker health recovery by using higher intervention grades in Case 1 and performing more interventions in Case 2, indicating that the policy can adjust its maintenance choices according to operating states even when its trained model parameters remain fixed.
+\end{changedtext}
+
+\ref{sec:r13_sensitivity_mechanism} specifies the common design and the parameter mechanisms.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{GSL-DQN sensitivity of economic loss}
+\label{tab:closed_loop_sensitivity_body}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Environment setting & Case~1 $\Delta$ loss (ECU) & Case~2 $\Delta$ loss (ECU)\\
+\midrule
+Recovery $\times0.75$ & $+41,782$ & $+62,980$\\
+Recovery $\times1.25$ & $-21,671$ & $-28,092$\\
+Post-maintenance decay $\times1.25$ & $+11,607$ & $+11,946$\\
+Maintenance threshold 0.65 & $+20,812$ & $+65,021$\\
+Maintenance threshold 0.85 & $-6,120$ & $-14,973$\\
+Direct costs $\times1.5$ & $+68,924$ & $+64,433$\\
+One slot per facility & $-802$ & $+3,712$\\
+Three slots per facility & $+29$ & $-473$\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright Paired differences are perturbed minus reference loss.
+Reference means are 120,070 and 142,680 ECU for the two cases.
+\end{table}
+
+\begin{changedtext}
+When the preventive maintenance request threshold decreases from 0.75 to 0.65, GSL-DQN's mean service completion rate falls by approximately 4.6 percentage points in Case 1 and 9.4 percentage points in Case 2, while mean economic loss increases by 20,812 and 65,021 ECU, respectively. To further examine maintenance timing, we compare the saved step-by-step records from five independently trained models under the same environment seed. We first calculate the median maintenance request time within each episode and then average these five episode medians across the trained models. In these paired trajectories, the typical request time shifts approximately 2 decision steps later in Case 1 and 4 steps later in Case 2. These results show that lowering the request threshold is associated with later maintenance requests, reduced service completion, and higher economic loss. This pattern is consistent with the mechanism by which a lower threshold narrows the range of admissible preventive maintenance requests and affects intervention timing.
+
+When maintenance recovery is weaker, components retain larger health deficits after intervention, which may constrain subsequent service capacity and require the policy to select higher intervention grades or more frequent maintenance. A lower preventive maintenance request threshold narrows the range of health states in which preventive requests are admissible, delaying some maintenance requests. When direct costs increase by 50\%, GSL-DQN's mean number of maintenance interventions falls from 11.62 to 7.98 per episode in Case 1 and from 18.38 to 15.00 in Case 2, while mean economic loss increases by 68,924 and 64,433 ECU, respectively. These results show that higher costs directly increase monetary expenditure and also affect maintenance arrangements through the limited preventive maintenance budget. In both cases, fewer interventions coincide with higher economic loss, indicating that cost changes also affect operating outcomes through resource constraints and subsequent maintenance decisions.
+\end{changedtext}
+
+Removing one slot has a 95\% interval spanning
+zero in Case~1 and increases loss by 3,712 [1,954, 5,470] ECU
+in Case~2. Extra slots have near-zero mean effects in these
+runs. The results illustrate how cost and capacity can change state
+trajectories in addition to changing one ledger entry. Parameter values
+are simulation choices and require site-specific estimation
+\cite{PhamWang1996Imperfect,MaruganEtAl2024ImperfectRepairsRL}.
+
+\begin{changedtext}
+Figure~\ref{fig:evidence_sensitivity} compares the effects of changes in maintenance recovery ratios, deterioration parameters, health thresholds, direct costs, and crew capacity on mean economic loss with trained model parameters held fixed. The intervals reflect uncertainty across training seeds. Lower maintenance recovery leaves larger residual health deficits after intervention, which may reduce subsequent service and lead the policy to adjust intervention grades or frequency. Post-maintenance deterioration multipliers and baseline deterioration rates affect the subsequent decline in component health. Lowering the preventive maintenance request threshold delays the admissibility of some requests and changes both low-health and early-intervention penalties, so the threshold results in Figure~\ref{fig:evidence_sensitivity} reflect the combined effects of request admission and these two penalties. Higher direct costs may reduce the number of affordable interventions under a fixed budget, while additional maintenance slots yield little mean economic benefit under the tested demand and reference staffing conditions. For practical application, users need to calibrate the relevant parameters using observed health changes across repairs, deterioration between interventions, local maintenance conditions, and recorded costs. These results show that maintenance recovery and deterioration parameters affect component health and subsequent maintenance needs, health thresholds change request timing and associated penalties, and costs and maintenance capacity influence feasible interventions and resource allocation. Together, these factors shape maintenance choices and long-term economic outcomes, while the policy can still adjust maintenance schedules according to health and resource states with its trained model parameters held fixed.
+\end{changedtext}
+\begin{figure}[!htbp]
+\centering
+\resultgraphic[width=.96\linewidth,height=.56\textheight,keepaspectratio]{maintenance_sensitivity_en}
+\caption{\revisioncaption{Sensitivity of economic loss to intervention and operating assumptions. Points are mean losses and horizontal intervals span the reported training-seed uncertainty.}}
+\label{fig:evidence_sensitivity}
+\end{figure}
+
+\subsubsection{Maintenance resilience and service recovery}
+\label{sec:r13_resilience_results}
+\begin{changedtext}
+Bruneau et al. examine changes in engineering-system functionality during disturbances and the subsequent recovery process, while Hosseini et al. review methods for quantifying engineering resilience \cite{bruneau2003resilience,hosseini2016resilience}. These studies motivate assessing both the functional loss caused by disturbances and subsequent recovery.
+\end{changedtext}
+\begin{changedtext}
+Wei et al.~\cite{Wei2025FleetService} study fleet service reliability when demand can switch between service units after a failure. This perspective motivates measuring service from the share of planned demand actually delivered. Wei et al.~\cite{Wei2024RecurrentHazards} characterize availability over time under recurring, dependent hazards and examine its recovery under alternative restoration policies. We use availability to record which assets remain eligible to serve and track service separately after maintenance capacity is restored. These studies motivate the service and availability dimensions. Equation~\eqref{eq:r13_resilience_four_parts} defines the four-component score for the present maintenance setting.
+\end{changedtext}
+
+\begin{changedtext}
+Table~\ref{tab:r30_resilience_components} compares episode-level maintenance resilience across strategies under reduced maintenance capacity. In Case~1, the mean score is 0.8630 [0.8306, 0.8954] for GSL-DQN, 0.7825 for DQN and 0.8464 for PPO. PPO has slightly higher health protection and availability, while GSL-DQN delivers more planned service and retains more economic value. In Case~2, the mean scores are 0.8942 [0.8903, 0.8981] for GSL-DQN, 0.8883 for QMIX and 0.8727 for VDN. Health protection is 1.0000 for both GSL-DQN and QMIX, and GSL-DQN has higher mean service completion, availability and economic retention. GSL-DQN has the highest mean score in each capacity-loss case under equal weights and under each of the four alternative weightings. The reported intervals describe uncertainty in each method's mean score. These results identify service completion and economic retention as contributors to the higher mean score in both cases.
+\end{changedtext}
+
+\begin{changedtext}
+\begingroup
+\small
+\setlength{\tabcolsep}{2pt}
+\setlength{\LTcapwidth}{\linewidth}
+\setcounter{LTchunksize}{100}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt plus 1fill}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr.063\linewidth-1\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr.227\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr.076\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr.076\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr.076\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr.076\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr.230\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr.176\linewidth-1\tabcolsep\relax}@{}}
+\caption{\revisioncaption{Maintenance resilience under reduced maintenance capacity.}}\label{tab:r30_resilience_components}\\
+\toprule
+Case & Method & $R_S$ & $R_H$ & $R_A$ & $R_E$ & $\overline R$ [95\% interval] & Rank by mean \\
+\midrule
+\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ continued}\\
+\toprule
+Case & Method & $R_S$ & $R_H$ & $R_A$ & $R_E$ & $\overline R$ [95\% interval] & Rank by mean \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case 1 & \textbf{GSL-DQN (proposed)} & 0.7279 & 0.9998 & 0.9757 & 0.7863 & 0.8630 [0.8306, 0.8954] & 1 \\
+Case 1 & DQN & 0.5697 & 0.9840 & 0.9746 & 0.7052 & 0.7825 [0.7216, 0.8434] & 7 \\
+Case 1 & Dueling DQN & 0.5820 & 0.9972 & 0.9750 & 0.7066 & 0.7927 [0.7553, 0.8301] & 6 \\
+Case 1 & Double DQN & 0.6712 & 0.9937 & 0.9748 & 0.7547 & 0.8345 [0.7939, 0.8750] & 3 \\
+Case 1 & Distributional DQN (C51) & 0.6154 & 0.9959 & 0.9748 & 0.7232 & 0.8089 [0.7766, 0.8411] & 5 \\
+Case 1 & Risk-weighted DQN & 0.6395 & 0.9986 & 0.9756 & 0.7349 & 0.8213 [0.7933, 0.8494] & 4 \\
+Case 1 & PPO & 0.6913 & 0.9999 & 0.9777 & 0.7650 & 0.8464 [0.8119, 0.8809] & 2 \\
+Case 1 & Condition-based maintenance rule & 0.5294 & 1.0000 & 0.9750 & 0.6778 & 0.7690 [0.7646, 0.7733] & 9 \\
+Case 1 & Resource-window rule & 0.5403 & 1.0000 & 0.9750 & 0.6825 & 0.7742 [0.7684, 0.7800] & 8 \\
+Case 1 & No preventive maintenance & 0.2341 & 0.7434 & 0.9881 & 0.5650 & 0.5562 [0.5303, 0.5821] & 10 \\
+Case 2 & \textbf{GSL-DQN (proposed)} & 0.7960 & 1.0000 & 0.9734 & 0.8252 & 0.8942 [0.8903, 0.8981] & 1 \\
+Case 2 & QMIX & 0.7841 & 1.0000 & 0.9717 & 0.8173 & 0.8883 [0.8811, 0.8954] & 2 \\
+Case 2 & VDN & 0.7526 & 1.0000 & 0.9684 & 0.7973 & 0.8727 [0.8559, 0.8896] & 3 \\
+Case 2 & IQL & 0.5804 & 0.9970 & 0.9653 & 0.7017 & 0.7907 [0.7839, 0.7975] & 5 \\
+Case 2 & IPPO & 0.6146 & 0.9943 & 0.9656 & 0.7190 & 0.8064 [0.7890, 0.8239] & 4 \\
+Case 2 & MAPPO & 0.5521 & 0.9760 & 0.9736 & 0.6956 & 0.7716 [0.7099, 0.8334] & 7 \\
+Case 2 & COMA & 0.2973 & 0.8850 & 0.9965 & 0.5874 & 0.6250 [0.6171, 0.6329] & 9 \\
+Case 2 & Discrete-action MADDPG & 0.3497 & 0.9216 & 0.9857 & 0.6054 & 0.6607 [0.6411, 0.6803] & 8 \\
+Case 2 & Facility-window rule & 0.5671 & 1.0000 & 0.9653 & 0.6943 & 0.7851 [0.7817, 0.7885] & 6 \\
+Case 2 & No preventive maintenance & 0.2905 & 0.8785 & 0.9993 & 0.5852 & 0.6202 [0.6002, 0.6403] & 10 \\
+\end{longtable}
+\endgroup
+\end{changedtext}
+
+
+\begin{changedtext}
+We compare the effect of reduced maintenance capacity on service delivery under regular demand and a concurrent 50\% demand increase. Each condition contains 320 matched pairs, giving 640 pairs in total. Within each pair, we hold the maintenance method, trained model, initial conditions, external disturbances, and demand trajectory fixed. The reference run retains full maintenance capacity, while the disrupted run removes one repair slot at the first facility during the middle third of the episode, allowing maintenance already in progress to finish. Capacity is restored at step 106 in Case 1 and step 80 in Case 2. In the demand-surge condition, demand increases by 50\% only during the capacity-reduction interval, and the reference and disrupted runs within each pair experience the same demand change. We define the additional service deficit for each matched pair as
+\begin{equation}
+ G_e=
+ \frac{\sum_{t\in\mathcal T_d}\max\{y^{\mathrm{ref}}_{e,t}-y^{\mathrm{dis}}_{e,t},0\}}
+ {\sum_{t\in\mathcal T_d}y^{\mathrm{ref}}_{e,t}}\times100\%.
+ \label{eq:additional_service_deficit}
+\end{equation}
+Here $\mathcal T_d$ is the capacity reduction interval, and $y^{\mathrm{ref}}_{e,t}$ and $y^{\mathrm{dis}}_{e,t}$ are the delivered service in the full-capacity and disrupted runs of matched pair $e$ at step $t$. We report the mean of the pair-level values where the reference denominator is positive.
+ Following the restoration of maintenance capacity, we used complete sliding windows of 10 decision steps with a stride of one step. We confirmed service recovery when the total actual delivery in each of five consecutive windows reached at least 95\% of the total delivery in the corresponding window of the paired full-capacity reference run. Because adjacent windows overlap, the earliest possible recovery confirmation occurs at step 14 after maintenance capacity is restored. This design uses full-capacity operation under matched demand as the reference to assess separately the service shortfall caused by reduced maintenance capacity and whether delivery subsequently remains close to the reference level.
+
+Figure~\ref{fig:evidence_recovery} presents the actual service completion and additional service deficit of each method under reduced maintenance capacity. The horizontal axis represents the episode-wide service completion under regular demand and reduced maintenance capacity, calculated as the total actual delivery divided by the total planned demand, with higher values indicating better performance. For the reinforcement learning methods, open circles represent the mean service completion of each independently trained model across 10 environment episodes, and solid squares represent the equally weighted mean across five models. For the rule-based methods, solid squares represent the mean service completion across 10 environment episodes. The two columns on the right report the mean additional service deficit under regular demand and a 50\% demand increase during the period of reduced maintenance capacity, respectively, with lower values indicating better performance. We paired each method with its own full-capacity run under identical models, initial states, random disturbances, and demand conditions. For each episode, we accumulated the positive differences between reference and disrupted deliveries at each step during the capacity reduction period, divided the cumulative deficit by the total reference delivery over the same period, and averaged the resulting proportions across all episodes.
+
+Under regular demand and reduced maintenance capacity, GSL-DQN achieved the highest mean service completion among the compared methods in each case. In Case 1, GSL-DQN achieved 74.57\%, compared with 63.73\% for DQN, 68.21\% for PPO, and 52.31\% for the condition-based maintenance rule. In Case 2, GSL-DQN achieved 80.15\%, compared with 79.13\% for QMIX, 53.50\% for MAPPO, and 57.05\% for the facility-window rule. Under regular demand and a 50\% demand increase, GSL-DQN exhibited additional service deficits of 0.1008\% and 0.1186\% in Case 1, respectively, both lower than the corresponding DQN values of 1.4401\% and 1.4160\%. In Case 2, GSL-DQN exhibited additional service deficits of 0.0443\% and 0.0425\%, both lower than the corresponding QMIX values of 0.0645\% and 0.0875\%. Meanwhile, PPO and the rule-based method in Case 1, as well as MAPPO and the rule-based method in Case 2, exhibited smaller additional service deficits. A zero additional service deficit indicates that the disrupted run maintained the delivery level of its own reference run. These results distinguish actual service levels from the impact of resource disruptions and show that GSL-DQN achieved higher service completion while experiencing smaller additional delivery losses from reduced maintenance capacity than DQN and QMIX.
+
+We further examined service performance following the restoration of maintenance capacity. In Case 1, GSL-DQN exhibited additional service deficits in 4/50 and 6/50 episodes under regular demand and a 50\% demand increase, respectively, whereas DQN exhibited deficits in 12/50 episodes under both conditions. Under each condition, GSL-DQN had 1/50 episodes without confirmed recovery by the observation endpoint, compared with 3/50 for DQN. In Case 2, GSL-DQN exhibited deficits in 5/50 episodes under both conditions, whereas QMIX exhibited deficits in 6/50 and 8/50 episodes, respectively. Both methods achieved confirmed recovery in all episodes exhibiting deficits. Across all methods, every episode with confirmed recovery satisfied the recovery criterion at the earliest permissible step, step 14, resulting in identical recovery confirmation times among these episodes. The magnitude and frequency of service deficits characterize the system's ability to maintain deliveries during maintenance resource constraints, while recovery confirmation characterizes its ability to regain and sustain the specified reference service level following resource restoration.
+\end{changedtext}
+\begin{figure}[!htbp]
+\centering
+\resultgraphic[width=.96\linewidth,height=.56\textheight,keepaspectratio]{service_recovery_en}
+\caption{\revisioncaption{Service completion and additional service deficit under reduced maintenance capacity}}
+\label{fig:evidence_recovery}
+\end{figure}
+
+\subsubsection{Use of public maintenance records in Case~2}
+\label{sec:r13_observation_results}
+\begin{changedtext}
+Case 2 uses public NGAFID maintenance-event records as the aviation maintenance context \citep{yang2022large,yang2022ngafiddata}. We use the simulation model to represent how maintenance interventions affect asset health and how shared crew and spare constraints determine the execution of maintenance requests. We compare the methods under the same simulated operating rules and economic accounting conventions, with health transitions, intervention effects, monetary costs, and maintenance outcomes calculated by the model. The results therefore characterize the simulated performance of different decision methods under the specified aviation maintenance scenario. Practical application requires calibration of deterioration, maintenance recovery, inspection errors, costs, and resource conditions using site-specific operational data, followed by evaluation under actual operating constraints.
+\end{changedtext}
+
+
+\FloatBarrier
+\subsection{Case 2 service recovery scoring}
+\label{supp:additional-6}
+
+\subsubsection{Service-recovery scoring in Case~2}
+\label{sec:case2_service_recovery}
+
+\begin{changedtext}
+In Case~2, we use the same checkpoint selection rules, feasibility information, execution constraints, scoring candidates, and coefficient candidate set for GSL-DQN and QMIX to examine the effect of service-recovery forecasting at inference time. For each maintenance request admitted by the common feasibility filter, the scoring method estimates the change in service over the next 24 decision steps using the currently reported component health, service demand, and specified maintenance recovery and degradation rates. When fewer than 24 steps remain, the forecast covers the remaining horizon. The estimate applies the same service function determined by the minimum component health and accounts for preventive-maintenance downtime, maintenance costs, and transport costs, using the current management weights and component scales. The scoring method uses only information available at the decision time and has no access to future realized random disturbances. We discount the estimated service and cost consequences over time, multiply the resulting estimate by a calibrated coefficient, and add it to the unchanged network score. The common resource coordinator then determines which maintenance tasks are executed. When the coefficient is zero, the method uses the original network score alone. This setup allows us to compare maintenance decisions with and without the service-recovery forecast under the same candidate-request and execution rules, thereby examining the incremental contribution of forecast-based scoring.
+\end{changedtext}
+
+We used five models (seeds 101--105) and five environmental seeds per scenario
+for calibration. For each method we minimized mean economic loss over
+$\alpha\in\{0,0.25,0.5,1,2,4,8\}$, subject to service and target utility at
+least matching its network-score control and failure frequency and critical exposure
+at most matching it. The selected coefficients were 0.25 for GSL-DQN
+and 0 for QMIX. Both were frozen before testing five other
+models (106--110) with environmental seeds 30001--30010 across the same six
+scenario definitions. All policies use the same information, feasibility rules,
+demand realizations and management plans. The test therefore has 300 matched
+episodes per policy setting. Intervals for effects use the five within-seed
+paired means.
+
+\begin{changedtext}
+Across 300 holdout evaluation episodes, adding the forecast score reduces mean economic loss from 157,991 to 150,498 ECU, yielding mean savings of 7,493 ECU with a 95\% paired interval of [2,622, 12,363]. Mean service completion increases from 79.20\% to 80.21\%, a gain of 1.01 percentage points. Both settings record 0/300 failure episodes and no action-rule or shared-resource violations. These results indicate that the 24-step service-recovery forecast allows the same controller to consider subsequent service benefits alongside maintenance costs when selecting requests, reducing economic loss and improving service completion under the tested conditions. This finding concerns the additional forecast scoring rule and is interpreted separately from the component ablations of governance compilation, request filtering, and ledger decomposition.
+
+QMIX selects a coefficient of zero and therefore uses its original network score, yielding a mean economic loss of 164,577 ECU. GSL-DQN with the 24-step forecast score achieves mean savings of 14,079 ECU relative to this QMIX setting, with a 95\% paired interval of [-3,710, 31,868] ECU. Because the interval spans zero, the direction of the economic difference between the two methods remains uncertain. No action-rule or shared-resource allocation violations are recorded under any setting. This comparison shows that, even when both controllers have access to the same prospective scoring options, they may select different scoring rules and maintenance requests, with the resulting economic outcomes reflecting both the underlying controller decisions and the selected scoring rules.
+\end{changedtext}
+
+
+
+The results compare the forecast-driven scoring changes with common execution
+constraints. The next experiment isolates joint allocation and the longer
+forecast.
+
+\subsubsection{Joint allocation and compiler comparisons in Case~2}
+\label{sec:r20_case2_joint}
+
+\begin{changedtext}
+In the joint resource allocation comparison for Case~2, each aircraft retains up to three preventive maintenance requests with positive score gains, together with the option to submit no preventive maintenance request. The joint selector chooses the combination with the highest total score gain among those satisfying facility capacity, spare, maintenance-event allowance, and budget constraints. When the aircraft's original choices already satisfy these constraints, the selector retains them. We also extend the service-recovery forecast to a maximum of 64 decision steps, using currently observed health and nominal maintenance recovery and deterioration parameters to estimate subsequent outcomes. The forecast accounts for maintenance downtime at current service demand and constructs a health score with 75\% weight on predicted minimum component health and 25\% on mean component health, allowing potential benefits of early maintenance to be reflected before a component becomes the service bottleneck. Actual service delivery remains determined by the minimum component health. GSL-DQN and QMIX use the same candidate requests, execution constraints, and scoring-coefficient candidate set. Each method selects the setting with the lowest estimated economic loss among candidates satisfying service, health, target utility, and observed risk criteria under the same calibration scenarios. This design allows us to compare the maintenance decisions of the two controllers with joint request selection and a longer forecast horizon under common resource constraints.
+\end{changedtext}
+
+\begin{changedtext}
+On five calibration models and four environmental seeds per scenario, each
+selected the lowest-loss candidate among those that maintained or improved
+service, health, target utility and observed risk. Both selected a forecast
+coefficient of 0.50. Utility is scored with the prescribed episode preferences. Paired intervals use the five model means.
+
+We compare GSL-DQN using the 24-step service-recovery forecast with GSL-DQN combining joint resource allocation and 64-step forecasting on the same held-out scenarios in Case~2. Both settings use the same candidate requests and execution constraints. The held-out evaluation uses five other independently trained models and ten new environment seeds in each of six scenarios, yielding 300 episodes per setting. With the 24-step forecast, GSL-DQN has a mean economic loss of 149,655 ECU. Adding joint resource allocation while extending the forecast horizon to 64 steps reduces mean economic loss to 144,020 ECU, yielding mean savings of 5,635 ECU with a 95\% paired interval of [2,069, 9,201] ECU, while mean service completion increases by approximately 0.7 percentage points. The lower bound exceeds zero, supporting a reduction in mean economic loss from the combined changes in this held-out evaluation. Because this comparison changes both the resource allocation mechanism and the forecast horizon, the observed economic benefit reflects their combined effect, and their individual contributions are not isolated by this comparison. Together, these mechanisms allow the controller to consider longer-term equipment health and service consequences when allocating limited maintenance resources, thereby coordinating current maintenance requests with subsequent service delivery.
+
+Mean economic loss is 144,020 ECU for GSL-DQN and 143,038 ECU for QMIX, so GSL-DQN incurs 982 ECU more loss on average, with a 95\% paired interval of [-2,348, 4,311]. Of this mean difference, 871 ECU comes from the opportunity loss associated with undelivered service. Both methods have mean health indicators of approximately 0.89, and neither records failures, operation below the critical health threshold, or violations by executed actions. The results show that QMIX has slightly lower mean economic loss when both controllers use joint allocation and longer-horizon forecasting, although the paired interval crosses zero and the economic difference remains statistically uncertain. This comparison shows that longer forecasting and joint resource allocation can be applied to both controllers, while the benefits of these extensions should be assessed separately from performance differences between the underlying controllers.
+\end{changedtext}
+
+
+
+
+
+
+\subsubsection{Economic comparison of staged repair scoring}
+\label{sec:case2_complementary}
+
+Unmet service accounts for most economic loss in Case~2. The aircraft
+service function depends on the least healthy component. One preventive
+repair has little immediate effect on this bottleneck if a second component
+has comparable health. We therefore tested a service forecast conditional
+on repairing complementary components. For each currently feasible repair,
+we projected its target's health with and without the repair. The projected
+health of the other components allowed a separate nominal high-grade
+repair once their observed health and cooldown permit it, with a minimum
+forecast interval of four steps. We included those hypothetical changes
+only when the current observation showed a spare, sufficient cash and
+at least two remaining interventions. The calculation takes the minimum
+projected component health at each future step, discounts the difference
+in service, and charges the full lost service of an immediate shutdown at
+current demand. The new score can be combined with the frozen network's
+action preference and a penalty on consuming a repair opportunity when
+a durable intervention is close to eligibility. These terms only rank
+currently feasible requests. They use current observations and nominal
+rates. The common simulator still enforces all resource limits and
+charges all downtime, and future actions are reconsidered each step.
+
+\begin{changedtext}
+We further compare complementary repair scoring and staged repair ranking in Case~2 to examine how the restoration effects of different intervention grades influence request selection and economic loss. In the complementary-scoring experiment, GSL-DQN and QMIX use the same 11 candidate settings and independently select their scoring rules. Across 240 held-out episodes, GSL-DQN with joint resource allocation and a 64-step forecast achieves a mean economic loss of 151,269 ECU, whereas QMIX with complementary scoring achieves 148,759 ECU. Calculated as QMIX loss minus GSL-DQN loss, the paired difference is -2,510 ECU, with a 95\% interval of [-4,790, -231] ECU. This result shows that QMIX achieves lower mean economic loss in this comparison, indicating that repair scoring affects the economic performance of the controllers.
+
+QMIX with joint allocation and a 64-step forecast averaged 159,511 ECU.
+
+We then examine staged repair ranking in a separate experiment. GSL-DQN retains joint resource allocation and 64-step forecast scoring during the first 34 decision steps and subsequently combines the network's learned action values with the forecast. When a more durable intervention is eligible or the observed component health approaches its eligibility threshold, staged ranking lowers the priority of repairs with lower restoration effectiveness, allowing the controller to adjust subsequent request selection according to restoration effects and equipment health. GSL-DQN and QMIX independently select their scoring settings under common action restrictions, shared resources, budgets, costs, and management weights. The separate held-out evaluation of staged scoring uses five other training seeds, three management-weight plans, two scenarios, and eight new environment seeds per scenario, yielding 240 paired episodes per setting. This design compares the maintenance performance of different scoring rules under common operating conditions.
+
+We calibrated GSL-DQN and QMIX
+on the same second candidate set with five training seeds, two numerical
+plans, two scenarios and two environmental seeds. We minimized economic
+loss subject to zero failures, critical
+exposure and violations on calibration. We allowed calibrating candidates
+to lose up to 0.15 percentage points of service, 0.001 of the health index,
+0.10 in target utility and 0.30 percentage points of availability
+relative to the corresponding 64-step forecast control. Each method retained its
+own selection. Both selected scoring settings were fixed before holdout evaluation.
+
+The template received accurate structured inputs and its independently
+calibrated weights and used GSL-DQN with joint allocation and 64-step scoring. All tested
+settings received the same weight sequence. This comparison isolates controller scoring at common operative preferences.
+\end{changedtext}
+
+\begin{changedtext}
+Figure~\ref{fig:case2_complementary} compares economic outcomes under different repair-scoring rules in Case~2. Under common management weights, resource constraints, and cost rules, GSL-DQN with staged scoring achieves a mean economic loss of 156,314 ECU and mean savings of 9,781 ECU relative to QMIX with 64-step forecast scoring, with a 95\% paired interval of [4,094, 15,468] ECU. The lower bound exceeds zero, supporting a reduction in mean economic loss for staged-scoring GSL-DQN in this comparison. Compared with the GSL-DQN template control using accurate management-weight inputs, joint resource allocation, and 64-step forecasting, staged scoring achieves mean savings of 145 ECU, with a 95\% paired interval of [-106, 397] ECU. Reduced opportunity loss from unmet service accounts for 133 ECU of this mean saving. The interval crosses zero, indicating statistical uncertainty in the incremental economic benefit for this comparison. Relative to QMIX with complementary scoring, staged scoring achieves mean savings of 592 ECU, with a 95\% paired interval of [-1,250, 2,435] ECU, which also crosses zero. Taken together, these comparisons show how staged scoring adjusts current request rankings by considering the eligibility timing of more durable interventions, subsequent repair opportunities, and their effects on service recovery. Because the stronger controls already incorporate joint allocation and future service forecasting, we use the paired differences to identify the incremental role of staged ranking relative to the scoring mechanisms included in each comparator.
+
+The template with 64-step GSL-DQN averaged 156,459 ECU. QMIX with complementary scoring averaged 156,907 ECU. The intervals are paired across five training-seed means.
+
+Because both the underlying controller and the scoring rule differ between the methods, this difference reflects a comparison of the complete approaches. Figure~\ref{fig:case2_complementary} also reports service, health, availability, and failure outcomes, allowing the economic differences between scoring methods to be interpreted alongside operating performance.
+\end{changedtext}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{revision_figures/case2_economic_loss.pdf}
+\caption{\revisioncaption{Holdout economic loss and service outcomes with staged repair scoring.}}
+\label{fig:case2_complementary}
+\end{figure}
+
+\paragraph{Worked accounting example and unit contribution.}
+For staged GSL-DQN with model 106, plan 3 and combined-disturbance seed 86201,
+the demand trace contains 67,286.21 planned service units and the execution
+record contains 54,045.03 delivered units. The ledger records 1,036.80 ECU for
+logistics and 4,875.00 ECU for preventive maintenance, with zero failure and
+stockout charges. Under Equation~\eqref{eq:r13_economic_loss}, the loss is
+\(5{,}911.80+12\times 13{,}241.18\approx164{,}805.96\) ECU. Net operating contribution is
+\(12\times 54{,}045.03-5{,}911.80\approx642{,}628.53\) ECU. The figures use unrounded service quantities. All 1,200
+episode records reconcile to the demand tape and the two accounting formulas
+within \(10^{-6}\) ECU. Methods share the planned demand within each of the
+240 paired settings. There were zero failure events, so these comparisons
+contain no failure-related outage surcharge.
+
+\begin{changedtext}
+We revalue the recorded maintenance trajectories in Case~2 using a common economic accounting rule, with the contribution per service unit $v$ set to 6, 12, and 24 ECU, corresponding to half the reference value, the reference value, and twice the reference value, respectively. The revaluation keeps each method's executed maintenance decisions, delivered service, and direct costs unchanged, adjusting only the opportunity loss associated with unmet service. Table~\ref{tab:unit_service_contribution} reports mean savings from staged scoring relative to the two strong controls under each unit contribution. The paired intervals for both comparisons span zero at all three contribution rates, leaving the direction of mean savings statistically uncertain. When the executed maintenance decisions and service trajectories remain unchanged, increasing the contribution per service unit increases the opportunity loss associated with unmet service, so the economic differences associated with service-delivery differences between repair-scoring methods change with the accounting rate. By recalculating economic loss for the same recorded operating outcomes, this experiment reveals the sensitivity of the economic comparison between maintenance methods to the assumed contribution per service unit.
+\end{changedtext}
+
+\begin{table}[!htbp]
+\centering
+\caption{Mean savings from staged repair scoring under alternative unit service contributions (ECU)}
+\label{tab:unit_service_contribution}
+\revisionblue
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Comparison method & 6 ECU per unit & 12 ECU per unit & 24 ECU per unit \\
+\midrule
+Accurate structured entry with GSL-DQN and a 64-step forecast & 78 & 145 & 278 \\
+QMIX with complementary repair scoring & 299 & 592 & 1,180 \\
+\bottomrule
+\end{tabularx}
+\end{table}

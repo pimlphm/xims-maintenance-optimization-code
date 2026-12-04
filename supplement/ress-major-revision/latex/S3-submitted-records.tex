@@ -1,0 +1,270 @@
+\section{Additional evidence from the submitted case studies}
+\label{app:submitted_evidence}
+
+\subsection{Step-level and full-trajectory maintenance records}
+\label{app:submitted_trajectories}
+
+To audit the maintenance effect, we inspect the three selected records supplied for each case. Figures~\ref{fig:single_step_impact_cases} and~\ref{fig:single_step_case2_score} compare the recorded step score on the maintained and no-preventive-maintenance paths at the indicated step. Each comparison uses the same decision index in the two saved trajectories. The differences describe how the two recorded paths diverge, including the effects of earlier actions. We retain every supplied entry, including the lower maintained score for the Stripper in Case~1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{revision_figures/single_step_score_case1.pdf}
+\caption{Recorded step scores in Case~1}
+\label{fig:single_step_impact_cases}
+\label{fig:single_step_case1_score}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{revision_figures/single_step_score_case2.pdf}
+\caption{Recorded step scores in Case~2}
+\label{fig:single_step_case2_score}
+\end{figure}
+
+Table~\ref{tab:single_step_recorded_differences} gives the signed health and score differences, calculated as the maintained value minus the no-preventive value. The preventive-maintenance (PM) cost is the corresponding supplied cost entry. For example, the Stripper record has a higher health indicator (HI) by 0.1575 and a lower step score by 3,223.85. This example shows why health recovery and the economic terms entering the score should be inspected together. The archived evaluation score uses the scaling and weighting of the submitted experiments. The revised economic-loss comparisons use the accounting definitions in the main text.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected recorded consequences}
+\label{tab:single_step_recorded_differences}
+\begin{tabular}{llrrrr}
+\toprule
+Case & Target & Step & $\Delta$HI & $\Delta$score & PM cost \\
+\midrule
+1 & Compressor & 0 & 0.0703 & 663.17 & 325.00 \\
+1 & Separator & 1 & 0.1136 & 177.08 & 256.49 \\
+1 & Stripper & 2 & 0.1575 & -3,223.85 & 188.69 \\
+2 & Aircraft 2 & 0 & 0.0593 & 661.71 & 325.00 \\
+2 & Aircraft 3 & 0 & 0.0887 & 397.52 & 325.00 \\
+2 & Aircraft 4 & 0 & 0.0143 & 959.40 & 125.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We separately illustrate the maintenance-degree assumption in Fig.~\ref{fig:maintenance_degree_analytic}. For a fixed pre-maintenance HI of $h=0.4$, the specified equation $h^{+}=h+\rho(1-h)$ gives $h^{+}=0.472$, $0.670$, and $0.940$ for minor, improved, and perfect maintenance, respectively, using $\rho=0.12$, $0.45$, and $0.90$. These values are an analytical response of the assumed restoration equation. They explain how the prescribed maintenance degree changes immediate recovery; the subsequent trajectory also depends on degradation, resource availability and later actions. The parameter sensitivity analysis in the main text examines how departures from these assumptions affect the policy.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{revision_figures/maintenance_degree_analytic.pdf}
+\caption{Analytical maintenance recovery}
+\label{fig:maintenance_degree_analytic}
+\end{figure}
+
+Figures~\ref{fig:full_curve_dashboard_panels}--\ref{fig:full_events_case2} display health, cumulative recorded score, and preventive-intervention counts separately for the two supplied complete trajectories. Case~1 contains 160 decision steps and Case~2 contains 120. Each health curve retains all archived mean-HI values. Dotted connectors mark upward changes, so a restoration jump is visually distinct from the adjoining degradation segments. The plotted values alone identify the change in health, while an attribution to a particular corrective or preventive mechanism requires the corresponding action record.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{revision_figures/full_health_case1.pdf}
+\caption{Recorded health in Case~1}
+\label{fig:full_curve_dashboard_panels}
+\label{fig:dashboard_full_curve_case1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{revision_figures/full_score_case1.pdf}
+\caption{Cumulative recorded score in Case~1}
+\label{fig:full_score_case1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{revision_figures/full_events_case1.pdf}
+\caption{Preventive interventions in Case~1}
+\label{fig:full_events_case1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{revision_figures/full_health_case2.pdf}
+\caption{Recorded health in Case~2}
+\label{fig:dashboard_full_curve_case2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{revision_figures/full_score_case2.pdf}
+\caption{Cumulative recorded score in Case~2}
+\label{fig:full_score_case2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{revision_figures/full_events_case2.pdf}
+\caption{Preventive interventions in Case~2}
+\label{fig:full_events_case2}
+\end{figure}
+
+The cumulative curves sum the supplied \texttt{policy\_net\_reward} and \texttt{baseline\_net\_reward} columns without changing their values. All entries in these two recorded-score columns are nonnegative. Their totals are 646,918.21 and 384,677.75 in Case~1, and 1,468,276.96 and 1,331,378.63 in Case~2. We label the vertical axis as recorded score because these values reflect the saved scoring convention. The distinct signed economic proxy remains available in the source data and uses a different accounting definition from the recorded score. The intervention plots retain every recorded count, including the initial interventions at steps 0, 1 and 2; their heights represent the number of preventive interventions at that step. Together, the three quantities show how the saved maintenance path combines health preservation, intervention use and accumulated score over the stated finite horizon.
+
+
+\subsection{Submitted benchmark outcomes}
+\label{app:submitted_benchmarks}
+\label{subsec:exp-results}
+
+Tables~\ref{tab:case1_benchmark} and~\ref{tab:case2_benchmark} preserve the benchmark outcomes from the submitted cases, rounded to whole units. Entries with dispersion report the mean and standard deviation across three evaluation seeds. The remaining rows report the submitted point estimates. The reported objective score follows the original weighted scoring convention. The main-text economic-loss comparisons use the revised common accounting and matched evaluation protocol.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Submitted benchmark results for Case~1.}
+\label{tab:case1_benchmark}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Method & \makecell[r]{Reported\\objective score} & \makecell[r]{Failure\\cost} & \makecell[r]{PM\\cost}\\
+\midrule
+\textbf{Proposed GSL-DQN} & $656\,081\,\pm\,12\,925$ & $0\,\pm\,0$ & $2\,644\,\pm\,0$ \\
+DQN & $640\,811\,\pm\,5\,934$ & $0\,\pm\,0$ & $3\,319\,\pm\,106$ \\
+PPO & $604\,495\,\pm\,11\,327$ & $0\,\pm\,0$ & $3\,119\,\pm\,0$ \\
+Dueling DQN & $405\,504\,\pm\,412$ & $500\,\pm\,0$ & $2\,569\,\pm\,0$ \\
+Double DQN & $383\,810\,\pm\,795$ & $1\,200\,\pm\,0$ & $0\,\pm\,0$ \\
+Distributional DQN & $622\,180$ & $0$ & $3\,270$ \\
+Risk-averse scalar RL & $590\,600$ & $0$ & $3\,540$ \\
+Threshold-CBM & $548\,300$ & $900$ & $2\,250$ \\
+Resource-window heuristic & $517\,800$ & $400$ & $2\,120$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[htbp]
+\centering\small
+\caption{Submitted benchmark results for Case~2.}
+\label{tab:case2_benchmark}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Method & \makecell[r]{Reported\\objective score} & \makecell[r]{Failure\\cost} & \makecell[r]{PM\\cost}\\
+\midrule
+\textbf{Proposed GSL-DQN (QMIX-based)} & $1\,468\,443\,\pm\,146$ & $0\,\pm\,0$ & $8\,032\,\pm\,0$ \\
+QMIX & $1\,375\,446\,\pm\,1\,076$ & $0\,\pm\,0$ & $7\,657\,\pm\,0$ \\
+MAPPO & $1\,356\,544\,\pm\,1\,651$ & $0\,\pm\,0$ & $8\,282\,\pm\,0$ \\
+IQL & $1\,238\,091\,\pm\,1\,004$ & $600\,\pm\,0$ & $7\,482\,\pm\,0$ \\
+VDN & $1\,047\,973\,\pm\,9\,615$ & $0\,\pm\,0$ & $7\,501\,\pm\,109$ \\
+MADDPG & $1\,298\,800$ & $300$ & $7\,890$ \\
+COMA & $1\,263\,200$ & $600$ & $7\,710$ \\
+IPPO & $1\,214\,500$ & $900$ & $7\,360$ \\
+Facility-window heuristic & $1\,187\,600$ & $0$ & $8\,450$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The displayed values are rounded to whole reporting units. The submitted manuscript retains the full-precision entries and, where reported, the standard deviations. These archived records use the submitted
+score and cost conventions; the new matched experiments report their own
+economic accounting and uncertainty.
+
+
+In the submitted Case~1 comparison, GSL-DQN achieved a higher cumulative objective score than DQN while incurring a lower preventive-maintenance cost. In Case~2, the proposed controller also had the highest recorded objective score among the methods listed. Several methods incurred zero recorded failure cost over the evaluated horizon. The main-text risk assessment uses the failure-event and critical-health exposure definitions in addition to the economic ledger.
+
+\subsection{Maintenance grades and intervention timing}
+\label{app:submitted_events}
+
+The submitted grade counts show how the controllers used their preventive-maintenance allowances. In Case~1, GSL-DQN used all allowed events at $K=4$, $8$ and $12$. The two smaller allowances primarily led to minor actions. With the largest allowance, more improved actions were selected and the displayed interventions were spread across a wider part of the recorded trajectory. In Case~2, GSL-DQN and QMIX have the same displayed grade counts and event positions at each allowance. The recorded grade and time therefore leave the unit selected for maintenance and the wider state history as important information for understanding the Case~2 score differences.
+
+We enlarged labels and separated the submitted counts (Figs.~\ref{fig:redraw_6_case1_K4}--\ref{fig:redraw_6_case2_K25}) and timing illustrations (Figs.~\ref{fig:redraw_7_case1_K4}--\ref{fig:redraw_7_case2_K25}) by case and allowance. All displayed methods and grades are retained. The time positions are approximate readings of the submitted graphics within the displayed interval of steps 0--60.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure6_case1_K4.pdf}
+\caption{Maintenance action counts in Case~1 with an allowance of $K=4$ events.}
+\label{fig:redraw_6_case1_K4}\label{fig:tri_level_counts_cases}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure6_case1_K8.pdf}
+\caption{Maintenance action counts in Case~1 with an allowance of $K=8$ events.}
+\label{fig:redraw_6_case1_K8}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure6_case1_K12.pdf}
+\caption{Maintenance action counts in Case~1 with an allowance of $K=12$ events.}
+\label{fig:redraw_6_case1_K12}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure6_case2_K8.pdf}
+\caption{Maintenance action counts in Case~2 with an allowance of $K=8$ events.}
+\label{fig:redraw_6_case2_K8}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure6_case2_K16.pdf}
+\caption{Maintenance action counts in Case~2 with an allowance of $K=16$ events.}
+\label{fig:redraw_6_case2_K16}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure6_case2_K25.pdf}
+\caption{Maintenance action counts in Case~2 with an allowance of $K=25$ events.}
+\label{fig:redraw_6_case2_K25}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure7_case1_K4.pdf}
+\caption{Timing of preventive-maintenance events in Case~1 with an allowance of $K=4$ events.}
+\label{fig:redraw_7_case1_K4}\label{fig:tri_level_timeline_cases}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure7_case1_K8.pdf}
+\caption{Timing of preventive-maintenance events in Case~1 with an allowance of $K=8$ events.}
+\label{fig:redraw_7_case1_K8}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure7_case1_K12.pdf}
+\caption{Timing of preventive-maintenance events in Case~1 with an allowance of $K=12$ events.}
+\label{fig:redraw_7_case1_K12}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure7_case2_K8.pdf}
+\caption{Timing of preventive-maintenance events in Case~2 with an allowance of $K=8$ events.}
+\label{fig:redraw_7_case2_K8}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure7_case2_K16.pdf}
+\caption{Timing of preventive-maintenance events in Case~2 with an allowance of $K=16$ events.}
+\label{fig:redraw_7_case2_K16}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{revision_figures/figure7_case2_K25.pdf}
+\caption{Timing of preventive-maintenance events in Case~2 with an allowance of $K=25$ events.}
+\label{fig:redraw_7_case2_K25}
+\end{figure}
+
+\subsection{Recorded governance and first-activation comparisons}
+\label{app:submitted_governance}
+
+Fig.~\ref{fig:gov_matrix} preserves the normalized governance comparisons from the submitted cases. These summaries use the score scaling and terminology of the original experiment. The main text separately measures the accuracy of preference changes, request admissibility and the economic consequences of the weights that were applied.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.47\linewidth]{figures_ipynb/fig_D_governance_comparison_matrix_case1.png}
+\hfill
+\includegraphics[width=.47\linewidth]{figures_ipynb/fig_D_governance_comparison_matrix_case2.png}
+\caption{Normalized governance comparisons recorded in the submitted experiments (Case~1 on the left and Case~2 on the right).}
+\label{fig:gov_matrix}
+\end{figure}
+
+Fig.~\ref{fig:first_intervention_cases} retains the first-activation comparison. For each tested split $\tau$, the saved no-preventive-maintenance ledger contributes the scores before $\tau$ and the saved maintenance-policy ledger contributes those from $\tau$ onward. The two saved paths give their highest combined scores among the tested split points at $\tau=3$ in Case~1 and $\tau=11$ in Case~2. The exercise shows how the two recorded score profiles affect the comparison when the split is moved. Estimating the impact of a changed intervention time requires a replay that advances the health and resource states from that time.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.47\linewidth]{figures_ipynb/first_intervention_case1.png}
+\hfill
+\includegraphics[width=.47\linewidth]{figures_ipynb/first_intervention_case2.png}
+\caption{First-activation comparison from the submitted score records (Case~1 on the left and Case~2 on the right).}
+\label{fig:first_intervention_cases}
+\end{figure}

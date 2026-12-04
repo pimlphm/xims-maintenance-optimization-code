@@ -1,0 +1,570 @@
+\section{Simulation and matched experimental settings}
+\label{app:experimental_settings}
+
+% New major-revision methods; empirical results are supplied in a separate file.
+\paragraph{Controlled evaluation}
+\label{sec:r13_protocol}
+
+\begin{changedtext}
+The matched evaluation separates management updates, action admissibility, consequence estimation and preference conditioning. Each agent has ten requests, comprising no preventive intervention and three grades for each of its three maintenance targets. Case~1 uses parameter sharing with common resource coordination. Case~2 additionally uses centralized value learning through the mixer or critic specified for each method.
+\end{changedtext}
+
+\begin{changedtext}
+For each case, we specify common health recovery and subsequent deterioration dynamics, intervention grades, health thresholds, cost parameters, replenishment rules, and corrective-maintenance admission conditions for all methods. At the start of each episode, the simulation environment resets the physical state, inventories, preventive-maintenance allowance, preventive-maintenance budget, exogenous disturbance sequence, and management weights. Each episode comprises 160 joint decision steps in Case 1 and 120 in Case 2. At each step, every agent submits one request, and a common coordinator admits requests subject to crew and spare availability, the preventive-maintenance allowance, and the preventive-maintenance budget. The environment then updates equipment health, production, downtime, and resource records. Using this procedure, we compare the methods' request choices under common state-transition rules and execution constraints.
+\end{changedtext}
+
+\begin{changedtext}
+\ref{app:experimental_settings} lists the physical and governance observation fields, all shared simulation parameters, training budgets and paired evaluation conditions.
+\end{changedtext}
+
+
+\begin{changedtext}
+In the main comparisons in Cases 1 and 2, GSL-DQN and the main baseline methods use the same local physical observation variables and directly receive the same current numerical management weights. All methods share the same maintenance action library, use the same complete local feasibility filtering rules, and receive information on the actions admissible in their respective current states. A common resource coordinator determines the actual execution of local requests under the same constraints on crews, spares, the preventive maintenance allowance, and the preventive maintenance budget. The researchers specify global training inputs separately for methods using a centralized critic or mixer. This setup is used to compare how the controllers select maintenance requests under common feasibility rules and resource constraints.
+\end{changedtext}
+
+\subsection{Observation and common simulation inputs}
+\label{app:observation_inputs}
+Each agent receives the same 29 physical observation entries across methods: three health estimates, three recent health changes, three rate-based remaining-life proxies, three cooldown ages, three downtime indicators, three deterioration multipliers, three maintenance counts, three spare quantities, and five entries describing free capacity, remaining intervention allowance, remaining preventive budget, planned service, and time. The remaining-life entries are calculated from the assumed deterioration rates and observed health. The simulation decision experiments supply these simulated estimates explicitly. Case~2 uses public maintenance records to contextualize the simulated maintenance events.
+
+Six current management weights, six preceding weights, and four event/time entries form the 16-dimensional governance input. The entry reserved for time until the next management event is zero throughout: future request times are not announced. 
+
+
+\subsection{Training, action attribution, and matched tests}
+\label{sec:r13_training}
+\begin{changedtext}
+To assess the effect of training randomness on the results, we use 10 training seeds (101–110) to train 10 independent models for each reinforcement learning method in the main comparison. The training seed determines random network initialization and training sampling, and the environment seed determines the external disturbances associated with each time step and asset. Each model completes 50,000 joint environment transitions, and each method retains its own value or policy update rule. Within one joint environment transition, every agent first submits one maintenance request, the common resource coordinator then determines the executed actions, and the simulator performs one update of equipment health and the service, cost, and resource records. We report evaluation results for the final model obtained from each run after completion of the fixed training budget.
+\end{changedtext}
+
+Evaluation trajectories and results do not select checkpoints. The comparison retains DQN, Double DQN, Dueling DQN, categorical distributional DQN, PPO, and the stated risk-weighted scalar baseline in Case~1; Case~2 retains QMIX, VDN, IQL, IPPO, MAPPO, COMA, and a disclosed discrete-action MADDPG adaptation. Fixed condition-based and resource-window methods provide rule-based references. Their executable rules and parameters are published with the experiments. The named risk-weighted variant doubles the failure and health-risk coefficients during training; its physical information, action restrictions and evaluation accounting remain common. This objective choice is identified separately from architectural differences.
+
+The value learners use Adam with learning rate $5\times10^{-4}$, discount factor
+$0.99$, a 50,000-transition replay buffer, 1,000 initial exploration transitions,
+one gradient update every four transitions and a target-network copy every 500
+transitions. Batches contain 64 joint transitions in Case~1 and 128 in Case~2.
+The exploration probability declines linearly from 1 to 0.05 over 30,000
+transitions in Case~1, and from 1 to 0.10 over 15,000 transitions in Case~2.
+The gradient norm is clipped at 10. Each algorithm preserves its own target
+definition: DQN uses target-network maximization, Double DQN and GSL-DQN use
+online selection with target evaluation, and categorical DQN projects onto 51
+atoms on $[-100,100]$ and records support clipping. Policy-gradient methods use
+their separately published on-policy update settings within the same transition
+budget.
+
+During training, weights are constant within an episode and sampled across episodes from common prescribed profiles and a continuous range. This makes the scalar and component Bellman objectives correspond to the same discounted preference utility. Repeated within-episode changes are evaluated as a transfer condition after training. The six value branches estimate discounted consequences under a common preference-conditioned continuation policy. Updating the weights and governance input changes subsequent choices; the resulting value accuracy is evaluated by actual continuation rollouts. The utility computed using each future stage's requested weights is reported separately from a score that applies the current weights to all subsequent consequences.
+
+The main value target indexes the submitted request. The coordinator is included in the environment transition because different requests can produce the same executed intervention yet incur different waiting costs. Replay records retain both the request and the executed action. An additional executed-action-value experiment measures the effect of merging such requests. 
+
+\begin{changedtext}
+In the action-filter ablation, we remove anticipatory request filtering based on health-window and cooldown conditions while retaining common execution constraints on crew and facility capacity, spare parts, preventive-maintenance allowances, and budgets. Training-time filtering changes the candidate requests and consequences encountered during learning, whereas execution-time filtering changes which requests enter the current decision ranking.
+\end{changedtext}
+
+\begin{changedtext}
+After training, we fix the parameters of each model and use nominal operation as the reference condition to examine repeated preference changes, demand shock, crew-capacity loss, noisy observation, and combined disturbances. Each scenario uses 20 common realizations of exogenous disturbances generated with environment seeds 20001–20020, which are disjoint from those used during training. We fix the assignment of exogenous disturbances by time, agent, and target, and maintenance requests leave this assignment unchanged. Each method advances its own closed-loop state according to its decisions, allowing paired comparisons under common exogenous conditions while preserving differences in state trajectories arising from those decisions. Each model completes 120 full maintenance simulation episodes across the six scenarios, giving 1,200 episodes for the 10 independently trained models of each reinforcement learning method.
+
+For test episodes paired by scenario and environment seed, we define savings as the baseline economic loss minus the loss of the method being compared, so positive savings indicate lower economic loss for that method. We first average performance and paired savings separately over the 120 test episodes for each independently trained model, then calculate 95\% confidence intervals using the corresponding means from the 10 models as the statistical units. Conditional on the specified test set, these intervals quantify uncertainty in the estimated mean performance and mean paired savings arising from variation among independently trained models.
+
+We count each heuristic trajectory once as an environmental realization.
+\end{changedtext}
+
+\subsection{Management requests and reference weights}
+\label{sec:r13_language_design}
+The language comparison examines whether fixed templates, fixed human-written rules, a batch LLM, an event-wise LLM, and development-expanded human-written rules implement changing numerical management requirements. The event-wise LLM is the governance compiler within GSL-DQN: it reads the current requirement and the weights actually used previously, then supplies the next weights to the maintenance decision network. It does not directly select maintenance actions. The batch LLM reads the entire plan at once; this additional access to future instructions is identified in the comparison.
+
+The primary experiment changes logistics, preventive-maintenance, and failure weights within $[0.25,2.00]$. These three entries describe resource preparation, preventive intervention, and failure consequences. They provide a controlled setting for simultaneous changes, partial changes, relative changes, withdrawal, and restoration. Production, spare shortage, and combined health/risk weights remain at $1$, $0.6$, and $0.3$. A separate six-weight study examines the breadth of numerical updates. The three-weight restriction keeps the primary comparison focused; GSL-DQN supports all six numerical preferences.
+
+We prewrite 24 eight-event numerical plans and express each in four forms: a prescribed format, supported natural-language patterns, new wording, and composed withdrawal/restoration requirements. The resulting 96 plans contain 768 stages. The numerical sequence is the same across the four expression groups. In the canonical language clock, stages begin at steps 0, 20, 40, 60, 80, 100, 120, and 140. All eight stages enter Case~1 at those times and Case~2 at steps 0, 15, 30, 45, 60, 75, 90, and 105. We also test 72 events spanning all six weights and 24 requirements for which clarification or rejection is the stated response. The prompts, development grammar, task construction, bounds, and scoring rules are frozen before the corresponding model calls.
+
+The ground truth (GT) is the numerical requirement written into the test plan before any method produces an answer. The GT answers are withheld from the tested language methods and retained by the scoring program. The separately identified direct-GT reference activates the requested weights by design. In every downstream condition, the maintenance policy observes the weights actually activated. These values record the requested preferences; their economic consequences are evaluated separately. The primary score checks whether all instructions have been implemented in sequence. A secondary score applies the current operation to each method's actual preceding history, distinguishing a fresh interpretation error from an error inherited from an earlier stage.
+
+For $P$ plans of eight stages and the three adjustable entries $K$, the primary weight error is
+\begin{equation}
+\mathrm{MAE}_{3}=\frac{1}{8P\,|K|}\sum_{p=1}^{P}\sum_{j=1}^{8}\sum_{k\in K}\left|w^{\rm used}_{p,j,k}-w^{\rm GT}_{p,j,k}\right|,\qquad |K|=3.
+\label{eq:r13_weight_mae}
+\end{equation}
+\begin{changedtext}
+When an instruction requires clarification or is rejected, the common execution procedure retains the six most recently applied weights. We evaluate each method's output structure and operational meaning separately. Structural checks verify the required numerical entries, value bounds, and output format, while semantic checks examine whether the weights to be modified, the requested operations, and their effective timing match the management requirements. We count a stage as correct only when its output is structurally valid, its apply, clarify, or reject decision is correct, and each of the six applied weights differs from its predefined reference value by less than $10^{-6}$. For sequential instructions, an adjacent transition is correct only when both neighboring stages are correct, and stages retaining previous weights are also included in the weight-error calculation. We then supply each method's actual applied weights to the same trained maintenance controller with fixed parameters and evaluate target utility, service delivery, and economic outcomes under matched physical scenarios, initial states, and external disturbances. This procedure evaluates instruction-implementation accuracy separately from the maintenance consequences of the applied weights, allowing the contribution of language processing to be distinguished from the effects of subsequent maintenance decisions.
+
+Each eight-stage plan has seven adjacent transitions. Distinct requested weight sets are counted once within a plan, with repeated restorations treated accordingly. Exact duplicate numerical histories can reuse a trajectory only under identical checkpoint, physical scenario, environment seed, and timing. The first duplicate is independently replayed and its complete trace hash is checked before further reuse. Labelled comparisons, unique physical trajectories, and independently trained models are counted separately.
+\end{changedtext}
+
+\begin{changedtext}
+Table~\ref{tab:reference_weight_example} illustrates the reference-weight calculation for one archived test plan. Before the first instruction, the logistics, preventive maintenance, and failure weights are $0.800$, $0.700$, and $0.900$, respectively. The precalculated reference values are used for scoring. Each tested method instead receives the current instruction, its own active weights, and its own record of applied updates. A weight remains unchanged when the instruction does not specify an update to it.
+\end{changedtext}
+
+\begin{table}[!htbp]
+\centering
+\caption{Worked example of sequential instructions and reference weights}
+\label{tab:reference_weight_example}
+\revisionblue
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}P{.14\linewidth} P{.21\linewidth} Y Y P{.181\linewidth}@{}}
+\toprule
+Step and target operation & Fixed-rule phrasing & Expanded-rule phrasing & Reference calculation & Reference weights $\mathbf w_t^\mathrm{GT}$ \\
+\midrule
+0: Set logistics to 1.182, maintenance to 0.845, and failure to 1.040 & & & Apply the initial instruction & $(1.182, 0.845, 1.040)$ \\
+20: Set logistics to 0.800 & Set logistics to 0.8 & Assign 0.8 to transport expense & Replace logistics in the step 0 reference & $(0.800, 0.845, 1.040)$ \\
+40: Decrease maintenance by 0.110 & Decrease maintenance by 0.11 & Reduce preventive repair cost by 0.11 & Step 20 maintenance: $0.845-0.110$ & $(0.800, 0.735, 1.040)$ \\
+60: Decrease failure by 25\% & Decrease failure by 25 percent & Reduce loss from failure by 25 percent & Step 40 failure: $1.040\times0.75$ & $(0.800, 0.735, 0.780)$ \\
+80: Set logistics to 1.308 and maintenance to 1.227 & Set logistics to 1.308; Set maintenance to 1.227 & Use a weight of 1.308 for transport expense; Use a weight of 1.227 for preventive repair cost & Replace both entries in the step 60 reference & $(1.308, 1.227, 0.780)$ \\
+100: Undo last applied change & Undo the last applied change & Revert the last effective update & Undo the step 80 update and restore the preceding reference weights & $(0.800, 0.735, 0.780)$ \\
+120: Restore step 20 & Restore the weights used at step 20 & Reinstate the recorded values from step 20 & Read the reference saved after step 20 & $(0.800, 0.845, 1.040)$ \\
+140: Decrease failure by 0.130 & Decrease failure by 0.13 & Reduce loss from failure by 0.13 & Step 120 failure: $1.040-0.130$ & $(0.800, 0.845, 0.910)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{changedtext}
+Rules recognize explicitly specified keywords and sentence patterns for assignments, fixed numerical changes, percentage adjustments, undo, and restoration. The expanded rule library adds synonyms and alternative patterns, for example, ``Raise'' and ``transport expense'' for ``Increase'' and ``logistics,'' respectively. It also recognizes two ways to withdraw an unapplied proposal and apply only the subsequent operation. Table~\ref{tab:expanded_rule_synonyms} lists the development-stage synonyms. These additions increase coverage of expressions specified in advance. The LLM handles instructions outside that coverage. Both libraries are fixed before evaluation. For an unrecognized instruction, the fixed template or rule library requests clarification and retains the applied weights.
+\end{changedtext}
+
+\begin{table}[!htbp]
+\centering
+\caption{Synonyms in the expanded human-written rules}
+\label{tab:expanded_rule_synonyms}
+\revisionblue
+\small
+\begin{tabularx}{\linewidth}{@{}P{.23\linewidth}Y@{}}
+\toprule
+Canonical weight name & Additional terms in the expanded rules \\
+\midrule
+\texttt{production} & output value, production contribution \\
+\texttt{logistics} & supply preparation spending, transport expense \\
+\texttt{maintenance} & scheduled servicing cost, preventive repair cost \\
+\texttt{failure} & cost of equipment breakdown, loss from failure \\
+\texttt{stockout} & cost of absent spares, spare shortage expense \\
+\texttt{health\_risk} & health and risk cost, health protection penalty \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\subsection{Factorial and sensitivity diagnostics}
+\label{sec:r13_diagnostics}
+\begin{changedtext}
+This experiment uses a complete $2^4$ factorial design to examine the individual and combined effects of governance compilation, anticipatory request filtering based on health and cooldown conditions, six independent consequence branches, and governance inputs to the network. The experiment compares an LLM that processes instructions event by event with frozen human-written rules at runtime. The remaining three factors define eight trained architectures per case, each trained with five independent random seeds. The experiment combines each architecture with both compilation methods, yielding 16 operating combinations per case. The experiment removes health and cooldown screening of candidate requests when anticipatory filtering is disabled. The model without ledger decomposition uses a single scalar value target and, with the other factors held constant, retains the same action architecture and available information as the corresponding decomposed model. The experiment removes governance inputs by setting the 16 governance features in the network input to zero, while GSL-DQN retains the externally supplied action-scoring weights. Within each case, all combinations retain the same physical admissibility rules, request definitions, shared resources, and execution constraints.
+
+An additional parameter-count control adjusts hidden width.
+\end{changedtext}
+
+Sensitivity tests change restoration proportions, post-maintenance deterioration multipliers, health thresholds, monetary costs, and base deterioration, with separate crew-capacity comparisons. The restoration rule is $h^+=h+\rho(1-h)$, capped within the health range. Its local derivative with respect to $\rho$ is $1-h$ before the cap, so a given restoration change has a larger immediate effect at lower initial health. Subsequent decision thresholds, shared resources, and discrete intervention grades can introduce non-smooth changes in closed-loop outcomes. The experimental discussion therefore considers intervention timing and grade as well as cost and retained service.
+
+\begin{changedtext}
+Case~2 draws its maintenance-event context from the public Two-days maintenance records. The observation-noise and restoration parameters define the controlled simulation settings used in the maintenance comparisons.
+\end{changedtext}
+
+
+
+\subsection{Sequential interpretation of changing management requirements}
+\label{sec:r13_operation_design}
+The governance compiler translates a management request into the preference weights used by the maintenance policy. We examine changes to the logistics, maintenance and failure weights, which describe resource preparation, intervention and failure consequences. The maintenance branch includes preventive-maintenance expenditure and normative early-intervention and per-intervention penalties. Production, stockout and health--risk weights remain $1$, $0.6$ and $0.3$ in the primary comparison. This restricted scope supports explicit checking of simultaneous changes, changes to one weight, preservation of unmentioned values, relative adjustments, undo and restoration. An additional evaluation permits all six weights to change.
+
+The LLM identifies one of five operations: set a stated value, add a stated increment, multiply by a factor or percentage, undo the last actual change, or restore values used at a specified event. A shared deterministic executor performs decimal arithmetic, retrieves the actual history, and checks the resulting weights against the common permitted range $[0.25,2.00]$. For example, reducing the maintenance weight by $0.08$ adds $-0.08$ to the current value, whereas reducing it by $8\%$ multiplies the value by $0.92$. The range applies to the resulting weight. Requests that require clarification or rejection retain the current values. 
+The implemented maintenance channel combines preventive-maintenance expense,
+a penalty for early intervention at high health and a fixed penalty per
+intervention. The language tests score explicit numerical requirements,
+arithmetic and historical restoration under the test prompts. All 36
+wider-weight tasks and 24 clarification/rejection tasks specify these operations
+without requiring interpretation of the penalty's physical meaning. The
+retained prompts and outputs define the scope of the reported language results.
+
+We compare six methods on the same new tasks: a fixed structured template, fixed human-written rules, human rules expanded using development expressions and then frozen, the direct-value LLM, an operation LLM using ordinary JSON output, and an operation LLM using a prescribed JSON schema. JSON is the machine-readable notation used to return an operation and its arguments; the schema defines permitted response structures and value types. The latter two methods use identical prompts, model weights and inference settings. Their difference is the grammar restriction applied during decoding, following the structured-generation principle described by Geng et al.~\cite{geng2023grammar}. A valid grammatical form and an operation that correctly expresses the request are scored separately. The schema version was specified as the final follow-up method before inspecting formal results.
+
+\begin{changedtext}
+\begingroup
+\small
+\setlength{\tabcolsep}{2pt}
+\setlength{\LTcapwidth}{\linewidth}
+\setcounter{LTchunksize}{100}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt plus 1fill}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.20000\linewidth-1\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.40000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.40000\linewidth-1\tabcolsep\relax}@{}}
+\caption{\revisioncaption{Instruction Handling by Governance Rules and Fixed Templates}}\label{tab:r30_governance_methods}\\
+\toprule
+Method & Accepted management requirements & How weight updates take effect \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ continued}\\
+\toprule
+Method & Accepted management requirements & How weight updates take effect \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Fixed template & The manager enters the weight to be modified, the operation, and the numerical value in the prescribed format, or specifies a historical step for restoration. For example, set the logistics weight to 0.712. & The common execution procedure updates the specified weight according to the selected operation. For input outside the prescribed format, the template requests clarification and retains the most recently applied weights. \\
+Fixed human-written rules & The rules recognize the prescribed format and predefined natural-language expressions, including direct assignment, fixed numerical increases or decreases, percentage adjustments, undoing the latest effective change, and restoring weights from a specified step. & For example, increasing the preventive-maintenance weight by 0.06 adds 0.06 to its current value. Increasing the failure-cost weight by 15\% multiplies its current value by 1.15. Unmentioned weights remain unchanged. For unrecognized expressions, the rules request clarification and retain the current valid weights. \\
+Expanded human-written rules & Before formal testing, the researchers add synonyms, assignment and adjustment expressions, and sentence patterns for withdrawing an unapplied draft, undoing changes, and restoring historical weights. The predefined rules remain fixed during formal evaluation. & The rules interpret “transport expense” as the logistics weight. For example, if the manager withdraws an unapplied draft and then requests that the transport-expense weight be set to 0.712, the procedure excludes the withdrawn draft from the history of applied changes and executes only the subsequent assignment. \\
+Combined rules and LLM & The system first uses fixed rules for covered formats and expressions. The LLM then interprets the remaining natural-language instructions using the current valid weights and the actual history of applied changes. & The system uses the common procedure for numerical calculations, restoration of historical weights, and checks against the permitted weight range. If an interpreted number, unit, or historical step clearly conflicts with the original instruction, the system requests one LLM recheck and adopts the corrected result only when the recheck succeeds. Other interpretations still undergo the common checks. Instructions explicitly requiring clarification or rejection retain the current valid weights. \\
+\end{longtable}
+\endgroup
+\end{changedtext}
+
+
+Each method receives only the current instruction, event time, permitted weight names and range, currently used values, and actual prior history. Each maintains its own actual history. Thus a previous error can influence a subsequent relative change or restoration. The LLM is Qwen2.5 7B Instruct~\cite{qwen2024qwen25} with temperature zero and a recorded model digest, quantization and generation seed. All requests, raw responses, elapsed times and token counts are retained. No semantic retry is used. A development set uses two numerical sequences, four expression groups and eight events per sequence; the two operation LLMs make 128 development calls. One documented prompt revision addresses decimal/percentage distinctions, undo semantics and preservation of unmentioned values. The final prompts and rule programs are frozen before the formal evaluation.
+
+The new primary test contains 12 numerical sequences expressed in four ways: structured commands, established natural-language syntax, new wording, and composed requests that withdraw or replace a proposed change. Each sequence contains eight events, producing 48 plans and 384 stages per method. The same numerical intention is used across the four expression groups, each with 96 stages. Primary numerical targets are disjoint from those in the original and development sets. The held-out expression subset is identified in advance; the complete task set represents finite author-designed language families. Events occur at steps $0,20,\ldots,140$ in Case~1 and $0,15,\ldots,105$ in Case~2. A separate six-weight test contains 36 events, and 24 cases require rejection or clarification. The three LLM methods each make 444 formal calls. Another 32 calls repeat predefined fixed contexts and have their own denominator, giving 1,364 formal calls in total.
+
+\begin{changedtext}
+Before evaluation, we calculate the six reference weights at each stage by applying the explicitly requested modification operations in their intended order within each plan. These reference values are used only for scoring and are withheld from the language methods under evaluation. The operation-based test comprises 48 plans of eight stages each, giving 384 stages. We count a stage as correct only when its output is structurally valid, its apply, clarify, or reject decision matches the expected status, and the absolute error of each of the six applied weights relative to its reference value is below $10^{-6}$, including the three weights that the instruction requires to remain unchanged.
+
+Let $w^{\mathrm{GT}}_{pe}$ denote the six reference weights at event $e$ in plan $p$, and let $\widehat w_{pe}$ denote the six weights actually applied after validation. The direct-GT reference activates the requested values by design; every downstream policy receives its actually activated weights, while the scoring program retains the separate target record. These reference values specify the requested trade-offs, whose maintenance consequences are evaluated after they take effect.
+
+\begin{equation}
+ \mathrm{MAE}_{3}=\frac{1}{48\times8\times3}
+ \sum_{p=1}^{48}\sum_{e=1}^{8}\sum_{j\in\{\mathrm{log},\mathrm{maint},\mathrm{fail}\}}
+ \left|\widehat w_{pe,j}-w^{\mathrm{GT}}_{pe,j}\right|.
+\label{eq:r13_operation_mae}
+\end{equation}
+The mean absolute error in Equation~\eqref{eq:r13_operation_mae} covers only the three adjustable weights for logistics, preventive maintenance, and failure loss, giving $48\times8\times3=1{,}152$ dimensionless values. For stages that retain previous weights, we still calculate errors using the values actually applied. We count an adjacent transition as correct only when both neighboring stages are correct, giving 336 transitions across the 48 plans, while a complete plan requires all eight stages to be correct. We also evaluate instruction implementation against both each method's actual applied history and the predefined intended history to distinguish correctness of the current operation from the effects of earlier weight errors on subsequent adjustments.
+
+Conditional correctness identifies whether the current request is correctly implemented given the method's actual history, while nominal correctness measures sustained realization of the intended sequence. The direct-value method has no explicit operation output and is compared through the same conditional and nominal numerical criteria.
+\end{changedtext}
+
+The downstream comparison uses prespecified numerical indices $0,4,8$ in all four groups, all six methods and direct GT, two cases, five training seeds and five environmental seeds, yielding 4,200 labeled episodes. A separate 16-cell factorial comparison combines the schema compiler or fixed rules with all eight shield/ledger/governance-input structures. It uses indices $0,3,6,9$ in the composed group, two cases, five training seeds and five environmental seeds, yielding 3,200 labeled episodes. Verified identical trajectories may be reused with an explicit mapping. The direct-GT condition is the reference for exact implementation of the requested preferences. Economic consequences are measured through the same maintenance executor and common disturbances. Compilation time and tokens remain separate measured quantities. This design connects interpretation accuracy, sustained updates and maintenance consequences through a traceable sequence of executed weights.
+
+\paragraph{Sequential consistency of the common executor.}
+Let $o_e$ be the operation specified by the management request at event $e$, and let $E(o_e,w_{e-1},H_{e-1})$ denote the common executor, including arithmetic, actual-history retrieval and final validation. Let $H_{e-1}$ contain the actual values and changes recorded before that event. Suppose the tested method and the numerical reference start with the same values and history, produce equivalent operations with exactly equal mathematical operands after canonicalization at every event, and use the same executor and numerical precision. Then their actual weights and histories coincide at every event. The argument follows by induction: equality before event $e$ and equality of the interpreted operation imply equal executor outputs; recording these equal outputs preserves the equality of histories for event $e+1$. Therefore all stages and adjacent transitions satisfy the numerical tolerance used in this study. The empirical operation score also permits numerical agreement within $10^{-6}$; numerical stage errors are checked independently at every event.
+
+This property explains why we score the interpreted operation, the result conditional on actual history, and the complete intended sequence separately. Once earlier histories differ, a correctly interpreted relative change can retain a discrepancy from the intended sequence. An explicit later assignment may remove that discrepancy, while restoration refers to the values actually recorded by that method. The recorded histories make these effects traceable. When two methods produce the same weight sequence and share the maintenance policy, initial state, random-number stream and constraints, deterministic replay also yields the same maintenance trajectory and expenditure. The empirical comparison therefore locates the language contribution in accurate requirement interpretation and its sustained execution, with economic consequences assessed through the shared maintenance process.
+
+
+\subsection{Executable health, service and maintenance transitions}
+\label{sec:r13_transitions}
+The supplementary model keeps the submitted recovery equation and makes its
+remaining transition choices explicit. At decision time $t$, $h_{ij,t}$ is the
+health of target $j$ in asset $i$. An admitted preventive action of grade $l$
+sets
+\begin{equation}
+h^+_{ij,t}=\operatorname{clip}_{[0,1]}
+\bigl(h_{ij,t}+\rho_l(1-h_{ij,t})\bigr),\qquad
+m^+_{ij,t}=\mu_l.
+\label{eq:r13_pm_transition}
+\end{equation}
+The deterioration multiplier replaces its previous value. Targets without an
+admitted action retain their current health and multiplier. The baseline grades
+use $(\rho_l,\mu_l,\kappa_l)=(0.12,1.15,0.5)$, $(0.45,0.85,1.0)$ and
+$(0.90,0.50,1.5)$. The charged preventive cost is $c_j^{\rm pm}\kappa_l$.
+The grade names retain the submitted action labels: \emph{perfect} denotes the
+strongest preventive grade, which restores 90\% of the remaining health deficit.
+The corrective-repair rule separately assigns HI 1.0 at admission.
+The uncertainty scenario multiplies $\rho_l$ by the declared random restoration
+factor and clips the resulting recovery fraction to $[0,1]$.
+
+Planned service is $d_{i,t}=\max(1,Z_{i,t})$, where
+$Z_{i,t}\sim\mathcal N(80,15^2)$. The nominal demand law is a scenario input.
+The supplementary production or readiness response is
+\begin{equation}
+q_{i,t}=d_{i,t}A_{i,t}\phi_i(h^+_t),\qquad
+\phi_i(h)=\operatorname{clip}_{[0,1]}
+\left(\frac{\min_j h_{ij}-0.20}{0.80}\right),\qquad
+G_{i,t}=12q_{i,t}.
+\label{eq:r13_bottleneck_service}
+\end{equation}
+Here $A_{i,t}$ indicates service availability after the current intervention and
+any optional protective stop. This bottleneck response couples the three
+targets through asset service. The plant agents also compete for shared
+maintenance resources; the supplementary model contains no serial inventory
+flow between plants. The aircraft use the same disclosed readiness response
+for their three anonymous subsystems.
+
+Let $D_{ij,t}$ denote deterioration eligibility, defined in
+Equation~\eqref{eq:supp_component_degradation_eligibility}. The end-of-step health
+is
+\begin{align}
+\lambda_{i,t}&=1+0.2\max(0,d_{i,t}/80-1),\nonumber\\
+h^{\rm end}_{ij,t}&=\operatorname{clip}_{[0,1]}
+\left[h^+_{ij,t}-D_{ij,t}
+\left(\beta_j m^+_{ij,t}\lambda_{i,t}+\eta_{ij,t}\right)\right],
+\qquad \eta_{ij,t}\sim|\mathcal N(0,0.0003^2)|.
+\label{eq:r13_health_deterioration}
+\end{align}
+The nominal rates are $\boldsymbol\beta=(0.0020,0.0015,0.0018)$.
+The demand and deterioration draws are indexed by decision time, asset and
+target in a pre-generated tape. Every compared policy receives the same draws
+but evolves its own states. Physical damage transmission between targets would
+require an additional cross-target transition term; the stated model couples
+their service and resource consequences.
+
+The health and risk penalties are evaluated after preventive recovery and
+before deterioration. Writing $[z]_+=\max(0,z)$ and $I_{ij,t}^{\rm pm}$ for an
+admitted preventive intervention, they are
+\begin{align}
+P^{\rm H}_{i,t}&=\sum_j
+\left(100[\tau_{\rm req}-h^+_{ij,t}]_+^2+500[0.30-h^+_{ij,t}]_+^2\right),\nonumber\\
+P^{\rm risk}_{i,t}&=200\sum_j(1-I_{ij,t}^{\rm pm})
+[0.30-h^+_{ij,t}]_+,\nonumber\\
+P^{\rm early}_{i,t}&=\sum_{j,l}I_{ijlt}^{\rm pm}
+\left(50c_j^{\rm pm}
+\left[\frac{h_{ij,t}-\tau_{\rm req}}{0.05}\right]_++5\right).
+\label{eq:r13_normative_penalties}
+\end{align}
+The last expression charges an early-intervention penalty above the request
+threshold and a fixed count penalty for each admitted preventive intervention.
+It enters the maintenance preference channel, while only the actual preventive
+cost reduces the monetary allocation. The new simulation records these
+normative penalties separately from expenditure.
+The nominal request threshold is $\tau_{\rm req}=0.75$. In its sensitivity
+comparison, changing this threshold changes the admissible health window,
+the health-penalty reference and the early-intervention penalty together.
+The resulting outcomes therefore measure the combined effect of these
+linked choices. Economic expense retains its common unweighted definition.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation and resource settings}
+\label{tab:r13_transition_settings}
+\begin{tabularx}{\linewidth}{@{}P{0.31\linewidth}YY@{}}
+\toprule
+Setting & Three plants & Six aircraft\\
+\midrule
+Targets per agent; horizon & 3; 160 steps & 3 anonymous subsystems; 120 steps\\
+Initial health & $U(0.45,0.85)$ per target & Same\\
+Preventive count allowance; monetary allocation & 12; 2,500 ECU & 25; 5,000 ECU\\
+Crew/facility capacities & 2 shared slots & 2 facilities, 2 slots each\\
+Initial shared spares by target type & $(8,8,8)$ & $(5,5,5)$\\
+Reorder threshold, quantity and regular lead time & 2; 3 parts; 7 steps & Same\\
+Base PM costs by target type & $(100,150,200)$ ECU & Same\\
+Base corrective costs by target type & $(500,600,700)$ ECU & Same\\
+Preventive/CM duration; cooldown & 1/3 steps; 5 steps & Same\\
+Failure registration threshold; corrective assigned HI & 0.20; 1.0 & Same\\
+Request window; minor-only margin & 0.75; 0.05 & Same\\
+Critical HI; default protective stop & 0.30; disabled & Same\\
+Deferred-request/pending-CM waiting charge & 80 ECU per asset-step & Same\\
+Emergency part; shortage charge & 500 ECU; 200 ECU & Same\\
+Regular spare purchase; holding charge & 20 ECU per part; 0.2 ECU per part-step & Same\\
+Movement charge per admitted PM & 0 & 20 ECU\\
+Failure outage surcharge & $100\times3$ ECU per registered target & Same\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:r13_transition_settings} records the numerical settings. All
+methods use the same choices. Sensitivity scenarios vary the named parameters
+without changing their accounting role. For an available asset with a unique
+bottleneck target and $0.20<\min_j h_{ij}<1$, the local service derivative
+with respect to that target is $d_{i,t}/0.80$. This derivative holds the
+availability and planned service fixed; the identity of the limiting target
+can change as its health changes.
+
+\subsubsection{Mechanisms underlying parameter sensitivity}
+\label{sec:r13_sensitivity_mechanism}
+\begin{changedtext}
+In the sensitivity study, we keep the parameters of each trained learning model and the prescribed rules of each rule-based method fixed while varying one simulation setting at a time. The study covers 13 conditions involving maintenance recovery ratios, post-maintenance deterioration multipliers, baseline deterioration rates, health thresholds, direct costs, and maintenance capacity. Case 1 compares GSL-DQN, DQN, PPO, and a health-threshold rule, while Case 2 compares GSL-DQN, QMIX, MAPPO, and a facility-window rule. Each learning method uses five independent training seeds, and each condition uses ten common environmental disturbance realizations, yielding 4,160 simulation episodes across the entire sensitivity study. During operation, each method continues to select maintenance actions according to the current state. Recovery ratios determine the improvement in component health after maintenance, while post-maintenance deterioration multipliers and baseline deterioration rates affect the subsequent decline in health during periods eligible for deterioration. Health thresholds jointly change the range of admissible preventive maintenance requests, low-health penalties, and early-intervention penalties, thereby influencing maintenance timing and target utility. Changes in direct costs affect economic loss, net operating contribution, and the remaining preventive maintenance budget, while maintenance capacity limits the tasks that can be admitted during a given period. Because these parameters alter subsequent operating states through component health, request selection, and resource allocation, we analyze GSL-DQN's maintenance performance over complete simulation episodes under different parameter settings within this common experimental design.
+\end{changedtext}
+
+Parameter values are disclosed scenario settings; empirical calibration requires
+system-specific maintenance, inspection and cost records. The following local
+relations hold requests, admitted actions, resource ordering, disturbances and
+clipping regions fixed.
+
+Let $a_\rho$, $a_\mu$ and $a_\beta$ denote the recovery, deterioration-multiplier
+and baseline-deterioration scale factors. For grade $l$, the effective recovery
+fraction is $r=\operatorname{clip}_{[0,1]}(a_\rho\rho_l\zeta)$, where
+$\zeta=1$ except in the restoration-uncertainty scenario. Recovery is
+$h^+=h+r(1-h)$ and the new deterioration multiplier is
+$m^+=\max(0.05,a_\mu\mu_l)$. On an unclipped health interval, the direct effects are
+\begin{equation}
+\begin{aligned}
+\frac{\partial h^+}{\partial a_\rho}
+ &=\rho_l\zeta(1-h)\,\mathbf1_{\{0<a_\rho\rho_l\zeta<1\}},\\
+\frac{\partial h^{\rm end}}{\partial a_\mu}
+ &=-D\,a_\beta\beta_j\lambda\mu_l\,
+       \mathbf1_{\{a_\mu\mu_l>0.05\}},\qquad
+\frac{\partial h^{\rm end}}{\partial a_\beta}
+ =-D\,\beta_jm\lambda .
+\end{aligned}
+\label{eq:r13_sensitivity_local_health}
+\end{equation}
+Subsequent-step derivatives hold current health fixed and use the multiplier
+set by the preceding intervention. During its repair step, the target has
+$D=0$. Recovery has a larger immediate
+effect on a larger health deficit and saturates when $r=1$. The multiplier
+replaces its preceding value and acts on later eligible deterioration; the
+additive deterioration noise is unaffected by $a_\beta$.
+
+The request threshold $\tau$ changes three linked choices. The shield uses
+observed HI at most $\tau$, with an additional 0.05 margin for the minor grade.
+Health and early-intervention penalties use true post- and pre-intervention
+health, respectively. Holding these states and the admitted interventions
+$I_{ij}^{\rm pm}$ fixed gives
+\begin{equation}
+\frac{\partial P_i^{\rm H}}{\partial\tau}
+ =200\sum_j[\tau-h^+_{ij}]_+,
+\qquad
+\frac{\partial P_i^{\rm early}}{\partial\tau}
+ =-\frac{50s}{0.05}\sum_j I_{ij}^{\rm pm}c_j^{\rm pm}
+     \mathbf1_{\{h_{ij}>\tau\}} .
+\label{eq:r13_sensitivity_threshold}
+\end{equation}
+Here $s$ is the monetary-cost multiplier. Thus increasing $\tau$ expands the
+request window, raises the below-threshold health penalty and reduces the
+early-intervention penalty. This sensitivity setting measures their joint
+effect on decisions.
+
+\begin{changedtext}
+For unchanged requested and executed trajectories, all direct monetary costs scale with
+$s$, while delivered service stays fixed. Let $C$ be the sum of logistics,
+preventive maintenance, failure and shortage costs at unit scale, $G$ the
+operating contribution from delivered service and $F$ the opportunity loss
+from undelivered service on that same trajectory. Net operating contribution
+$N$ and economic loss $L$ then satisfy
+\begin{equation}
+N(s)=G-sC,\qquad L(s)=sC+F,\qquad
+-\frac{dN}{ds}=\frac{dL}{ds}=C\geq0 .
+\label{eq:r13_sensitivity_fixed_path_cost}
+\end{equation}
+\end{changedtext}
+In the closed loop, the same factor also changes admission under the remaining
+preventive-maintenance allocation and the cost-dependent early penalty.
+Crew capacities are integer slots. Their changes alter which requests are
+admitted and the waiting charge $80s(n^{\rm deferred}+n^{\rm pending})$ per step,
+where the two counts refer to deferred requests and assets awaiting corrective
+repair. Spares and the preventive allocation can remain limiting.
+An additional intervention also consumes a spare and temporarily removes
+service. These discrete changes explain non-monotonic economic outcomes despite
+a known local health effect. The relations concern stated realizations;
+Gaussian demand has unbounded upper support. Matched evaluation connects these
+mechanisms to actual service, risk and expenditure.
+
+
+
+% Supplementary implementation assumptions, audited against the frozen environment.
+% No new empirical effect is claimed in this insertion.
+\subsection{Operational assumptions}
+\label{sec:supp_operational_assumptions}
+
+The monetary constraint represents a discretionary preventive-maintenance
+allocation. With remaining allocation $B_t^{\mathrm{PM}}$, the update is
+\begin{equation}
+B_{t+1}^{\mathrm{PM}}
+=B_t^{\mathrm{PM}}-\sum_i C_{i,t}^{\mathrm{PM}}.
+\label{eq:supp_pm_allocation}
+\end{equation}
+The intervention-count allowance likewise applies to preventive actions.
+Corrective repair, spare procurement, stockout, movement and waiting costs are
+recorded separately and enter the common economic evaluation. The supplementary
+scenario therefore combines a limited preventive allocation with charged
+corrective and supply responses. Every comparison uses these same rules.
+
+Asset service availability and component deterioration use separate conditions.
+Any local maintenance job or pending corrective repair makes the asset
+unavailable for service. An individual component remains eligible to deteriorate
+when its own repair downtime is zero and it has no pending corrective job.
+Consequently, untouched components can continue to deteriorate while another
+component has stopped the asset. Their deterioration retains the declared
+planned-demand factor. We interpret this as a calendar or residual deterioration
+approximation for the supplementary scenario.
+Writing $d_{ij,t}$ for component downtime, $p_{ij,t}$ for pending corrective work,
+and $S_{i,t}$ for the optional forced-stop flag, the update eligibility is
+\begin{equation}
+D_{ij,t}=
+\mathbf{1}\{d_{ij,t}=0\}\,
+\mathbf{1}\{p_{ij,t}=0\}\,
+(1-S_{i,t}).
+\label{eq:supp_component_degradation_eligibility}
+\end{equation}
+\begin{changedtext}
+In the simulation, we retain no-op as the option to issue no preventive maintenance request, while each asset's current health, maintenance downtime, pending corrective repair status, and operating rules determine whether it can provide service. Protective shutdown is disabled in the main comparison, and the supplementary comparison evaluates operation with and without this rule under the same policy, initial health states, and disturbances. After the current preventive maintenance action, the protection rule suspends service and the deterioration of all components for the current step if the asset is neither under maintenance nor awaiting corrective repair and its minimum health indicator (HI) is below 0.30. The system rechecks these conditions at the next decision, and the policy can still request maintenance for an asset under protective shutdown. Protective shutdown limits further damage accumulation by pausing deterioration, while subsequent maintenance supports service resumption by restoring component health. We use true HI before the current maintenance request to distinguish failure registrations for components already at or below the failure threshold from new threshold crossings during the current step and report these two event classes separately.
+
+The protective-stop condition sets $S_{i,t}=1$. Assets already in maintenance retain the component-specific eligibility in Equation~\eqref{eq:supp_component_degradation_eligibility}.
+\end{changedtext}
+
+The critical initial-state scenario samples HI from $U(0.15,0.35)$ and thus
+includes pre-existing states below the failure threshold of 0.20. The original
+event and cost records are retained. A registered failure event is
+\begin{equation}
+F_{ij,t}=
+D_{ij,t}\,\mathbf{1}\{h_{ij,t}^{\mathrm{end}}\leq0.20\}.
+\label{eq:supp_registered_failure}
+\end{equation}
+After registration the component enters the corrective queue, which prevents
+repeated registration while it waits. We additionally distinguish a new
+threshold crossing, $F_{ij,t}\mathbf{1}\{h_{ij,t}^{\mathrm{pre}}>0.20\}$, from
+registration of an already low-HI target,
+$F_{ij,t}\mathbf{1}\{h_{ij,t}^{\mathrm{pre}}\leq0.20\}$.
+Here $h^{\mathrm{pre}}$ is true health before the current maintenance request.
+The recorded $h^{\mathrm{end}}$ is sampled after this step's deterioration and
+before corrective admission at the following epoch.
+The comparison reports initial low-HI counts, both event classes, terminal
+low-HI counts, protection duration, service and expenditure together. A
+zero-registration trajectory can retain an initially damaged component under
+continued protective shutdown; restoration is evaluated through health recovery
+and resumed service.
+
+Corrective jobs require an available crew or facility slot. When a job is
+admitted, its repaired target is assigned HI 1.0 and deterioration multiplier
+1.0, while the asset remains unavailable for the three-step repair duration.
+Mean HI therefore includes targets whose assigned repair health has improved
+during the remaining downtime. Service availability is reported alongside HI.
+If the admitted job lacks a spare, a charged emergency channel supplies and
+consumes one part immediately. Regular orders retain their declared delivery
+lead time. The emergency channel has no additional delivery delay or supply
+ceiling in this scenario. Its stockout and procurement charges enter the
+economic records, while facility scarcity can still delay corrective admission.
+The failure-cost ledger charges the stated repair cost and a fixed three-step
+outage surcharge at registration; actual queue waiting and foregone production
+are recorded through their respective measures.
+
+\begin{changedtext}
+For economic plots, let $D_t$ be direct monetary cost, $v=12$ the declared unit
+contribution, $q_t^{\mathrm{plan}}$ planned service and $q_t^{\mathrm{del}}$
+delivered service. Net operating contribution $N$ and economic loss
+$L_{\mathrm{econ}}$ satisfy
+\begin{align}
+N&=\sum_t(vq_t^{\mathrm{del}}-D_t), \nonumber\\
+L_{\mathrm{econ}}&=\sum_t\!\left[D_t+
+v(q_t^{\mathrm{plan}}-q_t^{\mathrm{del}})\right]
+=v\sum_t q_t^{\mathrm{plan}}-N.
+\label{eq:supp_economic_opportunity}
+\end{align}
+The common reference is full-health, full-availability service on the same
+demand tape. It is an opportunity reference whose attainability depends on
+maintenance downtime and resources. For paired methods on the same demand tape, an increase in $N$ equals
+the corresponding reduction in $L_{\mathrm{econ}}$.
+Across demand scenarios we report the changing opportunity contribution and
+service completion ratio together with costs.
+\end{changedtext}
+
+These explicit assumptions define a controlled setting with finite repair
+capacity, a separate preventive allocation and a charged emergency supply
+channel. The supplementary comparisons examine how maintenance decisions use
+these resources to preserve health, protect operation and restore service.
+
+
+\subsection{\revisioncaption{Settings reported for the submitted case studies}}
+\label{app:submitted_settings}
+\begin{changedtext}
+Table~\ref{tab:dueling_dqn_parameters} retains the training settings reported with the submitted experiments in \ref{app:submitted_evidence}. The corresponding intervention-action library uses three grades for each asset's three maintenance targets and includes the option to request no preventive maintenance. In the submitted case descriptions the grade-dependent recovery fractions are 0.12, 0.45 and 0.90; the corresponding deterioration multipliers are 1.15, 0.85 and 0.50. The baseline without preventive maintenance retains corrective repair. The matched comparisons in the main text use the implementation and test protocol described earlier in this appendix.
+\end{changedtext}
+\begin{table}[!h]
+\centering
+\caption{Reported Dueling DQN settings for the submitted case studies.}
+\label{tab:dueling_dqn_parameters}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{p{3.0cm} p{2.6cm} X}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Role} \\
+\midrule
+Backbone & Dueling DQN~\cite{Wang2016Dueling} & Separates state value and action advantage before masked action ranking. \\
+Update target & Double-DQN target~\cite{VanHasselt2016DoubleDQN} & Reduces overestimation when computing the next admissible action value. \\
+Hidden layers & 2 layers & Shared feature extractor for HI, resource, and governance-conditioned state. \\
+Hidden width & 128 & Latent dimension of the shared value representation. \\
+Ledger heads & 6 heads & Profit, logistics, maintenance, failure, stockout, and HI/risk channels. \\
+Constraints embedding & 16 dimensions & Encodes the validated governance regime injected into the executor. \\
+Simulation-set action space & 10 actions & No-op plus minor/improved/perfect maintenance for three monitored units. \\
+Optimizer & Adam~\cite{KingmaBa2015Adam} & Stochastic-gradient optimizer for TD learning. \\
+Simulation-set learning rate & $5\times10^{-4}$ & Gradient step size. \\
+Simulation-set discount factor & $\gamma=0.99$ & Long-horizon reward valuation. \\
+Simulation-set replay capacity & $50{,}000$ & Stores governed trial-and-error transitions. \\
+Simulation-set batch size & 64 / 128 & Case~1 uses 64; Case~2 uses 128. \\
+Simulation-set minimum replay size & 1000 & Learning starts after enough transitions are stored. \\
+Simulation-set target update & every 500 steps & Synchronizes the target Q-network. \\
+Simulation-set online update & every 4 steps & Frequency of gradient updates in the short-cycle executor. \\
+Simulation-set exploration & linear $\epsilon$-decay & Case~1: $1.0\rightarrow0.05$ over 30k steps; Case~2: $1.0\rightarrow0.1$ over 15k steps. \\
+Evaluation & $\epsilon=0$ & Final reported curves are deterministic test rollouts under matched replay conditions. \\
+\bottomrule
+\end{tabularx}
+\end{table}

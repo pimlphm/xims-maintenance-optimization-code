@@ -1,0 +1,235 @@
+\documentclass[preprint,11pt,numbers]{elsarticle}
+
+% ============================================================
+% Citation style: numbered references from the first cited item
+% ============================================================
+\biboptions{numbers,sort&compress}
+\setcitestyle{numbers,sort&compress}
+
+% ============================================================
+% Fonts, layout, and mathematics
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xltabular}
+
+\usepackage[tt=false,type1=true]{libertine}
+\usepackage[letterpaper,left=.82in,right=.82in,top=.82in,bottom=.88in]{geometry}
+\usepackage{parskip}
+\setlength{\emergencystretch}{3em}
+\usepackage{setspace}
+
+\usepackage{amsmath,amssymb,amstext,amsfonts,amsthm}
+\usepackage{mathrsfs}
+
+% ============================================================
+% Tables
+% ============================================================
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{vcell}
+\usepackage{rotating}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+
+\newcommand{\abbrtarget}[2]{\hypertarget{abbr:#1}{#2}}
+\newcommand{\abbrlink}[2]{\hyperlink{abbr:#1}{#2}}
+% ============================================================
+% Algorithms
+% ============================================================
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+
+% ============================================================
+% Graphics and subfigures
+% ============================================================
+\usepackage{graphicx}
+\usepackage{epstopdf}
+\usepackage{overpic}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{svg}
+\usepackage{subcaption}
+
+\DeclareCaptionLabelFormat{singleparen}{(#2)}
+\captionsetup[subfigure]{labelformat=singleparen}
+\renewcommand\thesubfigure{\alph{subfigure}}
+
+% ============================================================
+% Colours
+% ============================================================
+\usepackage{xcolor}
+\newenvironment{changedtext}{\par\begingroup\ifdefined\ShowNewRevision\color{blue}\else\color{black}\fi}{\par\endgroup}
+\newcommand{\revisioncaption}[1]{\ifdefined\ShowNewRevision\textcolor{blue}{#1}\else\textcolor{black}{#1}\fi}
+\newcommand{\revisionblue}{\ifdefined\ShowNewRevision\color{blue}\else\color{black}\fi}
+\AddToHook{env/table/begin}{\revisionblue}
+\AddToHook{env/longtable/begin}{\revisionblue}
+\ifdefined\ShowNewRevision
+  \DeclareCaptionFont{revisionblue}{\color{blue}}
+  \captionsetup[table]{labelfont+=revisionblue,textfont+=revisionblue}
+\fi
+\newcommand{\resultgraphic}[2][]{\includegraphics[#1]{revision_figures/#2.pdf}}
+
+% General figure colours
+\definecolor{oiBlue}{RGB}{0,114,178}
+\definecolor{oiSky}{RGB}{86,180,233}
+\definecolor{oiVermilion}{RGB}{213,94,0}
+
+% Taxonomy figure colours
+\definecolor{TaxBlue}{HTML}{294F6D}
+\definecolor{TaxBlueLight}{HTML}{EAF2F7}
+\definecolor{StrongCell}{HTML}{E7F2F7}
+\definecolor{PartialCell}{HTML}{FFF3D6}
+\definecolor{WeakCell}{HTML}{F1F2F3}
+\definecolor{PropTeal}{HTML}{2B746E}
+\definecolor{PropLight}{HTML}{E5F3F0}
+\definecolor{GapRed}{HTML}{A55252}
+\definecolor{GapLight}{HTML}{FAEEEE}
+\definecolor{Ink}{HTML}{263238}
+
+% ============================================================
+% TikZ and PGF
+% ============================================================
+\usepackage{tikz}
+\usetikzlibrary{
+positioning,
+calc,
+matrix,
+arrows.meta,
+shapes.geometric,
+shapes.misc,
+fit,
+backgrounds
+}
+
+% Native TikZ icons used in the taxonomy figure
+\tikzset{
+scopeicon/.pic={
+\draw[pic actions,line width=.8pt,line cap=round]
+(0,.48)--(0,.18)
+(-.42,.18)--(.42,.18)
+(-.42,.18)--(-.42,-.32)
+(0,.18)--(0,-.32)
+(.42,.18)--(.42,-.32);
+\fill[pic actions]
+(0,.52) circle (.075)
+(-.42,-.36) circle (.075)
+(0,-.36) circle (.075)
+(.42,-.36) circle (.075);
+},
+networkicon/.pic={
+\draw[pic actions,line width=.8pt]
+(-.42,-.28)--(0,.42)--(.42,-.28)--cycle;
+\fill[pic actions]
+(-.42,-.28) circle (.085)
+(0,.42) circle (.085)
+(.42,-.28) circle (.085);
+},
+healthicon/.pic={
+\draw[pic actions,line width=.9pt,line cap=round,line join=round]
+(-.52,0)--(-.28,0)--(-.16,.28)--(.02,-.34)
+--(.20,.22)--(.32,0)--(.52,0);
+},
+shieldicon/.pic={
+\draw[pic actions,line width=.9pt,line join=round]
+(0,.50)--(.42,.32)--(.34,-.20)--(0,-.50)
+--(-.34,-.20)--(-.42,.32)--cycle;
+\draw[pic actions,line width=.8pt,line cap=round]
+(-.18,0)--(-.03,-.16)--(.22,.16);
+},
+coinicon/.pic={
+\draw[pic actions,line width=.8pt]
+(0,.25) ellipse (.42 and .14)
+(-.42,.25)--(-.42,-.23)
+(.42,.25)--(.42,-.23)
+(0,-.23) ellipse (.42 and .14);
+\draw[pic actions,line width=.65pt]
+(-.42,.02)
+arc[start angle=180,end angle=360,x radius=.42,y radius=.14];
+},
+slidersicon/.pic={
+\draw[pic actions,line width=.8pt,line cap=round]
+(-.48,.32)--(.48,.32)
+(-.48,0)--(.48,0)
+(-.48,-.32)--(.48,-.32);
+\fill[pic actions]
+(-.16,.32) circle (.09)
+(.22,0) circle (.09)
+(-.02,-.32) circle (.09);
+}
+}
+
+% ============================================================
+% Symbols and text utilities
+% ============================================================
+\usepackage[normalem]{ulem}
+\usepackage{framed}
+\usepackage{pifont}
+\usepackage{fontawesome5}
+
+% ============================================================
+% Float and caption spacing
+% ============================================================
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% ============================================================
+% Line numbers
+% ============================================================
+\usepackage{lineno}
+\modulolinenumbers[5]
+
+% ============================================================
+% Hyperlinks (Should always be loaded last)
+% ============================================================
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% ============================================================
+% Journal information
+% ============================================================
+\journal{Reliability Engineering \& System Safety}
+
+\setcounter{secnumdepth}{4}
+\renewcommand{\thesection}{S\arabic{section}}
+\counterwithin{equation}{section}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\captionsetup{justification=centering}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary material for Governable and interpretable deep reinforcement learning for industrial maintenance optimization}
+\end{frontmatter}
+
+The supplement contains the complete mathematical definitions, simulator and experiment settings, and the supporting figures and numerical results. It accompanies the main engineering-maintenance study. The case outcomes and costs in the supplement come from controlled simulation or archived evaluation records, as identified in each section.
+\tableofcontents
+\clearpage
+
+\input{S1-formula-reference}
+\clearpage
+\input{S2-simulation-and-protocols}
+\clearpage
+\input{S3-submitted-records}
+\clearpage
+\input{S4-additional-experiments}
+\clearpage
+\bibliographystyle{elsarticle-num}
+\bibliography{cas-refs}
+\end{document}
